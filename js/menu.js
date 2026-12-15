@@ -111,13 +111,13 @@
   /* ---------- Paso 1: juego ---------- */
 
   function pantallaJuegos(modo) {
-    document.title = 'Juegos de repaso · Lengua 4.º ESO';
-    const titulo = el('h1', {}, 'Juegos de repaso');
+    document.title = 'Juegos para 4.º ESO · IES Gloria Fuertes';
+    const titulo = el('h1', {}, 'Juegos para 4.º ESO');
     const clase = modo === 'clase';
     Comun.reemplazar(app,
       el('section', { class: 'portada' },
         titulo,
-        el('p', { class: 'subtitulo' }, 'Lengua Castellana y Literatura · 4.º ESO'),
+        el('p', { class: 'subtitulo' }, 'Lengua Castellana y Literatura'),
         clase ? el('p', { class: 'aviso-modo-clase' }, el('strong', {}, 'Modo clase activado. '), 'Elige juego y tema para jugar por equipos en el proyector.') : null,
       ),
       el('ul', { class: 'rejilla-juegos' }, Object.entries(JUEGOS).map(([id, j]) => {
