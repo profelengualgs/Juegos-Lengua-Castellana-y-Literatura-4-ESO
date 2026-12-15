@@ -5,6 +5,7 @@ Uso:
     python3 scorm/empaquetar.py rosco lit-ilustracion-romanticismo
     python3 scorm/empaquetar.py ruleta lit-realismo-naturalismo+lit-modernismo-98
     python3 scorm/empaquetar.py todos             (un paquete por cada tema)
+    python3 scorm/empaquetar.py menu              (UN solo paquete con el menú de todos los juegos)
 
 Dos tipos de paquete:
     enlazado (por defecto)  solo lleva una página que carga el juego desde la web de GitHub
@@ -82,8 +83,10 @@ def buscar_bancos(catalogo, juego, ids):
     return entradas
 
 
-def manifiesto(identificador, titulo, ficheros):
+def manifiesto(identificador, titulo, ficheros, aprobado=True):
     lista_ficheros = "\n".join(f'      <file href={quoteattr(f)}/>' for f in ficheros)
+    # Sin masteryscore, Moodle no cambia el estado a aprobado/suspenso por su cuenta (paquete «menu»)
+    dominio = "\n        <adlcp:masteryscore>50</adlcp:masteryscore>" if aprobado else ""
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <manifest identifier={quoteattr(identificador)} version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
@@ -100,8 +103,7 @@ def manifiesto(identificador, titulo, ficheros):
     <organization identifier="org1">
       <title>{escape(titulo)}</title>
       <item identifier="item1" identifierref="recurso1">
-        <title>{escape(titulo)}</title>
-        <adlcp:masteryscore>50</adlcp:masteryscore>
+        <title>{escape(titulo)}</title>{dominio}
       </item>
     </organization>
   </organizations>
@@ -128,7 +130,8 @@ def empaquetar(catalogo, juego, ids, enlazado, web):
         url = web.rstrip("/") + "/" + url_juego + "&scorm=puente"
         inicio = (PLANTILLA_PUENTE.read_text(encoding="utf-8")
                   .replace("__TITULO__", html.escape(titulo))
-                  .replace("__URL_JUEGO__", json.dumps(url)))
+                  .replace("__URL_JUEGO__", json.dumps(url))
+                  .replace("__MENU__", "false"))
         with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("imsmanifest.xml", manifiesto(identificador, titulo, ["inicio.html"]))
             z.writestr("inicio.html", inicio)
@@ -151,17 +154,40 @@ def empaquetar(catalogo, juego, ids, enlazado, web):
     return destino
 
 
+def empaquetar_menu(web):
+    """Un solo paquete enlazado que abre el menú con todos los juegos de la web.
+    Los juegos y temas que se añadan a la web aparecen solos. Nota: media de la mejor
+    nota de cada tema jugado (ver scorm/puente.html)."""
+    titulo = "Juegos de repaso de Lengua 4.º ESO"
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    destino = SALIDA / "todos-los-juegos.zip"
+    url = web.rstrip("/") + "/index.html?scorm=menu"
+    inicio = (PLANTILLA_PUENTE.read_text(encoding="utf-8")
+              .replace("__TITULO__", html.escape(titulo))
+              .replace("__URL_JUEGO__", json.dumps(url))
+              .replace("__MENU__", "true"))
+    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("imsmanifest.xml", manifiesto("repaso-lengua-web-menu", titulo, ["inicio.html"], aprobado=False))
+        z.writestr("inicio.html", inicio)
+    print(f"✓ {destino.relative_to(RAIZ)}  ·  {titulo} (todos los juegos)")
+    return destino
+
+
 def main():
     p = argparse.ArgumentParser(description="Genera paquetes SCORM 1.2 para el Aula Virtual.",
                                 epilog="Ejemplo: python3 scorm/empaquetar.py todos")
-    p.add_argument("juego", help="rosco, ruleta, test, clasificar o «todos»")
+    p.add_argument("juego", help="rosco, ruleta, test, clasificar, pares, analisis, «todos» o «menu»")
     p.add_argument("bancos", nargs="?", help="id del tema (en la ruleta, varios unidos con +)")
     p.add_argument("--completo", action="store_true", help="paquete con todos los ficheros dentro (no se actualiza solo)")
     p.add_argument("--web", default=WEB, help="dirección de la web (para los paquetes enlazados)")
     a = p.parse_args()
 
     catalogo = json.loads((RAIZ / "data/catalogo.json").read_text(encoding="utf-8"))
-    if a.juego == "todos":
+    if a.juego == "menu":
+        if a.completo:
+            salir("el paquete «menu» solo existe enlazado (carga la web)")
+        empaquetar_menu(a.web)
+    elif a.juego == "todos":
         # Un paquete por tema, con el juego que le corresponde (los temas de juegos
         # que aún no están en el menú, como pares o análisis, se saltan).
         hechos = 0

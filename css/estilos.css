@@ -539,6 +539,7 @@ body.modo-clase .cabecera { padding-block: .25rem; }
 
 /* En SCORM el juego va dentro del Aula Virtual: sin cabecera propia. */
 body.en-scorm .marca { pointer-events: none; }
+body.en-scorm.scorm-con-menu .marca { pointer-events: auto; }
 
 /* ---------- Pares mínimos ---------- */
 

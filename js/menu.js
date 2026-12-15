@@ -70,6 +70,7 @@
   async function arrancar() {
     enScorm = Scorm.iniciar();
     document.body.classList.toggle('en-scorm', enScorm);
+    if (Scorm.conMenu()) prepararMenuScorm();
     prepararBotonSonido();
     // Enlaces internos sin recargar la página
     document.addEventListener('click', (ev) => {
@@ -90,6 +91,16 @@
       return;
     }
     enrutar();
+  }
+
+  // Paquete único del Aula Virtual: la marca de la cabecera lleva al menú de juegos.
+  function prepararMenuScorm() {
+    document.body.classList.add('scorm-con-menu');
+    const marca = document.querySelector('.cabecera .marca');
+    if (marca) {
+      marca.setAttribute('href', construirUrl({}));
+      marca.setAttribute('aria-label', 'Volver al menú de juegos');
+    }
   }
 
   function prepararBotonSonido() {
@@ -291,7 +302,7 @@
       scorm: enScorm,
       catalogo,
       cargarBanco,
-      urlMenu: enScorm ? construirUrl({ juego, banco: ids.join('+') }) : construirUrl({ juego, modo: modo === 'clase' ? 'clase' : null }),
+      urlMenu: enScorm && !Scorm.conMenu() ? construirUrl({ juego, banco: ids.join('+') }) : construirUrl({ juego, modo: modo === 'clase' ? 'clase' : null }),
     });
   }
 

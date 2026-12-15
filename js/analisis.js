@@ -262,7 +262,7 @@
 
       Comun.reemplazar(contenedor, el('div', { class: 'juego-analisis-alumno' },
         el('div', { class: 'barra-juego' },
-          ctx.scorm ? null : el('a', { class: 'btn pequeno', href: ctx.urlMenu }, '← Menú'),
+          ctx.scorm && !Scorm.conMenu() ? null : el('a', { class: 'btn pequeno', href: ctx.urlMenu }, '← Menú'),
           el('h1', { class: 'titulo-juego' }, banco.titulo, repaso ? ' · repaso' : ''),
         ),
         el('div', { class: 'marcador-alumno' }, progreso, datoAciertos),

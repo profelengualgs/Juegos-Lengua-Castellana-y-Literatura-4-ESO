@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <!-- Plantilla del paquete SCORM «enlazado». scorm/empaquetar.py --enlazado la copia como inicio.html
-     y sustituye __TITULO__ y __URL_JUEGO__. El juego se carga desde la web (GitHub Pages), así que
+     y sustituye __TITULO__, __URL_JUEGO__ y __MENU__. El juego se carga desde la web (GitHub Pages), así que
      cualquier mejora de la web aparece sola en el Aula Virtual. Esta página es la que habla con
-     Moodle: recibe la nota del juego con postMessage y la envía con la API SCORM 1.2. -->
+     Moodle: recibe la nota del juego con postMessage y la envía con la API SCORM 1.2.
+     Con __MENU__ = true (paquete único con todos los juegos), la nota del Aula Virtual es la media
+     de la mejor nota de cada tema jugado. Las mejores notas se guardan en cmi.suspend_data y, tema
+     a tema, en cmi.objectives (se ven en el informe del SCORM). El estado se deja en «incompleto»
+     para que el alumno pueda volver a entrar y seguir sumando temas en el mismo intento. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -21,12 +25,14 @@
 'use strict';
 (() => {
   const URL_JUEGO = __URL_JUEGO__;
+  const MENU = __MENU__;
   const ORIGEN = new URL(URL_JUEGO).origin;
   const marco = document.getElementById('juego');
   const aviso = document.getElementById('aviso');
   const inicio = Date.now();
   let api = null;
   let terminado = false;
+  let mejores = {};   // { "rosco:lit-modernismo-98": 80, … } solo en el paquete único
 
   function buscarEn(w) {
     for (let i = 0; w && i < 12; i++) {
@@ -43,6 +49,10 @@
       api.LMSInitialize('');
       const estado = api.LMSGetValue('cmi.core.lesson_status');
       if (!estado || estado === 'not attempted') api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+      if (MENU) {
+        try { mejores = JSON.parse(api.LMSGetValue('cmi.suspend_data') || '{}') || {}; } catch { mejores = {}; }
+        if (typeof mejores !== 'object' || Array.isArray(mejores)) mejores = {};
+      }
       api.LMSCommit('');
     } catch (e) { console.warn('SCORM: error al iniciar', e); }
   }
@@ -56,13 +66,33 @@
     if (!Number.isFinite(nota) || !api || terminado) return;
     const n = Math.max(0, Math.min(100, nota));
     try {
-      api.LMSSetValue('cmi.core.score.min', '0');
-      api.LMSSetValue('cmi.core.score.max', '100');
-      api.LMSSetValue('cmi.core.score.raw', String(n));
-      api.LMSSetValue('cmi.core.lesson_status', n >= 50 ? 'passed' : 'failed');
+      if (MENU) guardarEnGlobal(d, n);
+      else {
+        api.LMSSetValue('cmi.core.score.min', '0');
+        api.LMSSetValue('cmi.core.score.max', '100');
+        api.LMSSetValue('cmi.core.score.raw', String(n));
+        api.LMSSetValue('cmi.core.lesson_status', n >= 50 ? 'passed' : 'failed');
+      }
       api.LMSCommit('');
     } catch (e) { console.warn('SCORM: no se pudo enviar la nota', e); }
   });
+
+  function guardarEnGlobal(d, n) {
+    const limpio = (x) => String(x || '').replace(/[^A-Za-z0-9_.+-]/g, '').slice(0, 100);
+    const clave = `${limpio(d.juego)}:${limpio(d.banco)}`;
+    if (clave === ':') return;
+    mejores[clave] = Math.max(n, Number(mejores[clave]) || 0);
+    const claves = Object.keys(mejores);
+    const media = Math.round(claves.reduce((t, k) => t + Number(mejores[k]), 0) / claves.length);
+    api.LMSSetValue('cmi.core.score.min', '0');
+    api.LMSSetValue('cmi.core.score.max', '100');
+    api.LMSSetValue('cmi.core.score.raw', String(media));
+    api.LMSSetValue('cmi.suspend_data', JSON.stringify(mejores).slice(0, 4000));
+    const i = claves.indexOf(clave);
+    api.LMSSetValue(`cmi.objectives.${i}.id`, clave);
+    api.LMSSetValue(`cmi.objectives.${i}.score.raw`, String(mejores[clave]));
+    api.LMSSetValue(`cmi.objectives.${i}.status`, mejores[clave] >= 50 ? 'passed' : 'failed');
+  }
 
   function tiempoSesion() {
     const s = Math.floor((Date.now() - inicio) / 1000);

@@ -141,6 +141,10 @@ opciones, dividir la estructura tocando los puntos de corte entre partes e ident
   de GitHub Pages en un iframe con `&scorm=puente`; el juego manda la nota con
   `postMessage({ tipo: 'juegos-lengua:nota', nota })` y la página del paquete habla con la API de Moodle.
   Así las mejoras de la web llegan solas al Aula Virtual. No cambiar los `id` de bancos ya publicados.
+  `empaquetar.py menu` crea un único paquete (`?scorm=menu`) que abre el menú con todos los juegos; el
+  juego manda también `juego` y `banco`, y `puente.html` pone como nota la media de la mejor nota de cada
+  tema jugado (guardadas en `cmi.suspend_data` y `cmi.objectives`). Sin `masteryscore` y con estado
+  `incomplete`, para que Moodle no cierre el intento y el alumno pueda seguir sumando temas.
 
 ## Formatos de datos
 
