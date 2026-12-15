@@ -1,0 +1,224 @@
+{
+  "id": "valores-se",
+  "titulo": "Valores del se",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "preguntas": [
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se venden pisos»?",
+      "opciones": [
+        "Reflexivo",
+        "Pasiva refleja",
+        "Impersonal",
+        "Recíproco"
+      ],
+      "correcta": 1,
+      "explicacion": "«Pisos» es el sujeto y concuerda con el verbo: si decimos «Se vende un piso», el verbo pasa a singular.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Juan se lava»?",
+      "opciones": [
+        "Reflexivo",
+        "Recíproco",
+        "Verbo pronominal",
+        "Impersonal"
+      ],
+      "correcta": 0,
+      "explicacion": "Juan realiza la acción sobre sí mismo: «se» es CD (Juan lava a Juan).",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «María se lava las manos»?",
+      "opciones": [
+        "Pasiva refleja",
+        "Se = le",
+        "Reflexivo",
+        "Dativo ético"
+      ],
+      "correcta": 2,
+      "explicacion": "Es reflexivo con función de CI: el CD es «las manos» y la acción recae en la propia María.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Ana y Luis se escriben cartas»?",
+      "opciones": [
+        "Reflexivo",
+        "Recíproco",
+        "Impersonal",
+        "Se = le"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada uno escribe al otro: podemos añadir «el uno al otro».",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se vive bien aquí»?",
+      "opciones": [
+        "Impersonal",
+        "Pasiva refleja",
+        "Verbo pronominal",
+        "Reflexivo"
+      ],
+      "correcta": 0,
+      "explicacion": "No hay sujeto posible y el verbo va siempre en 3.ª persona del singular.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se lo di a Pedro»?",
+      "opciones": [
+        "Reflexivo",
+        "Dativo ético",
+        "Se = le",
+        "Recíproco"
+      ],
+      "correcta": 2,
+      "explicacion": "Es el pronombre «le» (CI, «a Pedro») que se convierte en «se» delante de «lo»: le lo → se lo.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se comió toda la tarta»?",
+      "opciones": [
+        "Dativo ético",
+        "Pasiva refleja",
+        "Reflexivo",
+        "Impersonal"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede suprimirse sin cambiar el significado básico («Comió toda la tarta»); solo añade intensidad o implicación del sujeto.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se arrepintió de todo»?",
+      "opciones": [
+        "Reflexivo",
+        "Verbo pronominal",
+        "Recíproco",
+        "Dativo ético"
+      ],
+      "correcta": 1,
+      "explicacion": "«Arrepentirse» solo existe con el pronombre: no se puede decir «arrepintió». «Se» forma parte del verbo y no tiene función.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se busca a los culpables»?",
+      "opciones": [
+        "Pasiva refleja",
+        "Impersonal",
+        "Recíproco",
+        "Se = le"
+      ],
+      "correcta": 1,
+      "explicacion": "«A los culpables» es CD (lleva «a» de persona), así que no puede ser sujeto: la oración es impersonal. Compárala con «Se buscan los culpables» (pasiva refleja).",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se alquilan bicicletas»?",
+      "opciones": [
+        "Impersonal",
+        "Pasiva refleja",
+        "Reflexivo",
+        "Verbo pronominal"
+      ],
+      "correcta": 1,
+      "explicacion": "«Bicicletas» es el sujeto: el verbo concuerda con él en plural.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se queja constantemente»?",
+      "opciones": [
+        "Verbo pronominal",
+        "Reflexivo",
+        "Impersonal",
+        "Dativo ético"
+      ],
+      "correcta": 0,
+      "explicacion": "«Quejarse» es un verbo pronominal: no existe «quejar».",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se lo conté a mi madre»?",
+      "opciones": [
+        "Se = le",
+        "Reflexivo",
+        "Recíproco",
+        "Pasiva refleja"
+      ],
+      "correcta": 0,
+      "explicacion": "Le (a mi madre) + lo → se lo. «Se» funciona como CI.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Los dos hermanos se pelean a menudo»?",
+      "opciones": [
+        "Reflexivo",
+        "Recíproco",
+        "Verbo pronominal",
+        "Impersonal"
+      ],
+      "correcta": 1,
+      "explicacion": "La acción va de uno a otro: «se pelean el uno con el otro».",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se bebió dos litros de agua»?",
+      "opciones": [
+        "Pasiva refleja",
+        "Dativo ético",
+        "Se = le",
+        "Reflexivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Si lo quitamos («Bebió dos litros de agua») la oración sigue siendo correcta: es expresivo.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se está muy bien en la playa»?",
+      "opciones": [
+        "Pasiva refleja",
+        "Reflexivo",
+        "Impersonal",
+        "Recíproco"
+      ],
+      "correcta": 2,
+      "explicacion": "No hay ningún sujeto que concuerde con el verbo: es una oración impersonal con «se».",
+      "revisar": true
+    },
+    {
+      "tipo": "abierta",
+      "enunciado": "Escribe el valor de «se» en «Pedro se mira en el espejo».",
+      "respuesta": "reflexivo",
+      "aceptadas": [
+        "se reflexivo",
+        "reflexivo directo",
+        "reflexivo de CD"
+      ],
+      "revisar": true
+    },
+    {
+      "tipo": "abierta",
+      "enunciado": "Escribe el valor de «se» en «Se necesitan voluntarios».",
+      "respuesta": "pasiva refleja",
+      "aceptadas": [
+        "pasivo reflejo",
+        "pasiva-refleja"
+      ],
+      "revisar": true
+    }
+  ]
+}

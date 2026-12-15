@@ -1,0 +1,140 @@
+{
+  "id": "clasificar-perifrasis",
+  "titulo": "Clasifica las perífrasis verbales",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "pregunta": "¿Qué tipo de perífrasis es?",
+  "cajas": [
+    "Modal de obligación",
+    "Modal de posibilidad",
+    "Aspectual ingresiva",
+    "Aspectual incoativa",
+    "Aspectual durativa",
+    "Aspectual terminativa",
+    "Aspectual reiterativa",
+    "Aspectual habitual",
+    "No es perífrasis"
+  ],
+  "elementos": [
+    {
+      "texto": "Tengo que estudiar",
+      "caja": "Modal de obligación",
+      "explicacion": "tener que + infinitivo",
+      "revisar": true
+    },
+    {
+      "texto": "Hay que llegar pronto",
+      "caja": "Modal de obligación",
+      "explicacion": "haber que + infinitivo (impersonal)",
+      "revisar": true
+    },
+    {
+      "texto": "Debes descansar más",
+      "caja": "Modal de obligación",
+      "explicacion": "deber + infinitivo: obligación",
+      "revisar": true
+    },
+    {
+      "texto": "Deben de ser las ocho",
+      "caja": "Modal de posibilidad",
+      "explicacion": "deber de + infinitivo: probabilidad o suposición",
+      "revisar": true
+    },
+    {
+      "texto": "Puede llover esta tarde",
+      "caja": "Modal de posibilidad",
+      "explicacion": "poder + infinitivo",
+      "revisar": true
+    },
+    {
+      "texto": "Voy a salir ahora",
+      "caja": "Aspectual ingresiva",
+      "explicacion": "ir a + infinitivo: la acción está a punto de empezar",
+      "revisar": true
+    },
+    {
+      "texto": "Está a punto de llover",
+      "caja": "Aspectual ingresiva",
+      "explicacion": "estar a punto de + infinitivo",
+      "revisar": true
+    },
+    {
+      "texto": "Se puso a llorar",
+      "caja": "Aspectual incoativa",
+      "explicacion": "ponerse a + infinitivo: comienzo de la acción",
+      "revisar": true
+    },
+    {
+      "texto": "Empezó a nevar",
+      "caja": "Aspectual incoativa",
+      "explicacion": "empezar a + infinitivo",
+      "revisar": true
+    },
+    {
+      "texto": "Está estudiando",
+      "caja": "Aspectual durativa",
+      "explicacion": "estar + gerundio: acción en desarrollo",
+      "revisar": true
+    },
+    {
+      "texto": "Sigue lloviendo",
+      "caja": "Aspectual durativa",
+      "explicacion": "seguir + gerundio",
+      "revisar": true
+    },
+    {
+      "texto": "Lleva tres años trabajando aquí",
+      "caja": "Aspectual durativa",
+      "explicacion": "llevar + gerundio",
+      "revisar": true
+    },
+    {
+      "texto": "Dejó de fumar",
+      "caja": "Aspectual terminativa",
+      "explicacion": "dejar de + infinitivo: fin de la acción",
+      "revisar": true
+    },
+    {
+      "texto": "Acabo de llegar",
+      "caja": "Aspectual terminativa",
+      "explicacion": "acabar de + infinitivo",
+      "revisar": true
+    },
+    {
+      "texto": "Ha terminado de comer",
+      "caja": "Aspectual terminativa",
+      "explicacion": "terminar de + infinitivo",
+      "revisar": true
+    },
+    {
+      "texto": "Volvió a suspender",
+      "caja": "Aspectual reiterativa",
+      "explicacion": "volver a + infinitivo: repetición",
+      "revisar": true
+    },
+    {
+      "texto": "Suele madrugar",
+      "caja": "Aspectual habitual",
+      "explicacion": "soler + infinitivo: costumbre",
+      "revisar": true
+    },
+    {
+      "texto": "Voy a Madrid",
+      "caja": "No es perífrasis",
+      "explicacion": "«a Madrid» es un complemento de lugar, no un infinitivo: «ir» conserva su significado de movimiento.",
+      "revisar": true
+    },
+    {
+      "texto": "Volvió a casa",
+      "caja": "No es perífrasis",
+      "explicacion": "«volver» significa regresar; «a casa» es un complemento.",
+      "revisar": true
+    },
+    {
+      "texto": "Deseo viajar",
+      "caja": "No es perífrasis",
+      "explicacion": "«viajar» es el CD de «deseo» (lo deseo): cada verbo conserva su significado.",
+      "revisar": true
+    }
+  ]
+}

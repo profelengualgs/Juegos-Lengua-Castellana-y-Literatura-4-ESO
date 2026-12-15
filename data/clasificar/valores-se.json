@@ -1,0 +1,144 @@
+{
+  "id": "clasificar-valores-se",
+  "titulo": "Clasifica los valores del se",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "pregunta": "¿Qué valor tiene el se?",
+  "cajas": [
+    "Reflexivo",
+    "Recíproco",
+    "Pasiva refleja",
+    "Impersonal",
+    "Dativo ético",
+    "Se = le",
+    "Verbo pronominal"
+  ],
+  "elementos": [
+    {
+      "texto": "El niño se viste solo",
+      "caja": "Reflexivo",
+      "explicacion": "El niño viste al niño: «se» es CD.",
+      "revisar": true
+    },
+    {
+      "texto": "Pedro se pone la chaqueta",
+      "caja": "Reflexivo",
+      "explicacion": "El CD es «la chaqueta»; «se» es CI reflexivo.",
+      "revisar": true
+    },
+    {
+      "texto": "Se mira en el espejo",
+      "caja": "Reflexivo",
+      "explicacion": "Se mira a sí mismo.",
+      "revisar": true
+    },
+    {
+      "texto": "Los novios se besaron",
+      "caja": "Recíproco",
+      "explicacion": "Se besaron el uno al otro.",
+      "revisar": true
+    },
+    {
+      "texto": "Mis primos se llaman todos los días",
+      "caja": "Recíproco",
+      "explicacion": "Cada uno llama al otro.",
+      "revisar": true
+    },
+    {
+      "texto": "Se saludaron al llegar",
+      "caja": "Recíproco",
+      "explicacion": "Admite «mutuamente».",
+      "revisar": true
+    },
+    {
+      "texto": "Se necesitan voluntarios",
+      "caja": "Pasiva refleja",
+      "explicacion": "«Voluntarios» es el sujeto: «Se necesita un voluntario».",
+      "revisar": true
+    },
+    {
+      "texto": "Se publicaron las notas ayer",
+      "caja": "Pasiva refleja",
+      "explicacion": "«Las notas» concuerda con el verbo en plural.",
+      "revisar": true
+    },
+    {
+      "texto": "Se venden pisos",
+      "caja": "Pasiva refleja",
+      "explicacion": "El sujeto «pisos» concuerda con «venden».",
+      "revisar": true
+    },
+    {
+      "texto": "Se vive bien aquí",
+      "caja": "Impersonal",
+      "explicacion": "No hay sujeto posible.",
+      "revisar": true
+    },
+    {
+      "texto": "Se trabaja mucho en esta empresa",
+      "caja": "Impersonal",
+      "explicacion": "Verbo en 3.ª del singular sin sujeto.",
+      "revisar": true
+    },
+    {
+      "texto": "Se avisó a los vecinos",
+      "caja": "Impersonal",
+      "explicacion": "«A los vecinos» es CD: no puede ser sujeto.",
+      "revisar": true
+    },
+    {
+      "texto": "Se comió toda la tarta",
+      "caja": "Dativo ético",
+      "explicacion": "Se puede quitar: «Comió toda la tarta».",
+      "revisar": true
+    },
+    {
+      "texto": "Se leyó el libro en un día",
+      "caja": "Dativo ético",
+      "explicacion": "Expresivo: «Leyó el libro en un día».",
+      "revisar": true
+    },
+    {
+      "texto": "Se bebió el zumo de un trago",
+      "caja": "Dativo ético",
+      "explicacion": "Intensifica la implicación del sujeto.",
+      "revisar": true
+    },
+    {
+      "texto": "Se lo regalé a mi hermana",
+      "caja": "Se = le",
+      "explicacion": "le lo → se lo (CI).",
+      "revisar": true
+    },
+    {
+      "texto": "Se la presté a Luis",
+      "caja": "Se = le",
+      "explicacion": "le la → se la (CI).",
+      "revisar": true
+    },
+    {
+      "texto": "Se las devolví ayer",
+      "caja": "Se = le",
+      "explicacion": "le las → se las (CI).",
+      "revisar": true
+    },
+    {
+      "texto": "Se arrepiente de todo",
+      "caja": "Verbo pronominal",
+      "explicacion": "No existe «arrepentir».",
+      "revisar": true
+    },
+    {
+      "texto": "Se atrevió a saltar",
+      "caja": "Verbo pronominal",
+      "explicacion": "No existe «atrever».",
+      "revisar": true
+    },
+    {
+      "texto": "Se queja de todo",
+      "caja": "Verbo pronominal",
+      "explicacion": "«Quejarse» siempre lleva pronombre.",
+      "revisar": true
+    }
+  ]
+}

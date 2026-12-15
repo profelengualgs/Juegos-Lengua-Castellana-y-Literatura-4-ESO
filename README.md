@@ -198,9 +198,6 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 Cada `caja` de los elementos debe escribirse exactamente igual que en `cajas`. Opcional:
 `"pregunta": "¿Qué valor tiene el se?"` cambia el texto que sale encima de cada tarjeta en clase y en la Ruleta.
 
-Los bancos `ejemplo-valores-se` y `ejemplo-clasificar-se` son solo de muestra (3 o 4 elementos marcados
-para revisar): bórralos del catálogo cuando tengas los tuyos.
-
 ### Validar los datos
 
 ```bash

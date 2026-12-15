@@ -1,0 +1,146 @@
+{
+  "id": "clasificar-categorias",
+  "titulo": "Clasifica las categorías gramaticales",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "pregunta": "¿Qué categoría gramatical es?",
+  "cajas": [
+    "Sustantivo",
+    "Adjetivo",
+    "Determinante",
+    "Pronombre",
+    "Verbo",
+    "Adverbio",
+    "Preposición",
+    "Conjunción",
+    "Interjección"
+  ],
+  "elementos": [
+    {
+      "texto": "«bajo» en «Está bajo la mesa»",
+      "caja": "Preposición",
+      "explicacion": "Introduce el término «la mesa».",
+      "revisar": true
+    },
+    {
+      "texto": "«bajo» en «Mi hermano es bajo»",
+      "caja": "Adjetivo",
+      "explicacion": "Expresa una cualidad de «mi hermano».",
+      "revisar": true
+    },
+    {
+      "texto": "«bajo» en «Habla bajo»",
+      "caja": "Adverbio",
+      "explicacion": "Modifica al verbo: habla de qué manera.",
+      "revisar": true
+    },
+    {
+      "texto": "«bajo» en «Toca el bajo en un grupo»",
+      "caja": "Sustantivo",
+      "explicacion": "Va con determinante y es núcleo de un SN.",
+      "revisar": true
+    },
+    {
+      "texto": "«bajo» en «Bajo las escaleras»",
+      "caja": "Verbo",
+      "explicacion": "Es el verbo «bajar» en 1.ª persona del presente.",
+      "revisar": true
+    },
+    {
+      "texto": "«que» en «Quiero que vengas»",
+      "caja": "Conjunción",
+      "explicacion": "Introduce una proposición sustantiva y no tiene función.",
+      "revisar": true
+    },
+    {
+      "texto": "«que» en «El libro que leí»",
+      "caja": "Pronombre",
+      "explicacion": "Relativo: equivale a «el libro» y es CD de «leí».",
+      "revisar": true
+    },
+    {
+      "texto": "«qué» en «¿Qué libro quieres?»",
+      "caja": "Determinante",
+      "explicacion": "Interrogativo que acompaña al sustantivo «libro».",
+      "revisar": true
+    },
+    {
+      "texto": "«su» en «Su casa es grande»",
+      "caja": "Determinante",
+      "explicacion": "Posesivo que acompaña a «casa».",
+      "revisar": true
+    },
+    {
+      "texto": "«suyo» en «El suyo es mejor»",
+      "caja": "Pronombre",
+      "explicacion": "Posesivo que sustituye al sustantivo.",
+      "revisar": true
+    },
+    {
+      "texto": "«la» en «La compré ayer»",
+      "caja": "Pronombre",
+      "explicacion": "Pronombre personal átono, CD.",
+      "revisar": true
+    },
+    {
+      "texto": "«la» en «La casa es nueva»",
+      "caja": "Determinante",
+      "explicacion": "Artículo que acompaña a «casa».",
+      "revisar": true
+    },
+    {
+      "texto": "«mucho» en «Come mucho»",
+      "caja": "Adverbio",
+      "explicacion": "Modifica al verbo (cantidad).",
+      "revisar": true
+    },
+    {
+      "texto": "«mucho» en «Tiene mucho dinero»",
+      "caja": "Determinante",
+      "explicacion": "Cuantificador que acompaña a «dinero».",
+      "revisar": true
+    },
+    {
+      "texto": "«pero» en «Es caro, pero bonito»",
+      "caja": "Conjunción",
+      "explicacion": "Conjunción adversativa.",
+      "revisar": true
+    },
+    {
+      "texto": "«ay» en «¡Ay, qué daño!»",
+      "caja": "Interjección",
+      "explicacion": "Expresa una emoción y forma un enunciado por sí sola.",
+      "revisar": true
+    },
+    {
+      "texto": "«según» en «Según el profesor, es fácil»",
+      "caja": "Preposición",
+      "explicacion": "Introduce el término «el profesor».",
+      "revisar": true
+    },
+    {
+      "texto": "«cantar» en «El cantar de los pájaros»",
+      "caja": "Sustantivo",
+      "explicacion": "Infinitivo sustantivado: lleva artículo.",
+      "revisar": true
+    },
+    {
+      "texto": "«rápido» en «Corre rápido»",
+      "caja": "Adverbio",
+      "explicacion": "Modifica al verbo: equivale a «rápidamente».",
+      "revisar": true
+    },
+    {
+      "texto": "«si» en «Si llueve, no iré»",
+      "caja": "Conjunción",
+      "explicacion": "Conjunción condicional.",
+      "revisar": true
+    },
+    {
+      "texto": "«sí» en «Dijo que sí»",
+      "caja": "Adverbio",
+      "explicacion": "Adverbio de afirmación.",
+      "revisar": true
+    }
+  ]
+}
