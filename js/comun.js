@@ -299,7 +299,7 @@ const Comun = (() => {
     return codigo;
   }
 
-  const NOMBRES_JUEGO = { rosco: 'Rosco', ruleta: 'Ruleta', test: 'Test', clasificar: 'Clasificar' };
+  const NOMBRES_JUEGO = { rosco: 'Rosco', ruleta: 'Ruleta', test: 'Test', clasificar: 'Clasificar', pares: 'Pares mínimos', analisis: 'Análisis guiado' };
 
   /**
    * Bloque para pedir nombre corto o número de lista y mostrar el código.

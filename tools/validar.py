@@ -205,6 +205,12 @@ def validar_analisis(d, donde):
             for k in pr.get("nexo") or []:
                 if not (isinstance(k, int) and 0 <= k < n):
                     error(so, f"nexo en la palabra {k} fuera de rango")
+        verbos = o.get("verbos")
+        if verbos is not None:
+            if not isinstance(verbos, list) or not all(isinstance(k, int) and 0 <= k < n for k in verbos):
+                error(so, f"«verbos» debe ser una lista de números de palabra entre 0 y {n - 1}")
+        elif not any(c.get("etiqueta") == "NV" for c in o.get("constituyentes") or []):
+            aviso(so, "sin «verbos» ni constituyente «NV»: el juego se saltará el paso de los verbos")
     if not d.get("oraciones"):
         error(donde, "falta la lista «oraciones»")
 

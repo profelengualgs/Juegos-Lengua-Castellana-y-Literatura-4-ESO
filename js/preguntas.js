@@ -320,7 +320,8 @@ const Preguntas = (() => {
   const TIEMPOS = [0, 15, 20, 30, 45, 60, 90, 120];
 
   /**
-   * datos: { ctx, titulo, items, clave, textoOpciones?, ayuda? }
+   * datos: { ctx, titulo, items, clave, textoOpciones?, ayuda?, cabecera? }
+   * Si una pregunta trae dibujar() o dibujarSolucion(), se usan en lugar del enunciado o de la solución en texto.
    * Cada pregunta es para un equipo; el turno rota en cada pregunta. Acierto: +1 punto.
    */
   function partidaClase(contenedor, datos) {
@@ -337,6 +338,7 @@ const Preguntas = (() => {
       Comun.reemplazar(contenedor, el('section', { class: 'tarjeta config-clase' },
         el('div', { class: 'barra-juego' }, el('a', { class: 'btn pequeno', href: ctx.urlMenu }, '← Menú')),
         titulo,
+        datos.cabecera || null,
         el('p', { class: 'subtitulo' }, `${ctx.bancos.map((b) => b.titulo).join(' + ')} · ${items.length} preguntas en el banco`),
         el('div', { class: 'config-fila' },
           selector,
@@ -421,11 +423,15 @@ const Preguntas = (() => {
         const partes = [
           el('p', { class: 'turno-de', style: `--color-equipo:${e.color}` }, el('strong', {}, e.nombre)),
           item.previo ? el('p', { class: 'pregunta-tipo grande' }, item.previo) : null,
-          el('p', { class: 'pregunta-definicion grande' }, item.enunciado),
+          item.dibujar
+            ? el('div', { class: 'pregunta-definicion grande' }, item.dibujar())
+            : el('p', { class: 'pregunta-definicion grande' }, item.enunciado),
           item.tipo === 'test' ? el('ol', { class: `opciones-clase${item.opciones.length > 4 ? ' muchas' : ''}` }, item.opciones.map((op, i) => el('li', {
             class: revelar && i === item.correcta ? 'correcta' : '' },
           revelar && i === item.correcta ? el('span', { 'aria-hidden': 'true' }, '✓ ') : null, op))) : null,
-          item.tipo !== 'test' && solucionVisible && fase === 'pregunta' ? el('p', { class: 'solucion-profe' }, `Solución: ${item.respuesta}`) : null,
+          item.tipo !== 'test' && solucionVisible && fase === 'pregunta'
+            ? (item.dibujarSolucion ? el('div', { class: 'solucion-profe' }, item.dibujarSolucion()) : el('p', { class: 'solucion-profe' }, `Solución: ${item.respuesta}`))
+            : null,
         ];
         if (fase === 'pregunta') {
           if (tiempoAgotado) partes.push(el('p', { class: 'mensaje-clase tiempo' }, '⏰ ¡Tiempo!'));
@@ -437,7 +443,7 @@ const Preguntas = (() => {
         } else {
           partes.push(el('div', { class: 'correccion visible' },
             mensaje ? el('p', { class: `mensaje-clase ${mensaje.tipo}` }, mensaje.texto) : null,
-            Comun.bloqueSolucion(item)),
+            item.dibujarSolucion ? item.dibujarSolucion() : Comun.bloqueSolucion(item)),
           el('button', { class: 'btn primario grande', onclick: siguiente }, numero >= mazo.length ? 'Ver clasificación (Espacio)' : 'Siguiente (Espacio)'));
         }
         return partes;

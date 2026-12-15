@@ -23,6 +23,8 @@ ADMITE = {
     "ruleta": {"rosco", "test", "preguntas", "ruleta", "clasificar"},
     "test": {"test", "preguntas"},
     "clasificar": {"clasificar"},
+    "pares": {"pares"},
+    "analisis": {"analisis"},
 }
 FICHEROS_COMUNES = [
     "index.html",
@@ -34,12 +36,14 @@ FICHEROS_COMUNES = [
     "js/ruleta.js",
     "js/test.js",
     "js/clasificar.js",
+    "js/pares.js",
+    "js/analisis.js",
     "js/menu.js",
     "img/logo.png",
     "img/icono.png",
     "img/icono-apple.png",
 ]
-NOMBRES = {"rosco": "Rosco", "ruleta": "Ruleta", "test": "Test", "clasificar": "Clasificar"}
+NOMBRES = {"rosco": "Rosco", "ruleta": "Ruleta", "test": "Test", "clasificar": "Clasificar", "pares": "Pares mínimos", "analisis": "Análisis guiado"}
 
 
 def salir(msg):

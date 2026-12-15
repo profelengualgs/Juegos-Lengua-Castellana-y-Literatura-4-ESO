@@ -123,8 +123,8 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 }
 ```
 
-- `juego`: `rosco`, `test`, `clasificar` o `analisis`. Los tres primeros sirven también en la Ruleta.
-  (`analisis` se usará en el juego de análisis guiado, fase 3; de momento no sale en el menú.)
+- `juego`: `rosco`, `test`, `clasificar`, `pares` o `analisis`. Los tres primeros sirven también en la Ruleta.
+- `corto` (opcional): nombre corto. En el análisis guiado es el texto del selector de nivel («Simple», «Coordinadas»…).
 - `bloque`: `gramatica`, `literatura` o `textos` (decide el color).
 - `evaluacion`: 1, 2 o 3 (agrupa los temas en el menú).
 - `id`: igual que el `id` de dentro del fichero. Es lo que aparece en el código de resultado.
@@ -198,6 +198,26 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 Cada `caja` de los elementos debe escribirse exactamente igual que en `cajas`. Opcional:
 `"pregunta": "¿Qué valor tiene el se?"` cambia el texto que sale encima de cada tarjeta en clase y en la Ruleta.
 
+### Pares mínimos (`data/pares/*.json`)
+
+Cada par tiene las oraciones `a` y `b`, el trozo que se resalta en cada una (`segmento_a`, `segmento_b`,
+copiado tal cual de la oración), su función (`funcion_a`, `funcion_b`), las `opciones` entre las que se
+elige (deben incluir las dos funciones) y la `explicacion`, que se muestra si el alumno falla.
+
+### Análisis guiado (`data/analisis/*.json`)
+
+Las palabras se cuentan separando por espacios, empezando en 0; la puntuación va pegada a la palabra
+(«fiesta,» es una palabra). En cada oración:
+
+- `verbos` (opcional): números de las palabras que el alumno debe tocar en el paso 1. Si no está, se
+  toman las palabras de los constituyentes con etiqueta `NV`.
+- `proposiciones`: `inicio`, `fin`, `nexo` (lista de números de palabra; vacía si no hay) y `tipo`.
+- `constituyentes`: `inicio`, `fin` y `etiqueta`.
+
+El desplegable del tipo de proposición ofrece las etiquetas de `etiquetas_validas` que se usan como
+`tipo` en el fichero (y las que empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»); el de los
+constituyentes, todas las demás.
+
 ### Validar los datos
 
 ```bash
@@ -262,11 +282,14 @@ js/rosco.js
 js/ruleta.js
 js/test.js
 js/clasificar.js
+js/pares.js           pares mínimos
+js/analisis.js        análisis guiado por pasos
 data/catalogo.json    lista de temas
 data/roscos/*.json
 data/preguntas/*.json
 data/clasificar/*.json
-data/analisis/*.json  (para la fase 3)
+data/pares/*.json
+data/analisis/*.json
 scorm/empaquetar.py   genera los .zip SCORM
 tools/validar.py      valida los JSON de data/
 ```

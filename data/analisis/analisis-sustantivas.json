@@ -31,6 +31,10 @@
   "oraciones": [
     {
       "texto": "Me gusta que vengas",
+      "verbos": [
+        1,
+        3
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -62,6 +66,10 @@
     },
     {
       "texto": "Es importante que leas cada día",
+      "verbos": [
+        0,
+        3
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -93,6 +101,10 @@
     },
     {
       "texto": "Quiero que estudies más",
+      "verbos": [
+        0,
+        2
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -114,6 +126,10 @@
     },
     {
       "texto": "Mi madre dijo que llegaría tarde",
+      "verbos": [
+        2,
+        4
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -140,6 +156,10 @@
     },
     {
       "texto": "Le pregunté si vendría a la fiesta",
+      "verbos": [
+        1,
+        3
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -166,6 +186,11 @@
     },
     {
       "texto": "No sé quién ha llamado",
+      "verbos": [
+        1,
+        3,
+        4
+      ],
       "constituyentes": [
         {
           "inicio": 1,
@@ -187,6 +212,11 @@
     },
     {
       "texto": "Me alegro de que hayas aprobado",
+      "verbos": [
+        1,
+        4,
+        5
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -209,6 +239,10 @@
     },
     {
       "texto": "Mi deseo es que seas feliz",
+      "verbos": [
+        2,
+        4
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -235,6 +269,10 @@
     },
     {
       "texto": "Tengo miedo de que llueva",
+      "verbos": [
+        0,
+        4
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -262,6 +300,10 @@
     },
     {
       "texto": "Estoy seguro de que aprobarás",
+      "verbos": [
+        0,
+        4
+      ],
       "constituyentes": [
         {
           "inicio": 0,

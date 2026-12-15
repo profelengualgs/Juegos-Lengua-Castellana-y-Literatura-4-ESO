@@ -194,11 +194,15 @@ Letras del rosco: A B C D E F G H I J L M N Ñ O P Q R S T U V X Y Z.
 ```json
 { "id": "…", "nivel": "simple|coordinada|yuxtapuesta|sustantiva|adjetiva",
   "etiquetas_validas": ["SN Sujeto", "SV PV", "CD", "CI", "CC Lugar", "C. Locativo", "…"],
-  "oraciones": [ { "texto": "…",
+  "oraciones": [ { "texto": "…", "verbos": [2],
     "constituyentes": [ { "inicio": 0, "fin": 2, "etiqueta": "SN Sujeto" } ],
     "proposiciones": [ { "inicio": 0, "fin": 5, "tipo": "…", "nexo": [3] } ] } ] }
 ```
 `inicio` y `fin` son índices de palabra, empezando en 0 e incluyendo los dos extremos.
+Las palabras se separan por espacios (la puntuación va pegada a la palabra). `verbos` es opcional: si falta,
+se usan las palabras de los constituyentes `NV`. Los tipos de proposición del desplegable son las etiquetas
+usadas como `tipo` (más las que empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»); el resto son etiquetas
+de constituyente.
 
 ## Diseño
 

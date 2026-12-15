@@ -30,8 +30,20 @@
       admite: ['clasificar'],
       multiple: false,
     },
+    pares: {
+      nombre: 'Pares mínimos',
+      descripcion: 'Dos oraciones casi iguales: ¿qué función cumple el segmento resaltado en cada una?',
+      admite: ['pares'],
+      multiple: false,
+    },
+    analisis: {
+      nombre: 'Análisis guiado',
+      descripcion: 'Analiza oraciones paso a paso tocando las palabras: verbos, proposiciones y constituyentes.',
+      admite: ['analisis'],
+      multiple: false,
+    },
   };
-  const NOMBRE_TIPO = { rosco: 'Rosco', test: 'Test', preguntas: 'Test', ruleta: 'Test', clasificar: 'Clasificar' };
+  const NOMBRE_TIPO = { rosco: 'Rosco', test: 'Test', preguntas: 'Test', ruleta: 'Test', clasificar: 'Clasificar', pares: 'Pares mínimos', analisis: 'Análisis guiado' };
   const ORDEN_BLOQUES = ['gramatica', 'literatura', 'textos'];
 
   const app = document.getElementById('app');
@@ -301,7 +313,20 @@
     enfocar(titulo);
   }
 
-  const ICONOS = { rosco: iconoRosco, ruleta: iconoRuleta, test: iconoTest, clasificar: iconoClasificar };
+  const ICONOS = { rosco: iconoRosco, ruleta: iconoRuleta, test: iconoTest, clasificar: iconoClasificar, pares: iconoPares, analisis: iconoAnalisis };
+
+  function iconoPares() {
+    return svg('<rect x="6" y="8" width="52" height="20" rx="6" fill="#1f5fbf"/><rect x="6" y="36" width="52" height="20" rx="6" fill="#0e7490"/>'
+      + '<rect x="30" y="13" width="22" height="10" rx="3" fill="#fde68a"/><rect x="26" y="41" width="26" height="10" rx="3" fill="#fde68a"/>'
+      + '<rect x="12" y="16" width="12" height="4" rx="2" fill="#fff"/><rect x="12" y="44" width="9" height="4" rx="2" fill="#fff"/>');
+  }
+
+  function iconoAnalisis() {
+    return svg('<rect x="4" y="10" width="14" height="10" rx="3" fill="currentColor"/><rect x="21" y="10" width="18" height="10" rx="3" fill="currentColor"/>'
+      + '<rect x="42" y="10" width="18" height="10" rx="3" fill="currentColor"/>'
+      + '<rect x="4" y="26" width="14" height="9" rx="2" fill="#1f5fbf"/><rect x="21" y="26" width="39" height="9" rx="2" fill="#17803d"/>'
+      + '<rect x="4" y="41" width="56" height="9" rx="2" fill="#ca8a04"/>');
+  }
 
   function svg(contenido) {
     const ns = 'http://www.w3.org/2000/svg';
