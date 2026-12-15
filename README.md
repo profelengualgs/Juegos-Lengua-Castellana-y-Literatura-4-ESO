@@ -1,0 +1,241 @@
+# Juegos de repaso · Lengua Castellana y Literatura 4.º ESO
+
+Juegos web para repasar la materia desde el móvil o el ordenador, con un modo para jugar en clase por
+equipos con el proyector. No necesitan instalación, no usan cookies ni analítica y no envían datos a
+ningún sitio: el progreso se guarda solo en el navegador de cada dispositivo.
+
+**Fase 1 (lista):** Rosco y Ruleta, cada uno con modo alumno y modo clase, código de resultado,
+página para comprobar códigos y paquetes SCORM para el Aula Virtual.
+
+---
+
+## Probar en tu ordenador
+
+Abrir `index.html` con doble clic **no funciona** (el navegador no deja cargar los temas desde el disco).
+Hay que levantar un servidor sencillo desde la carpeta del proyecto:
+
+```bash
+python3 -m http.server 8000
+```
+
+y abrir <http://localhost:8000> en el navegador. Para verlo en el móvil, conectado a la misma wifi,
+abre `http://IP-DEL-ORDENADOR:8000`.
+
+## Publicar en GitHub Pages
+
+1. Sube todos los ficheros a un repositorio de GitHub (rama `main`).
+2. En el repositorio: **Settings › Pages › Build and deployment › Source: Deploy from a branch**,
+   rama `main`, carpeta `/ (root)`.
+3. Al cabo de un minuto estará en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+
+Cada vez que subas cambios, la web se actualiza sola.
+
+## Cómo se juega
+
+**Menú:** elegir juego → elegir tema → elegir modo.
+
+- **Modo alumno:** individual, escribiendo las respuestas. La corrección no tiene en cuenta mayúsculas,
+  tildes, espacios sobrantes ni el artículo inicial (*el, la, los, las*), pero **la ñ sí cuenta**.
+  Tras cada fallo se muestra la respuesta correcta con su explicación o ejemplo. Al final: repaso de
+  fallos, botón «Repetir solo lo que fallé» y código de resultado.
+- **Modo clase:** para el proyector. La profesora valida en voz alta. Se puede entrar con el botón
+  «Modo clase» de la portada o añadiendo `?modo=clase` a la dirección.
+
+### Rosco
+
+- **Alumno:** tres niveles, con el tiempo calculado según las letras que tienen pregunta:
+  Tranquilo (12 s por letra), Normal (10 s, por defecto) y Reto (6 s). También se puede jugar sin reloj.
+  El reloj se para mientras se lee la corrección de un fallo. Las letras pasadas vuelven en la
+  siguiente vuelta. Las letras sin pregunta salen apagadas y se saltan.
+- **Clase:** dos roscos enfrentados (equipo A y B), cada uno con su reloj (2–5 minutos, 3 por defecto).
+  Cada equipo puede tener un tema distinto. El equipo sigue mientras acierta; al fallar o pasar, su
+  reloj se para y el turno cambia. Gana quien más acierte; en empate, quien menos falle.
+- Si una letra tiene varias pistas en el JSON, en cada partida se elige una al azar.
+
+### Ruleta
+
+- Se pueden elegir varios temas: cada uno es una casilla de la rueda. Sirven los roscos (se usa su
+  definición) y los bancos de preguntas de `data/preguntas/` (tipo test o abierta).
+- **Alumno:** la ruleta decide el tema; partidas de 5, 10 o 15 preguntas, con reloj opcional de 30 s.
+- **Clase:** de 2 a 6 equipos, tiempo por pregunta configurable (o sin tiempo) y número total de
+  preguntas. Casillas especiales:
+  - **Doble:** la pregunta vale 2 puntos.
+  - **Pierde turno:** el turno pasa al siguiente equipo.
+  - **Comodín:** el equipo guarda un comodín y vuelve a girar. Tras un fallo puede usarlo para anularlo
+    y seguir jugando.
+  - **Robar:** si acierta, gana 1 punto y quita 1 punto al equipo que elija.
+
+  Con un acierto el equipo vuelve a girar (como mucho 3 veces seguidas).
+
+### Atajos de teclado del modo clase
+
+| Tecla | Rosco | Ruleta |
+|---|---|---|
+| `Espacio` | empezar turno / siguiente | girar / siguiente |
+| `A` | acierto | acierto |
+| `F` | fallo | fallo |
+| `P` | pasapalabra | pasar |
+| `S` | ver u ocultar la solución (para la profesora) | — |
+| `Esc` | pausa | — |
+| `C` / `N` | — | usar o no un comodín |
+| `1`–`6` | — | elegir a qué equipo se le roba |
+
+---
+
+## Añadir o cambiar preguntas
+
+Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un tema:
+
+1. Crea el fichero JSON en la carpeta que toque (`data/roscos/` o `data/preguntas/`).
+2. Regístralo en `data/catalogo.json`.
+3. Comprueba que todo está bien con el validador (ver más abajo).
+
+### `data/catalogo.json`
+
+```json
+{
+  "bancos": [
+    {
+      "id": "lit-realismo-naturalismo",
+      "titulo": "Rosco de literatura: Realismo y Naturalismo",
+      "juego": "rosco",
+      "bloque": "literatura",
+      "evaluacion": 2,
+      "ruta": "data/roscos/literatura-realismo-naturalismo.json"
+    }
+  ]
+}
+```
+
+- `juego`: `rosco` para roscos; `test` para bancos de preguntas (los dos sirven también en la Ruleta).
+- `bloque`: `gramatica`, `literatura` o `textos` (decide el color).
+- `evaluacion`: 1, 2 o 3 (agrupa los temas en el menú).
+- `id`: igual que el `id` de dentro del fichero. Es lo que aparece en el código de resultado.
+- Opcional: `"corto": "Realismo"` para el texto de la casilla en la ruleta (si no, se saca del título).
+- Opcional: `"revisar": true` muestra la etiqueta «Pendiente de revisar» en el menú.
+
+### Rosco (`data/roscos/*.json`)
+
+```json
+{
+  "id": "lit-ilustracion-romanticismo",
+  "titulo": "Rosco de literatura: Ilustración y Romanticismo",
+  "bloque": "literatura",
+  "evaluacion": 1,
+  "letras": [
+    {
+      "letra": "B",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Animal protagonista de la fábula de Iriarte…",
+          "respuesta": "burro",
+          "aceptadas": ["burro flautista"],
+          "explicacion": "La moraleja critica…",
+          "ejemplo": "(opcional)"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- Letras: A B C D E F G H I J L M N Ñ O P Q R S T U V X Y Z.
+- `tipo`: `empieza` o `contiene`.
+- Puedes poner varias pistas por letra: en cada partida sale una al azar.
+- `aceptadas`: otras respuestas que también valen (no hace falta repetir variantes de tildes,
+  mayúsculas ni el artículo inicial).
+
+### Preguntas (`data/preguntas/*.json`)
+
+```json
+{
+  "id": "valores-se",
+  "titulo": "Valores del se",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "preguntas": [
+    { "tipo": "test", "enunciado": "…", "opciones": ["…", "…", "…"], "correcta": 0, "explicacion": "…" },
+    { "tipo": "abierta", "enunciado": "…", "respuesta": "…", "aceptadas": [] }
+  ]
+}
+```
+
+`correcta` es la posición de la opción buena empezando en 0 (la primera es 0, la segunda 1…).
+
+### Validar los datos
+
+```bash
+python3 tools/validar.py
+```
+
+Comprueba que los JSON están bien escritos, que tienen los campos obligatorios, que las letras del
+rosco son válidas, que cada respuesta empieza por (o contiene) su letra, que los `id` coinciden con
+el catálogo, etc. Los **errores** hay que corregirlos; los **avisos** son sugerencias (por ejemplo,
+letras sin pista o elementos marcados `"revisar": true`).
+
+---
+
+## Código de resultado
+
+Al terminar una partida completa en modo alumno, el juego pide un nombre corto o número de lista y
+muestra juego, tema, puntuación, fecha, hora y un **código de 6 caracteres**. El alumnado hace una
+captura y te la entrega. El nombre no se guarda ni se envía a ningún sitio.
+
+Para comprobar una captura, abre **`verificar.html`** (enlace al pie de la portada), copia los datos y
+el código, y pulsa «Comprobar».
+
+> ⚠️ **Esto disuade, pero no es seguridad real.** El código se calcula con una «sal» fija que está a la
+> vista en `js/comun.js`: alguien que sepa leer el código fuente podría generar códigos válidos.
+> Sirve para evitar que alguien se invente una puntuación a mano, no para exámenes.
+
+Las rondas de «Repetir solo lo que fallé» no dan código (no son una partida completa).
+
+## SCORM para el Aula Virtual de EducaMadrid
+
+Para que la nota llegue sola al calificador del Aula Virtual (Moodle), genera un paquete SCORM 1.2:
+
+```bash
+python3 scorm/empaquetar.py rosco lit-ilustracion-romanticismo
+python3 scorm/empaquetar.py ruleta lit-realismo-naturalismo+lit-modernismo-98
+```
+
+El `.zip` aparece en `scorm/dist/`. En el Aula Virtual: **Añadir una actividad o recurso › Paquete
+SCORM** y sube el `.zip` tal cual.
+
+Dentro del Aula Virtual:
+- se juega siempre en modo alumno (sin modo clase), y el rosco en nivel Normal;
+- al terminar se envía la nota de 0 a 100, el estado (`passed` si es ≥ 50 %, si no `failed`) y el
+  tiempo de la sesión;
+- no se pide nombre ni se muestra código: Moodle ya sabe quién es cada alumno.
+
+Si el paquete se abre fuera de Moodle, funciona igual que la versión de GitHub.
+
+---
+
+## Estructura
+
+```
+index.html            menú y juegos
+verificar.html        comprobar códigos de resultado
+css/estilos.css
+js/comun.js           utilidades: carga de datos, corrección tolerante, sonido, reloj, código
+js/scorm.js           envoltorio SCORM 1.2 (solo actúa si encuentra la API de Moodle)
+js/menu.js            menú: juego → tema → modo
+js/rosco.js
+js/ruleta.js
+data/catalogo.json    lista de temas
+data/roscos/*.json
+data/preguntas/*.json
+scorm/empaquetar.py   genera los .zip SCORM
+tools/validar.py      valida los JSON de data/
+```
+
+## Privacidad y accesibilidad
+
+- Sin analítica, sin cookies, sin fuentes externas (se usan las del sistema), sin formularios externos.
+- Solo se guarda en el dispositivo: la preferencia de sonido, la configuración del modo clase y la
+  mejor puntuación de cada tema.
+- Sonidos opcionales, apagados por defecto (botón en la cabecera).
+- Aciertos y fallos se indican con color, icono y texto, y se anuncian a los lectores de pantalla.
+- Se respeta la preferencia del sistema de «reducir movimiento».

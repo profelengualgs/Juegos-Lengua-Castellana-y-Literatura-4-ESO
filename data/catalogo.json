@@ -1,0 +1,44 @@
+{
+  "bancos": [
+    {
+      "id": "lit-ilustracion-romanticismo",
+      "titulo": "Rosco de literatura: Ilustración y Romanticismo",
+      "juego": "rosco",
+      "bloque": "literatura",
+      "evaluacion": 1,
+      "ruta": "data/roscos/literatura-ilustracion-romanticismo.json"
+    },
+    {
+      "id": "recursos-literarios",
+      "titulo": "Rosco de recursos literarios",
+      "juego": "rosco",
+      "bloque": "literatura",
+      "evaluacion": 1,
+      "ruta": "data/roscos/recursos-literarios.json"
+    },
+    {
+      "id": "lit-realismo-naturalismo",
+      "titulo": "Rosco de literatura: Realismo y Naturalismo",
+      "juego": "rosco",
+      "bloque": "literatura",
+      "evaluacion": 2,
+      "ruta": "data/roscos/literatura-realismo-naturalismo.json"
+    },
+    {
+      "id": "lit-modernismo-98",
+      "titulo": "Rosco de literatura: Modernismo y Generación del 98",
+      "juego": "rosco",
+      "bloque": "literatura",
+      "evaluacion": 2,
+      "ruta": "data/roscos/literatura-modernismo-98.json"
+    },
+    {
+      "id": "lit-vanguardias-27",
+      "titulo": "Rosco de literatura: Vanguardias y Generación del 27",
+      "juego": "rosco",
+      "bloque": "literatura",
+      "evaluacion": 2,
+      "ruta": "data/roscos/literatura-vanguardias-27.json"
+    }
+  ]
+}

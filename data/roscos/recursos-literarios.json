@@ -1,0 +1,286 @@
+{
+  "id": "recursos-literarios",
+  "titulo": "Rosco de recursos literarios",
+  "bloque": "literatura",
+  "evaluacion": 1,
+  "letras": [
+    {
+      "letra": "A",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Repetición de una o varias palabras al comienzo de varios versos o frases.",
+          "respuesta": "anáfora",
+          "aceptadas": [],
+          "ejemplo": "«Por ti la verde hierba, el fresco viento, / el blanco lirio…» (Garcilaso)",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "B",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Alteración del orden lógico de las palabras en la oración.",
+          "respuesta": "hipérbaton",
+          "aceptadas": [
+            "hiperbaton"
+          ],
+          "ejemplo": "«Del salón en el ángulo oscuro» (Bécquer, Rima VII)",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "C",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Pregunta que no espera respuesta porque sirve para afirmar o emocionar.",
+          "respuesta": "interrogación retórica",
+          "aceptadas": [
+            "pregunta retórica",
+            "interrogación"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "D",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Unión de ideas aparentemente contradictorias que encierran una verdad profunda.",
+          "respuesta": "paradoja",
+          "aceptadas": [],
+          "ejemplo": "«Vivo sin vivir en mí» (santa Teresa)",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "E",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Adjetivo que expresa una cualidad propia del sustantivo, que no añade información nueva.",
+          "respuesta": "epíteto",
+          "aceptadas": [],
+          "ejemplo": "«la blanca nieve»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "F",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Identificación de un término real con uno imaginario por su semejanza, sin nexo comparativo.",
+          "respuesta": "metáfora",
+          "aceptadas": [],
+          "ejemplo": "«las perlas de tu boca» (los dientes)",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "G",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Metáfora continuada a lo largo de todo un texto o pasaje.",
+          "respuesta": "alegoría",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "H",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Exageración desmesurada de la realidad.",
+          "respuesta": "hipérbole",
+          "aceptadas": [],
+          "ejemplo": "«Érase un hombre a una nariz pegado» (Quevedo)",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "I",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Decir lo contrario de lo que se piensa, con intención burlona o crítica.",
+          "respuesta": "ironía",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "L",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Repetición de un mismo sonido o de sonidos parecidos para lograr un efecto sonoro.",
+          "respuesta": "aliteración",
+          "aceptadas": [],
+          "ejemplo": "«En el silencio sólo se escuchaba / un susurro de abejas que sonaba» (Garcilaso)",
+          "revisar": true
+        },
+        {
+          "definicion": "Repetición de la misma estructura sintáctica en versos o frases seguidos.",
+          "respuesta": "paralelismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "M",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Relación de semejanza entre dos elementos mediante un nexo como «como» o «igual que».",
+          "respuesta": "comparación",
+          "aceptadas": [
+            "símil"
+          ],
+          "ejemplo": "«Tus ojos son como luceros»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "N",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Contraposición de dos palabras o ideas de significado opuesto.",
+          "respuesta": "antítesis",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "O",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Palabra que imita el sonido de aquello que nombra.",
+          "respuesta": "onomatopeya",
+          "aceptadas": [],
+          "ejemplo": "«el tictac del reloj»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "P",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Atribución de cualidades o acciones humanas a animales, objetos o ideas.",
+          "respuesta": "personificación",
+          "aceptadas": [
+            "prosopopeya"
+          ],
+          "ejemplo": "«La luna sonríe»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Q",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Repetición de dos ideas o estructuras en orden cruzado (AB-BA).",
+          "respuesta": "quiasmo",
+          "aceptadas": [],
+          "ejemplo": "«Ni son todos los que están, ni están todos los que son»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "R",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Invocación o llamada a un ser, animado o no, real o imaginario, al que se dirige el poeta.",
+          "respuesta": "apóstrofe",
+          "aceptadas": [],
+          "ejemplo": "«¡Oh noche que guiaste!» (san Juan de la Cruz)",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "S",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Supresión de las conjunciones entre elementos de una enumeración para dar rapidez.",
+          "respuesta": "asíndeton",
+          "aceptadas": [],
+          "ejemplo": "«Acude, corre, vuela»",
+          "revisar": true
+        },
+        {
+          "definicion": "Atribución de una sensación a un sentido que no le corresponde.",
+          "respuesta": "sinestesia",
+          "aceptadas": [],
+          "ejemplo": "«verde chillón», «dulce voz»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "T",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Repetición innecesaria de conjunciones para dar lentitud o intensidad.",
+          "respuesta": "polisíndeton",
+          "aceptadas": [],
+          "ejemplo": "«y la luna y las estrellas y el mar»",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "U",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Acumulación de elementos de la misma categoría, uno tras otro.",
+          "respuesta": "enumeración",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "X",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Expresión de una emoción intensa entre signos de admiración.",
+          "respuesta": "exclamación retórica",
+          "aceptadas": [
+            "exclamación"
+          ],
+          "revisar": true
+        }
+      ]
+    }
+  ]
+}

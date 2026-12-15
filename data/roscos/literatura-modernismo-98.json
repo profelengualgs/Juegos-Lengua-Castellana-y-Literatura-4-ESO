@@ -1,0 +1,313 @@
+{
+  "id": "lit-modernismo-98",
+  "titulo": "Rosco de literatura: Modernismo y Generación del 98",
+  "bloque": "literatura",
+  "evaluacion": 2,
+  "letras": [
+    {
+      "letra": "A",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Baroja: «El ___ de la ciencia».",
+          "respuesta": "árbol",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "B",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Valle-Inclán: «Luces de ___».",
+          "respuesta": "bohemia",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "C",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Región cuyo paisaje simboliza para el 98 el alma de España; da título a un libro de Antonio Machado.",
+          "respuesta": "Castilla",
+          "aceptadas": [
+            "Campos de Castilla"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "D",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta nicaragüense, gran maestro del Modernismo.",
+          "respuesta": "Darío",
+          "aceptadas": [
+            "Rubén Darío"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Nombre con el que se conoce la pérdida de las últimas colonias en 1898: el ___ del 98.",
+          "respuesta": "Desastre",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "E",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Género creado por Valle-Inclán que deforma grotescamente la realidad.",
+          "respuesta": "esperpento",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "F",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Rubén Darío: «Prosas ___».",
+          "respuesta": "profanas",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "G",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila de Pérez, el protagonista de «Niebla» que se enfrenta a su autor.",
+          "respuesta": "Augusto",
+          "aceptadas": [
+            "Augusto Pérez"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "H",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Apellido de Andrés, protagonista de «El árbol de la ciencia».",
+          "respuesta": "Hurtado",
+          "aceptadas": [
+            "Andrés Hurtado"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "J",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Novelista vasco autor de «El árbol de la ciencia».",
+          "respuesta": "Baroja",
+          "aceptadas": [
+            "Pío Baroja"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "L",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Libro de Rubén Darío (1888) que inaugura el Modernismo.",
+          "respuesta": "Azul",
+          "aceptadas": [
+            "Azul..."
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "M",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta sevillano autor de «Campos de Castilla».",
+          "respuesta": "Machado",
+          "aceptadas": [
+            "Antonio Machado"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "N",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Nombre que Unamuno dio a sus novelas para distinguirlas de las tradicionales.",
+          "respuesta": "nivola",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Nivola de Unamuno publicada en 1914.",
+          "respuesta": "Niebla",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Ñ",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "El gran tema de la Generación del 98: el problema de ___.",
+          "respuesta": "España",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "O",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Poema de Darío que empieza «La princesa está triste…».",
+          "respuesta": "Sonatina",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "P",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Corriente francesa que influye en el Modernismo con su culto a la belleza formal y el arte por el arte.",
+          "respuesta": "Parnasianismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "R",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila de Darío.",
+          "respuesta": "Rubén",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "S",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Ciudad castellana donde vivió y enseñó Antonio Machado.",
+          "respuesta": "Soria",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Corriente francesa que influye en el Modernismo buscando sugerir con musicalidad y símbolos.",
+          "respuesta": "Simbolismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "T",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Apellido de Max, el poeta ciego protagonista de «Luces de bohemia».",
+          "respuesta": "Estrella",
+          "aceptadas": [
+            "Max Estrella"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "U",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Autor de «Niebla» y «San Manuel Bueno, mártir».",
+          "respuesta": "Unamuno",
+          "aceptadas": [
+            "Miguel de Unamuno"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "V",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Autor de «Luces de bohemia».",
+          "respuesta": "Valle-Inclán",
+          "aceptadas": [
+            "Valle Inclán",
+            "Ramón del Valle-Inclán"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "X",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila del protagonista de «Luces de bohemia».",
+          "respuesta": "Max",
+          "aceptadas": [
+            "Max Estrella"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Z",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Seudónimo de José Martínez Ruiz.",
+          "respuesta": "Azorín",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    }
+  ]
+}

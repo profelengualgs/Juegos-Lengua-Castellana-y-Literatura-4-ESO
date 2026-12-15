@@ -1,0 +1,371 @@
+{
+  "id": "lit-ilustracion-romanticismo",
+  "titulo": "Rosco de literatura: Ilustración y Romanticismo",
+  "bloque": "literatura",
+  "evaluacion": 1,
+  "letras": [
+    {
+      "letra": "A",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Protagonista del drama del duque de Rivas estrenado en 1835, perseguido por «la fuerza del sino».",
+          "respuesta": "Álvaro",
+          "aceptadas": [
+            "don Álvaro"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "B",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Animal protagonista de la fábula de Iriarte que hace sonar una flauta por casualidad.",
+          "respuesta": "burro",
+          "aceptadas": [
+            "burro flautista"
+          ],
+          "explicacion": "La moraleja critica a quien acierta sin conocer las reglas del arte.",
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "C",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Autor de las «Cartas marruecas».",
+          "respuesta": "Cadalso",
+          "aceptadas": [
+            "José Cadalso",
+            "José de Cadalso"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "D",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Forma de gobierno del siglo XVIII resumida en «Todo para el pueblo, pero sin el pueblo».",
+          "respuesta": "despotismo ilustrado",
+          "aceptadas": [
+            "despotismo"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "E",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta romántico autor de la «Canción del pirata» y «El estudiante de Salamanca».",
+          "respuesta": "Espronceda",
+          "aceptadas": [
+            "José de Espronceda"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "F",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Monje benedictino, autor del «Teatro crítico universal».",
+          "respuesta": "Feijoo",
+          "aceptadas": [
+            "Feijóo",
+            "Benito Jerónimo Feijoo"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "G",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila del autor de las «Rimas».",
+          "respuesta": "Gustavo",
+          "aceptadas": [
+            "Gustavo Adolfo"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "H",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Fábula de Samaniego cuya protagonista echa cuentas por el camino y acaba rompiendo el cántaro.",
+          "respuesta": "lechera",
+          "aceptadas": [
+            "la lechera"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "I",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Fabulista ilustrado autor de «El burro flautista».",
+          "respuesta": "Iriarte",
+          "aceptadas": [
+            "Tomás de Iriarte"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Movimiento intelectual del siglo XVIII que confía en la razón, también llamado «Siglo de las Luces».",
+          "respuesta": "Ilustración",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "J",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Ilustrado asturiano, político y ensayista, autor del «Informe sobre la ley agraria».",
+          "respuesta": "Jovellanos",
+          "aceptadas": [
+            "Gaspar Melchor de Jovellanos"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "L",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Periodista romántico que firmaba sus artículos como «Fígaro».",
+          "respuesta": "Larra",
+          "aceptadas": [
+            "Mariano José de Larra"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "M",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Apellido del autor de «El sí de las niñas».",
+          "respuesta": "Moratín",
+          "aceptadas": [
+            "Leandro Fernández de Moratín",
+            "Fernández de Moratín"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "N",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Estética del siglo XVIII que imita a los clásicos y defiende reglas como la de las tres unidades en el teatro.",
+          "respuesta": "neoclasicismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Ñ",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Moratín: «El sí de las ___».",
+          "respuesta": "niñas",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "O",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Rima XXX de Bécquer: «Asomaba a sus ___ una lágrima».",
+          "respuesta": "ojos",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "P",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Espronceda: «Canción del ___».",
+          "respuesta": "pirata",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Q",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Apellido del poeta sevillano autor de las «Rimas».",
+          "respuesta": "Bécquer",
+          "aceptadas": [
+            "Gustavo Adolfo Bécquer"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "R",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Movimiento del siglo XIX que exalta el yo, la libertad, la pasión y la rebeldía frente a las normas.",
+          "respuesta": "Romanticismo",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Poeta gallega autora de «En las orillas del Sar».",
+          "respuesta": "Rosalía",
+          "aceptadas": [
+            "Rosalía de Castro"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "S",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Fabulista alavés autor de «La lechera» y «La zorra y las uvas».",
+          "respuesta": "Samaniego",
+          "aceptadas": [
+            "Félix María de Samaniego",
+            "Félix María Samaniego"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Destino fatal que persigue a don Álvaro en el título del drama del duque de Rivas.",
+          "respuesta": "sino",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "T",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Apellido del don Juan de Zorrilla.",
+          "respuesta": "Tenorio",
+          "aceptadas": [
+            "don Juan Tenorio"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "U",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Espronceda: «El ___ de Salamanca».",
+          "respuesta": "estudiante",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "V",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Artículo de Larra que critica la pereza de la Administración: «___ usted mañana».",
+          "respuesta": "vuelva",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "X",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Siglo de la Ilustración, escrito en números romanos.",
+          "respuesta": "XVIII",
+          "aceptadas": [
+            "siglo XVIII",
+            "dieciocho",
+            "siglo dieciocho"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Y",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Nombre del género al que pertenecen «El monte de las ánimas» y «Los ojos verdes» de Bécquer.",
+          "respuesta": "leyendas",
+          "aceptadas": [
+            "leyenda"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Z",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Autor de «Don Juan Tenorio» (1844).",
+          "respuesta": "Zorrilla",
+          "aceptadas": [
+            "José Zorrilla"
+          ],
+          "revisar": true
+        }
+      ]
+    }
+  ]
+}

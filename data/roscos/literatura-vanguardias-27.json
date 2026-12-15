@@ -1,0 +1,349 @@
+{
+  "id": "lit-vanguardias-27",
+  "titulo": "Rosco de literatura: Vanguardias y Generación del 27",
+  "bloque": "literatura",
+  "evaluacion": 2,
+  "letras": [
+    {
+      "letra": "A",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta francés autor de los «Caligramas».",
+          "respuesta": "Apollinaire",
+          "aceptadas": [
+            "Guillaume Apollinaire"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "B",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Lorca: «La casa de ___ Alba».",
+          "respuesta": "Bernarda",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "C",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta sevillano del 27 autor de «La realidad y el deseo».",
+          "respuesta": "Cernuda",
+          "aceptadas": [
+            "Luis Cernuda"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Poema cuyos versos forman un dibujo relacionado con su tema.",
+          "respuesta": "caligrama",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "D",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Vanguardia nacida en Zúrich que defiende el absurdo y la destrucción del arte tradicional.",
+          "respuesta": "dadaísmo",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Nombre de pila de Alonso, poeta y crítico del 27.",
+          "respuesta": "Dámaso",
+          "aceptadas": [
+            "Dámaso Alonso"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "E",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Vanguardia alemana que deforma la realidad para expresar angustia.",
+          "respuesta": "expresionismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "F",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Vanguardia de Marinetti que exalta la máquina, la velocidad y la modernidad.",
+          "respuesta": "futurismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "G",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta barroco al que homenajearon los jóvenes del 27 en el tercer centenario de su muerte.",
+          "respuesta": "Góngora",
+          "aceptadas": [
+            "Luis de Góngora"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Texto breve de Gómez de la Serna: humor + metáfora.",
+          "respuesta": "greguería",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "H",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poeta chileno creador del creacionismo.",
+          "respuesta": "Huidobro",
+          "aceptadas": [
+            "Vicente Huidobro"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "I",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Libro de Jorge Guillén que celebra la plenitud del mundo.",
+          "respuesta": "Cántico",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "J",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila de Guillén.",
+          "respuesta": "Jorge",
+          "aceptadas": [
+            "Jorge Guillén"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "L",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Apellido del autor de «Romancero gitano» y «Bodas de sangre».",
+          "respuesta": "Lorca",
+          "aceptadas": [
+            "García Lorca",
+            "Federico García Lorca"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "M",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Alberti: «___ en tierra», Premio Nacional de Literatura en 1925.",
+          "respuesta": "Marinero",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "N",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Lorca: «Poeta en ___ ___».",
+          "respuesta": "Nueva York",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Ñ",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "El grupo toma su nombre del ___ 1927.",
+          "respuesta": "año",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "O",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Libro de romances de Lorca (1928) con ambiente andaluz y gitano.",
+          "respuesta": "Romancero gitano",
+          "aceptadas": [
+            "Romancero"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "P",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Poesía ___: sin anécdota ni adornos, defendida por Juan Ramón Jiménez.",
+          "respuesta": "pura",
+          "aceptadas": [
+            "poesía pura"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "R",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Lugar de encuentro de Lorca, Dalí y Buñuel en Madrid: la ___ de Estudiantes.",
+          "respuesta": "Residencia",
+          "aceptadas": [
+            "Residencia de Estudiantes"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "S",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Vanguardia de Breton que explora el subconsciente y los sueños.",
+          "respuesta": "surrealismo",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Poeta del 27 autor de «La voz a ti debida».",
+          "respuesta": "Salinas",
+          "aceptadas": [
+            "Pedro Salinas"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "T",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Poeta gaditano del 27 autor de «Marinero en tierra».",
+          "respuesta": "Alberti",
+          "aceptadas": [
+            "Rafael Alberti"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "U",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Vanguardia española (1918-1922) que elimina la anécdota y busca la imagen novedosa.",
+          "respuesta": "ultraísmo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "V",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Salinas: «La ___ a ti debida».",
+          "respuesta": "voz",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "X",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Poeta del 27, Premio Nobel en 1977.",
+          "respuesta": "Aleixandre",
+          "aceptadas": [
+            "Vicente Aleixandre"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Y",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Tragedia de Lorca sobre una mujer que no puede tener hijos.",
+          "respuesta": "Yerma",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Z",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Poeta de Orihuela, autor de «El rayo que no cesa», cercano al 27.",
+          "respuesta": "Hernández",
+          "aceptadas": [
+            "Miguel Hernández"
+          ],
+          "revisar": true
+        }
+      ]
+    }
+  ]
+}

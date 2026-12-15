@@ -1,0 +1,370 @@
+{
+  "id": "lit-realismo-naturalismo",
+  "titulo": "Rosco de literatura: Realismo y Naturalismo",
+  "bloque": "literatura",
+  "evaluacion": 2,
+  "letras": [
+    {
+      "letra": "A",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila de la protagonista de «La Regenta».",
+          "respuesta": "Ana",
+          "aceptadas": [
+            "Ana Ozores"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Autor de «El sombrero de tres picos».",
+          "respuesta": "Alarcón",
+          "aceptadas": [
+            "Pedro Antonio de Alarcón"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "B",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Criada protagonista de «Misericordia», de Galdós, que pide limosna para mantener a su señora.",
+          "respuesta": "Benina",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Novelista valenciano de corte naturalista, autor de «La barraca».",
+          "respuesta": "Blasco Ibáñez",
+          "aceptadas": [
+            "Blasco",
+            "Vicente Blasco Ibáñez"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "C",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Seudónimo de Leopoldo Alas.",
+          "respuesta": "Clarín",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "D",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Idea naturalista según la cual la herencia y el ambiente marcan la conducta humana.",
+          "respuesta": "determinismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "E",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Serie de novelas históricas de Galdós sobre el siglo XIX español: «___ nacionales».",
+          "respuesta": "Episodios",
+          "aceptadas": [
+            "Episodios nacionales"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "F",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Novela de Galdós: «___ y Jacinta».",
+          "respuesta": "Fortunata",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Nombre de pila del Magistral de Vetusta, De Pas.",
+          "respuesta": "Fermín",
+          "aceptadas": [
+            "Fermín de Pas"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "G",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Autor de «Fortunata y Jacinta» y «Misericordia».",
+          "respuesta": "Galdós",
+          "aceptadas": [
+            "Benito Pérez Galdós",
+            "Pérez Galdós"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "H",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Junto con el ambiente, factor que según el Naturalismo condiciona a las personas: la ___ biológica.",
+          "respuesta": "herencia",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "I",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Estilo ___ libre: técnica que mezcla la voz del narrador con los pensamientos del personaje.",
+          "respuesta": "indirecto",
+          "aceptadas": [
+            "estilo indirecto libre",
+            "indirecto libre"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "J",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Galdós: «Fortunata y ___».",
+          "respuesta": "Jacinta",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "L",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Nombre de pila de Clarín.",
+          "respuesta": "Leopoldo",
+          "aceptadas": [
+            "Leopoldo Alas"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "M",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Novela de Galdós sobre una muchacha que hace de lazarillo de un joven ciego.",
+          "respuesta": "Marianela",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Novela de Galdós protagonizada por la criada Benina.",
+          "respuesta": "Misericordia",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "N",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Corriente iniciada por Zola que lleva el Realismo al extremo y muestra los aspectos más duros y sórdidos de la realidad.",
+          "respuesta": "Naturalismo",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Ñ",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Ciudad natal de Emilia Pardo Bazán.",
+          "respuesta": "La Coruña",
+          "aceptadas": [
+            "Coruña",
+            "A Coruña"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "O",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Tipo de narrador predominante en la novela realista, que lo sabe todo de los personajes.",
+          "respuesta": "omnisciente",
+          "aceptadas": [
+            "narrador omnisciente"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "P",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Apellidos de la escritora gallega autora de «Los pazos de Ulloa».",
+          "respuesta": "Pardo Bazán",
+          "aceptadas": [
+            "Emilia Pardo Bazán"
+          ],
+          "revisar": true
+        },
+        {
+          "definicion": "Novela de Valera: «___ Jiménez».",
+          "respuesta": "Pepita",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Q",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Apellido de don Víctor, el marido de Ana Ozores.",
+          "respuesta": "Quintanar",
+          "aceptadas": [
+            "Víctor Quintanar"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "R",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Título de la gran novela de Clarín (1884-1885).",
+          "respuesta": "Regenta",
+          "aceptadas": [
+            "La Regenta"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "S",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Alarcón: «El ___ de tres picos».",
+          "respuesta": "sombrero",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "T",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Pardo Bazán: «La ___», novela protagonizada por una obrera de la fábrica de tabacos.",
+          "respuesta": "Tribuna",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "U",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Pardo Bazán: «Los pazos de ___».",
+          "respuesta": "Ulloa",
+          "aceptadas": [],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "V",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Ciudad imaginaria en la que transcurre «La Regenta», trasunto de Oviedo.",
+          "respuesta": "Vetusta",
+          "aceptadas": [],
+          "revisar": true
+        },
+        {
+          "definicion": "Autor de «Pepita Jiménez».",
+          "respuesta": "Valera",
+          "aceptadas": [
+            "Juan Valera"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "X",
+      "tipo": "contiene",
+      "pistas": [
+        {
+          "definicion": "Siglo del Realismo, escrito en números romanos.",
+          "respuesta": "XIX",
+          "aceptadas": [
+            "siglo XIX",
+            "diecinueve"
+          ],
+          "revisar": true
+        }
+      ]
+    },
+    {
+      "letra": "Z",
+      "tipo": "empieza",
+      "pistas": [
+        {
+          "definicion": "Novelista francés considerado el padre del Naturalismo.",
+          "respuesta": "Zola",
+          "aceptadas": [
+            "Émile Zola",
+            "Emilio Zola"
+          ],
+          "revisar": true
+        }
+      ]
+    }
+  ]
+}
