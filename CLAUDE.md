@@ -204,7 +204,7 @@ doble lectura. Deben estar en `opciones`.
 `inicio` y `fin` son índices de palabra, empezando en 0 e incluyendo los dos extremos.
 Las palabras se separan por espacios (la puntuación va pegada a la palabra). `verbos` es opcional: cada verbo es
 un número de palabra o, si tiene varias palabras seguidas (tiempo compuesto, pasiva), una lista: `[1, [3, 4]]`.
-Si falta, cada constituyente `NV` es un verbo. Los tipos de proposición del desplegable son las etiquetas
+Si falta, cada constituyente `NV` es un verbo. En el juego, las opciones de tipo de proposición son las etiquetas
 usadas como `tipo` (más las que empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»); el resto son etiquetas
 de constituyente.
 
