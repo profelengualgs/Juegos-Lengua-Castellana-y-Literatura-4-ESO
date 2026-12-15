@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
-"""Genera un paquete SCORM 1.2 (.zip) con un juego y uno o varios bancos.
+"""Genera paquetes SCORM 1.2 (.zip) para el Aula Virtual.
 
 Uso:
     python3 scorm/empaquetar.py rosco lit-ilustracion-romanticismo
     python3 scorm/empaquetar.py ruleta lit-realismo-naturalismo+lit-modernismo-98
+    python3 scorm/empaquetar.py todos             (un paquete por cada tema)
 
-El .zip queda en scorm/dist/ y se sube tal cual al Aula Virtual
-(Añadir actividad › Paquete SCORM).
+Dos tipos de paquete:
+    completo (por defecto)  lleva dentro todos los ficheros del juego. Funciona sin depender
+                            de GitHub, pero si cambias algo hay que generarlo y subirlo otra vez.
+    --enlazado              solo lleva una página que carga el juego desde la web de GitHub
+                            Pages. Las mejoras llegan solas al Aula Virtual; necesita internet.
+    --web URL               dirección de la web para --enlazado (por defecto, la de GitHub Pages).
+
+El .zip queda en scorm/dist/ (o scorm/dist/enlazados/) y se sube tal cual al Aula Virtual
+(Añadir una actividad o recurso › Paquete SCORM).
 """
+import argparse
+import html
 import json
 import sys
 import zipfile
@@ -17,6 +27,8 @@ from xml.sax.saxutils import escape, quoteattr
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = Path(__file__).resolve().parent / "dist"
+PLANTILLA_PUENTE = Path(__file__).resolve().parent / "puente.html"
+WEB = "https://profelengualgs.github.io/Juegos-Lengua-Castellana-y-Literatura-4-ESO/"
 
 ADMITE = {
     "rosco": {"rosco"},
@@ -47,17 +59,11 @@ def salir(msg):
     sys.exit(1)
 
 
-def main():
-    if len(sys.argv) != 3:
-        salir(__doc__.strip())
-    juego, ids_texto = sys.argv[1], sys.argv[2]
+def buscar_bancos(catalogo, juego, ids):
     if juego not in ADMITE:
-        salir(f"juego desconocido «{juego}». Disponibles: {', '.join(ADMITE)}")
-    ids = [i for i in ids_texto.split("+") if i]
+        salir(f"juego desconocido «{juego}». Disponibles: {', '.join(ADMITE)} (o «todos»)")
     if juego != "ruleta" and len(ids) != 1:
         salir(f"{juego} usa un solo banco (solo la ruleta mezcla varios)")
-
-    catalogo = json.loads((RAIZ / "data/catalogo.json").read_text(encoding="utf-8"))
     entradas = []
     for i in ids:
         entrada = next((b for b in catalogo["bancos"] if b["id"] == i), None)
@@ -69,25 +75,12 @@ def main():
         if not (RAIZ / entrada["ruta"]).is_file():
             salir(f"no existe {entrada['ruta']}")
         entradas.append(entrada)
+    return entradas
 
-    titulo = f"{NOMBRES[juego]}: " + " + ".join(e["titulo"] for e in entradas)
-    nombre_zip = f"{juego}-{'+'.join(ids)}.zip".replace("+", "_")
-    SALIDA.mkdir(exist_ok=True)
-    destino = SALIDA / nombre_zip
 
-    catalogo_paquete = {"bancos": entradas}
-    url_juego = f"index.html?juego={juego}&banco={'+'.join(ids)}&modo=alumno"
-    inicio = f"""<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>{escape(titulo)}</title>
-<script>location.replace({json.dumps(url_juego)});</script></head>
-<body><p><a href={quoteattr(url_juego)}>Empezar</a></p></body></html>
-"""
-
-    ficheros_banco = [e["ruta"] for e in entradas]
-    todos = FICHEROS_COMUNES + ficheros_banco + ["data/catalogo.json", "inicio.html"]
-    lista_ficheros = "\n".join(f'      <file href={quoteattr(f)}/>' for f in todos)
-    identificador = f"repaso-lengua-{juego}-{'-'.join(ids)}"[:200]
-    manifiesto = f"""<?xml version="1.0" encoding="UTF-8"?>
+def manifiesto(identificador, titulo, ficheros):
+    lista_ficheros = "\n".join(f'      <file href={quoteattr(f)}/>' for f in ficheros)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
 <manifest identifier={quoteattr(identificador)} version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
@@ -116,16 +109,69 @@ def main():
 </manifest>
 """
 
-    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("imsmanifest.xml", manifiesto)
-        z.writestr("inicio.html", inicio)
-        z.writestr("data/catalogo.json", json.dumps(catalogo_paquete, ensure_ascii=False, indent=2))
-        for f in FICHEROS_COMUNES + ficheros_banco:
-            z.write(RAIZ / f, f)
 
-    print(f"✓ Paquete creado: {destino.relative_to(RAIZ)}")
-    print(f"  {titulo}")
-    print(f"  Generado el {date.today():%d/%m/%Y}. Súbelo al Aula Virtual como «Paquete SCORM».")
+def empaquetar(catalogo, juego, ids, enlazado, web):
+    entradas = buscar_bancos(catalogo, juego, ids)
+    titulo = f"{NOMBRES[juego]}: " + " + ".join(e["titulo"] for e in entradas)
+    nombre_zip = f"{juego}-{'+'.join(ids)}.zip".replace("+", "_")
+    carpeta = SALIDA / "enlazados" if enlazado else SALIDA
+    carpeta.mkdir(parents=True, exist_ok=True)
+    destino = carpeta / nombre_zip
+    url_juego = f"index.html?juego={juego}&banco={'+'.join(ids)}&modo=alumno"
+    identificador = f"repaso-lengua-{'web-' if enlazado else ''}{juego}-{'-'.join(ids)}"[:200]
+
+    if enlazado:
+        url = web.rstrip("/") + "/" + url_juego + "&scorm=puente"
+        inicio = (PLANTILLA_PUENTE.read_text(encoding="utf-8")
+                  .replace("__TITULO__", html.escape(titulo))
+                  .replace("__URL_JUEGO__", json.dumps(url)))
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("imsmanifest.xml", manifiesto(identificador, titulo, ["inicio.html"]))
+            z.writestr("inicio.html", inicio)
+    else:
+        inicio = f"""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>{escape(titulo)}</title>
+<script>location.replace({json.dumps(url_juego)});</script></head>
+<body><p><a href={quoteattr(url_juego)}>Empezar</a></p></body></html>
+"""
+        ficheros_banco = [e["ruta"] for e in entradas]
+        todos = FICHEROS_COMUNES + ficheros_banco + ["data/catalogo.json", "inicio.html"]
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("imsmanifest.xml", manifiesto(identificador, titulo, todos))
+            z.writestr("inicio.html", inicio)
+            z.writestr("data/catalogo.json", json.dumps({"bancos": entradas}, ensure_ascii=False, indent=2))
+            for f in FICHEROS_COMUNES + ficheros_banco:
+                z.write(RAIZ / f, f)
+
+    print(f"✓ {destino.relative_to(RAIZ)}  ·  {titulo}")
+    return destino
+
+
+def main():
+    p = argparse.ArgumentParser(description="Genera paquetes SCORM 1.2 para el Aula Virtual.",
+                                epilog="Ejemplo: python3 scorm/empaquetar.py --enlazado todos")
+    p.add_argument("juego", help="rosco, ruleta, test, clasificar o «todos»")
+    p.add_argument("bancos", nargs="?", help="id del tema (en la ruleta, varios unidos con +)")
+    p.add_argument("--enlazado", action="store_true", help="paquete ligero que carga la web de GitHub Pages")
+    p.add_argument("--web", default=WEB, help="dirección de la web (solo con --enlazado)")
+    a = p.parse_args()
+
+    catalogo = json.loads((RAIZ / "data/catalogo.json").read_text(encoding="utf-8"))
+    if a.juego == "todos":
+        # Un paquete por tema, con el juego que le corresponde (los temas de juegos
+        # que aún no están en el menú, como pares o análisis, se saltan).
+        hechos = 0
+        for b in catalogo["bancos"]:
+            juego = {"preguntas": "test"}.get(b.get("juego"), b.get("juego"))
+            if juego in ADMITE and juego != "ruleta":
+                empaquetar(catalogo, juego, [b["id"]], a.enlazado, a.web)
+                hechos += 1
+        print(f"{hechos} paquetes creados.")
+    else:
+        if not a.bancos:
+            salir("falta el tema. Ejemplo: python3 scorm/empaquetar.py rosco lit-ilustracion-romanticismo")
+        empaquetar(catalogo, a.juego, [i for i in a.bancos.split("+") if i], a.enlazado, a.web)
+    print(f"Generado el {date.today():%d/%m/%Y}. Súbelo al Aula Virtual como «Paquete SCORM».")
 
 
 if __name__ == "__main__":

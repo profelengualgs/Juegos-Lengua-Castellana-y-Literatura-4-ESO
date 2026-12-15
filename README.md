@@ -228,15 +228,40 @@ Las rondas de «Repetir solo lo que fallé» no dan código (no son una partida 
 
 ## SCORM para el Aula Virtual de EducaMadrid
 
-Para que la nota llegue sola al calificador del Aula Virtual (Moodle), genera un paquete SCORM 1.2:
+Para que la nota llegue sola al calificador del Aula Virtual (Moodle), se crea un **paquete SCORM**
+(un `.zip`) por cada juego y tema. Hay dos tipos:
+
+| | **Enlazado** (`--enlazado`) | **Completo** |
+|---|---|---|
+| Qué lleva dentro | Solo una página que abre el juego desde la web de GitHub | Todos los ficheros del juego |
+| Si mejoras la web o añades preguntas | **Se actualiza solo** en el Aula Virtual | Hay que generar el `.zip` y volver a subirlo |
+| ¿Llega la nota a Moodle? | Sí | Sí |
+| ¿Necesita internet? | Sí | No (basta con entrar al Aula Virtual) |
+| Ojo con… | Los cambios se ven al momento, también los errores. Si cambias el `id` de un tema, su paquete deja de funcionar | Que no se te olvide resubirlo |
+
+Para generarlos:
 
 ```bash
+python3 scorm/empaquetar.py --enlazado todos          # un paquete enlazado por cada tema
+python3 scorm/empaquetar.py todos                     # un paquete completo por cada tema
 python3 scorm/empaquetar.py rosco lit-ilustracion-romanticismo
 python3 scorm/empaquetar.py ruleta lit-realismo-naturalismo+lit-modernismo-98
 ```
 
-El `.zip` aparece en `scorm/dist/`. En el Aula Virtual: **Añadir una actividad o recurso › Paquete
-SCORM** y sube el `.zip` tal cual.
+Los completos aparecen en `scorm/dist/` y los enlazados en `scorm/dist/enlazados/`.
+(«todos» no incluye la ruleta, que mezcla temas: hay que pedirla con los temas que quieras.)
+
+### Subirlo al Aula Virtual
+
+1. Entra en tu curso y pulsa **Activar edición**.
+2. En la sección que quieras: **Añadir una actividad o recurso › Paquete SCORM**.
+3. Ponle un nombre y arrastra el `.zip` al recuadro **Paquete**.
+4. En **Calificación**: *Método de calificación* «Calificación más alta» (o la que prefieras)
+   y *Calificación máxima* 100. En **Gestión de intentos** puedes dejar intentos ilimitados.
+5. **Guardar cambios y mostrar.** La nota aparecerá en el calificador del curso.
+
+Para cambiar un paquete completo por una versión nueva: abre la actividad › **Configuración** › sube
+el `.zip` nuevo en **Paquete** (normalmente las notas ya puestas se conservan).
 
 Dentro del Aula Virtual:
 - se juega siempre en modo alumno (sin modo clase), y el rosco en nivel Normal;
@@ -244,7 +269,8 @@ Dentro del Aula Virtual:
   tiempo de la sesión;
 - no se pide nombre ni se muestra código: Moodle ya sabe quién es cada alumno.
 
-Si el paquete se abre fuera de Moodle, funciona igual que la versión de GitHub.
+Si el paquete se abre fuera de Moodle, funciona igual que la versión de GitHub. En el paquete
+enlazado, la web solo le pasa la nota al Aula Virtual: GitHub no recibe ni la nota ni el nombre.
 
 ---
 
@@ -268,6 +294,7 @@ data/preguntas/*.json
 data/clasificar/*.json
 data/analisis/*.json  (para la fase 3)
 scorm/empaquetar.py   genera los .zip SCORM
+scorm/puente.html     página de los paquetes enlazados (pasa la nota a Moodle)
 tools/validar.py      valida los JSON de data/
 ```
 

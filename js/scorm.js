@@ -1,11 +1,18 @@
 /* Envoltorio SCORM 1.2 para el Aula Virtual de EducaMadrid (Moodle).
-   Solo se activa si encuentra la API del LMS; si no, no hace nada. */
+   Solo se activa si encuentra la API del LMS; si no, no hace nada.
+
+   Modo «puente» (paquete enlazado): el Aula Virtual carga la web de GitHub Pages dentro de
+   un marco con ?scorm=puente. Como es otro dominio, el juego no puede tocar la API de Moodle;
+   en su lugar manda la nota al marco de fuera con postMessage y es el paquete el que habla
+   con Moodle (ver scorm/puente.html). Solo se envía la nota, nada más. */
 'use strict';
 
 const Scorm = (() => {
   let api = null;
   let inicio = Date.now();
   let terminado = false;
+  let puente = false;
+  const MENSAJE = 'juegos-lengua:nota';
 
   function buscarEn(ventana) {
     let intentos = 0;
@@ -21,12 +28,21 @@ const Scorm = (() => {
     return null;
   }
 
+  function enPuente() {
+    try {
+      return new URLSearchParams(location.search).get('scorm') === 'puente' && window.parent !== window;
+    } catch { return false; }
+  }
+
   function iniciar() {
-    if (api) return true;
+    if (api || puente) return true;
     try {
       api = buscarEn(window) || (window.opener ? buscarEn(window.opener) : null);
     } catch { api = null; }
-    if (!api) return false;
+    if (!api) {
+      puente = enPuente();
+      return puente;
+    }
     try {
       api.LMSInitialize('');
       const estado = api.LMSGetValue('cmi.core.lesson_status');
@@ -39,12 +55,16 @@ const Scorm = (() => {
     return true;
   }
 
-  function activo() { return !!api; }
+  function activo() { return !!api || puente; }
 
   /** porcentaje: 0–100 */
   function enviarPuntuacion(porcentaje) {
-    if (!api) return;
+    if (!api && !puente) return;
     const nota = Math.max(0, Math.min(100, Math.round(porcentaje)));
+    if (puente) {
+      try { window.parent.postMessage({ tipo: MENSAJE, nota }, '*'); } catch (e) { console.warn('SCORM: no se pudo enviar la nota', e); }
+      return;
+    }
     try {
       api.LMSSetValue('cmi.core.score.min', '0');
       api.LMSSetValue('cmi.core.score.max', '100');
