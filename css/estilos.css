@@ -564,29 +564,10 @@ mark.segmento { background: #fde68a; color: inherit; padding: .05em .25em; borde
 .selector-nivel-titulo { font-weight: 700; color: var(--texto-suave); }
 .chapa-nivel { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .9rem; border-radius: 999px; border: 2px solid var(--borde); background: #fff; text-decoration: none; font-weight: 650; }
 .chapa-nivel.actual { background: var(--gramatica); border-color: var(--gramatica); color: #fff; }
-.pasos-analisis { padding-left: 1.3em; }
-.pasos-analisis li { margin: .3em 0; }
 
 .paso-titulo { font-size: 1.1rem; margin: 0 0 .6rem; color: var(--gramatica); }
-.oracion-palabras { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0 .8rem; }
-.palabra {
-  min-height: 48px; min-width: 44px; padding: .45rem .7rem; font: inherit; font-size: 1.15rem; font-weight: 600;
-  background: #fff; color: var(--texto); border: 2px solid var(--borde); border-radius: 10px; cursor: pointer; touch-action: manipulation;
-}
-.palabra:hover { border-color: var(--texto-suave); }
-.palabra.es-verbo { border-color: var(--gramatica); background: #eef3fb; text-decoration: underline 3px var(--gramatica); text-underline-offset: 4px; }
-.palabra.en-seleccion { background: #fff3c4; border-color: #ca8a04; }
-.palabra.extremo { box-shadow: 0 0 0 3px #ca8a04; }
-.palabra.es-nexo { background: #7c2d12; border-color: #7c2d12; color: #fff; }
-.instruccion-analisis { font-weight: 700; font-size: 1.08rem; margin: .2rem 0 .6rem; padding: .6rem .8rem; border-radius: 10px; background: #fff7d6; border-left: 5px solid #ca8a04; }
-.controles-analisis .fila-botones { align-items: flex-end; }
-.campo-etiqueta { display: grid; gap: .2rem; flex: 1 1 14rem; }
-.select-etiqueta { min-height: 48px; font: inherit; font-size: 1.05rem; padding: .3rem .5rem; border-radius: 10px; border: 2px solid var(--borde); background: #fff; }
-.lista-marcados { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .35rem; }
-.lista-marcados li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; padding: .3rem .3rem .3rem .7rem; border-radius: 10px; background: #f3f1ec; }
-.marcado-trozo { font-weight: 600; }
-.marcado-etiqueta { font-weight: 800; color: var(--gramatica); }
-.lista-marcados .quitar { margin-left: auto; min-width: 44px; }
+.oracion-resaltada { font-size: 1.3rem; font-weight: 600; line-height: 1.7; margin: .3rem 0 .6rem; }
+.oracion-resaltada mark.segmento { padding: .1em .3em; }
 
 /* Dibujo final del análisis: palabras arriba y cajas debajo */
 .analisis-dibujo-marco { overflow-x: auto; padding: .4rem 0 .8rem; -webkit-overflow-scrolling: touch; }
@@ -620,7 +601,7 @@ body.modo-clase .solucion-profe { display: block; background: #fffbe8; font-weig
 
 @media (max-width: 819px) {
   .par-oracion { font-size: 1.12rem; }
-  .palabra { font-size: 1.05rem; padding: .4rem .55rem; }
+  .oracion-resaltada { font-size: 1.15rem; }
   .dibujo-palabra { font-size: .98rem; padding-inline: .1rem; }
   .dibujo-caja { font-size: .78rem; }
   .dibujo-caja small { font-size: .72rem; }

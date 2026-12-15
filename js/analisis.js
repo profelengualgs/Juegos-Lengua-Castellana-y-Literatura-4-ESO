@@ -1,21 +1,16 @@
-/* Análisis guiado: la oración se divide en palabras (por espacios; la puntuación va pegada a la palabra)
-   y se analiza por pasos, solo tocando, sin arrastrar:
-     1. tocar el verbo o los verbos;
-     2. en las compuestas, tocar la primera y la última palabra de cada proposición, marcar el nexo y elegir el tipo;
-     3. tocar la primera y la última palabra de cada constituyente y elegir su etiqueta.
-   Al final se dibuja el análisis completo en cajas debajo de la oración: aciertos en verde, fallos en rojo.
-   Las etiquetas salen siempre de «etiquetas_validas» del banco. */
+/* Análisis guiado: la oración se divide en palabras (por espacios; la puntuación va pegada a la palabra).
+   Se resalta un sintagma o una proposición y el alumno elige, tocando un botón, su función sintáctica
+   o el tipo de oración (coordinada, yuxtapuesta, subordinada…). Al terminar cada oración se dibuja
+   el análisis completo en cajas debajo de ella: aciertos en verde, fallos en rojo.
+   Las opciones salen siempre de «etiquetas_validas» del banco. */
 'use strict';
 
 (() => {
   const { el, enfocar, anunciar, sonido } = Comun;
 
-  const NOMBRES_NIVEL = { simple: 'Simple', coordinada: 'Coordinadas', yuxtapuesta: 'Yuxtapuestas', sustantiva: 'Sustantivas', adjetiva: 'Adjetivas' };
-
   /* ---------- Datos ---------- */
 
   const rango = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  const mismoConjunto = (x, y) => x.length === y.length && x.every((v) => y.includes(v));
 
   /** Separa las etiquetas del banco en tipos de proposición y etiquetas de constituyente. */
   function repartirEtiquetas(banco) {
@@ -44,54 +39,6 @@
   const trozo = (or, a, b) => or.palabras.slice(a, b + 1).join(' ');
   const palabrasDe = (or, lista) => (lista.length ? lista.map((i) => or.palabras[i]).join(' ') : '—');
   const verbosDe = (or, grupos) => (grupos.length ? grupos.map((g) => palabrasDe(or, g)).join(', ') : '—');
-
-  /* ---------- Corrección ---------- */
-
-  /** respuesta: { verbos: [], proposiciones: [{inicio, fin, nexo, tipo}], constituyentes: [{inicio, fin, etiqueta}] } */
-  function corregir(or, r) {
-    const comprobaciones = [];
-    const breve = or.texto.length > 38 ? `${or.texto.slice(0, 36)}…` : or.texto;
-    const anota = (que, ok, respuesta, dada, extra = {}) => comprobaciones.push({ que, ok, respuesta, dada, ...extra,
-      enunciado: `«${breve}» · ${que}` });
-
-    if (or.verbos.length) {
-      // El alumno toca las palabras de los verbos; un tiempo compuesto se marca entero y cuenta como un verbo.
-      const tocadas = r.verbos.slice().sort((a, b) => a - b);
-      const gruposAlumno = tocadas.reduce((gs, i) => {
-        const ult = gs[gs.length - 1];
-        if (ult && ult[ult.length - 1] === i - 1 && or.verbos.some((g) => g.includes(i) && g.includes(i - 1))) ult.push(i);
-        else gs.push([i]);
-        return gs;
-      }, []);
-      anota('Verbos', mismoConjunto(or.palabrasVerbo, tocadas), verbosDe(or, or.verbos), verbosDe(or, gruposAlumno), { clase: 'verbos' });
-    }
-
-    const propsAlumno = r.proposiciones.slice().sort((a, b) => a.inicio - b.inicio);
-    const propsResultado = or.proposiciones.map((p, k) => {
-      const a = propsAlumno[k] || null;
-      const lim = !!a && a.inicio === p.inicio && a.fin === p.fin;
-      const nexo = !!a && mismoConjunto(p.nexo, a.nexo);
-      const tipo = !!a && a.tipo === p.tipo;
-      const n = k + 1;
-      anota(`Proposición ${n}: límites`, lim, trozo(or, p.inicio, p.fin), a ? trozo(or, a.inicio, a.fin) : 'sin marcar');
-      anota(`Proposición ${n}: nexo`, nexo, palabrasDe(or, p.nexo) === '—' ? 'sin nexo' : palabrasDe(or, p.nexo), a ? (a.nexo.length ? palabrasDe(or, a.nexo) : 'sin nexo') : 'sin marcar');
-      anota(`Proposición ${n}: tipo`, tipo, p.tipo, a ? a.tipo : 'sin marcar');
-      return { esperado: p, alumno: a, lim, nexo, tipo };
-    });
-
-    // Constituyentes: se emparejan por sus límites; si hay dos iguales, primero los de la misma etiqueta.
-    const libres = r.constituyentes.slice();
-    const constResultado = or.constituyentes.map((c) => {
-      let j = libres.findIndex((a) => a.inicio === c.inicio && a.fin === c.fin && a.etiqueta === c.etiqueta);
-      if (j === -1) j = libres.findIndex((a) => a.inicio === c.inicio && a.fin === c.fin);
-      const a = j === -1 ? null : libres.splice(j, 1)[0];
-      const ok = !!a && a.etiqueta === c.etiqueta;
-      anota(c.etiqueta, ok, `${trozo(or, c.inicio, c.fin)} → ${c.etiqueta}`,
-        a ? `${trozo(or, a.inicio, a.fin)} → ${a.etiqueta}` : 'sin marcar');
-      return { esperado: c, alumno: a, ok };
-    });
-    return { comprobaciones, propsResultado, constResultado, sobrantes: libres };
-  }
 
   /* ---------- Dibujo del análisis en cajas ---------- */
 
@@ -171,10 +118,7 @@
           style: `grid-column: ${i - a + 1}; grid-row: 1`,
         }, or.palabras[i]));
       }
-      const vs = or.verbos.filter((g) => g[0] >= a && g[g.length - 1] <= b);
-      vs.forEach((g) => rejilla.append(el('span', { class: `dibujo-marca-verbo ${estado(verbosOk)}`,
-        style: `grid-column: ${g[0] - a + 1} / ${g[g.length - 1] - a + 2}; grid-row: 2` }, icono(verbosOk), 'V')));
-      const base = vs.length ? 3 : 2;
+      const base = 2;
       [...cc, ...cp].forEach((c) => {
         const fila = base + (c.tipo === 'prop' ? filasConst + c.fila : c.fila);
         rejilla.append(el('span', {
@@ -210,6 +154,60 @@
           e.corto || e.titulo)))));
   }
 
+  /* ---------- Preguntas ---------- */
+
+  /** La oración con las palabras de inicio a fin dentro de <mark>. */
+  function oracionResaltada(or, inicio, fin, clase = 'oracion-resaltada') {
+    return el('p', { class: clase },
+      or.palabras.slice(0, inicio).join(' '), inicio ? ' ' : '',
+      el('mark', { class: 'segmento' }, trozo(or, inicio, fin)),
+      fin < or.palabras.length - 1 ? ' ' : '', or.palabras.slice(fin + 1).join(' '));
+  }
+
+  /**
+   * Preguntas de una oración: primero el tipo de cada proposición, después la función de cada sintagma.
+   * Cada una es una pregunta de test con la respuesta y otras opciones del banco.
+   */
+  function preguntasDeOracion(or, { tipos, constituyentes: etiquetas }) {
+    const opcionesCon = (correcta, todas) => {
+      const otras = Comun.barajar(todas.filter((e) => e !== correcta)).slice(0, 3);
+      return [correcta, ...otras];
+    };
+    const deProp = or.proposiciones.map((p, k) => {
+      const opciones = tipos.length <= 6 ? tipos.slice() : [p.tipo, ...Comun.barajar(tipos.filter((e) => e !== p.tipo)).slice(0, 4)];
+      if (!opciones.includes(p.tipo)) opciones.push(p.tipo);
+      return { tipo: 'test', clase: 'prop', k, inicio: p.inicio, fin: p.fin,
+        enunciado: '¿Qué tipo de oración es la parte resaltada?',
+        segmento: `«${trozo(or, p.inicio, p.fin)}»`,
+        opciones, correcta: opciones.indexOf(p.tipo), respuesta: p.tipo,
+        explicacion: p.nexo.length ? `Nexo: ${palabrasDe(or, p.nexo)}.` : null };
+    });
+    const deConst = or.constituyentes.map((c, k) => {
+      const opciones = opcionesCon(c.etiqueta, etiquetas);
+      return { tipo: 'test', clase: 'const', k, inicio: c.inicio, fin: c.fin,
+        enunciado: '¿Qué función cumple la parte resaltada?',
+        segmento: `«${trozo(or, c.inicio, c.fin)}»`,
+        opciones, correcta: 0, respuesta: c.etiqueta };
+    });
+    return [...deProp, ...deConst].map((q) => ({ ...q, oracion: or }));
+  }
+
+  /** Corrección en el formato que entiende dibujarAnalisis. */
+  function correccionDibujo(or, respuestas) {
+    return {
+      comprobaciones: [],
+      propsResultado: or.proposiciones.map((p, k) => {
+        const r = respuestas.find((x) => x.clase === 'prop' && x.k === k);
+        const ok = !!r && r.ok;
+        return { lim: true, nexo: true, tipo: ok, alumno: { ...p, tipo: r ? r.dada : 'sin responder' } };
+      }),
+      constResultado: or.constituyentes.map((c, k) => {
+        const r = respuestas.find((x) => x.clase === 'const' && x.k === k);
+        return { ok: !!r && r.ok, alumno: r ? { ...c, etiqueta: r.dada } : null };
+      }),
+    };
+  }
+
   /* ---------- Modo alumno ---------- */
 
   function cantidades(n) {
@@ -218,10 +216,9 @@
     return lista;
   }
 
-  function modoAlumno(contenedor, ctx) {
+  function modoAlumno(contenedor, ctx, etiquetas) {
     const banco = ctx.bancos[0];
-    const oraciones = (banco.oraciones || []).map(prepararOracion);
-    const { tipos, constituyentes: etiquetasConst } = repartirEtiquetas(banco);
+    const oraciones = (banco.oraciones || []).map(prepararOracion).filter((o) => o.proposiciones.length || o.constituyentes.length);
     const opcionesCantidad = cantidades(oraciones.length);
     let cantidad = opcionesCantidad[0].valor;
 
@@ -239,13 +236,10 @@
       Comun.reemplazar(contenedor, el('section', { class: 'tarjeta pantalla-inicio-juego' },
         selectorNivel(ctx, banco.id),
         titulo,
-        el('p', { class: 'subtitulo' }, 'Analiza cada oración por pasos, tocando las palabras:'),
-        el('ol', { class: 'pasos-analisis' },
-          el('li', {}, 'Toca los verbos.'),
-          hayProps ? el('li', {}, 'Marca cada proposición: su primera palabra, su última palabra, el nexo y el tipo.') : null,
-          el('li', {}, 'Marca cada constituyente: su primera palabra, su última palabra y la etiqueta.')),
-        el('p', { class: 'nota' }, 'En cada momento, la frase de arriba te dice qué tocar.'),
-        el('p', { class: 'nota' }, 'Al final verás el análisis completo: lo que aciertes, en verde; lo que falles, en rojo.'),
+        el('p', { class: 'subtitulo' }, hayProps
+          ? 'En cada oración se resalta una parte: elige qué tipo de oración es o qué función cumple.'
+          : 'En cada oración se resalta un sintagma: elige qué función cumple.'),
+        el('p', { class: 'nota' }, 'Al terminar cada oración verás su análisis completo: lo que aciertes, en verde; lo que falles, en rojo.'),
         el('fieldset', { class: 'grupo-niveles' }, el('legend', {}, '¿Cuántas oraciones?'),
           opcionesCantidad.map((o, i) => el('label', { class: 'opcion-nivel', for: `cant-${i}` },
             el('input', { type: 'radio', name: 'cantidad', id: `cant-${i}`, checked: o.valor === cantidad, onchange: () => { cantidad = o.valor; } }),
@@ -264,7 +258,7 @@
       let numero = 0;
       const progreso = el('span', { class: 'dato' });
       const datoAciertos = el('span', { class: 'dato dato-acierto' });
-      const zona = el('section', { class: 'panel-analisis' });
+      const zona = el('section', { class: 'panel-pregunta' });
 
       Comun.reemplazar(contenedor, el('div', { class: 'juego-analisis-alumno' },
         el('div', { class: 'barra-juego' },
@@ -274,177 +268,55 @@
         el('div', { class: 'marcador-alumno' }, progreso, datoAciertos),
         zona,
       ));
-      analizar(lista[0]);
+      oracion(lista[0]);
 
       function actualizar() {
         progreso.textContent = `Oración ${Math.min(numero + 1, lista.length)} de ${lista.length}`;
         const ac = historial.filter((h) => h.acierto).length;
         datoAciertos.textContent = `✓ ${ac} de ${historial.length}`;
-        datoAciertos.setAttribute('aria-label', `${ac} aciertos de ${historial.length} comprobaciones`);
+        datoAciertos.setAttribute('aria-label', `${ac} aciertos de ${historial.length} preguntas`);
       }
 
-      function analizar(or) {
-        actualizar();
-        const pasos = [];
-        if (or.verbos.length) pasos.push('verbos');
-        if (or.proposiciones.length) pasos.push('proposiciones');
-        if (or.constituyentes.length) pasos.push('constituyentes');
-        const r = { verbos: [], proposiciones: [], constituyentes: [] };
-        let paso = 0;
-        // Selección en curso: { inicio, fin, nexo: [], fase: 'fin' | 'nexo' | 'etiqueta' }
-        let sel = null;
+      function oracion(or) {
+        const preguntas = preguntasDeOracion(or, etiquetas);
+        const respuestas = [];
+        let q = 0;
+        siguiente();
 
-        const titulo = el('h2', { class: 'paso-titulo' });
-        const instruccion = el('p', { class: 'instruccion-analisis', role: 'status' });
-        const linea = el('div', { class: 'oracion-palabras', role: 'group', 'aria-label': 'Palabras de la oración' });
-        const controles = el('div', { class: 'controles-analisis' });
-        const marcados = el('ul', { class: 'lista-marcados' });
-        Comun.reemplazar(zona, el('div', { class: 'tarjeta' }, titulo, instruccion, linea, controles, marcados));
-        pintar();
-        enfocar(titulo);
-
-        function nombrePaso() {
-          const p = pasos[paso];
-          const n = `Paso ${paso + 1} de ${pasos.length}`;
-          if (p === 'verbos') return `${n} · Los verbos`;
-          if (p === 'proposiciones') return `${n} · Las proposiciones`;
-          return `${n} · Los constituyentes`;
-        }
-
-        const esProp = () => pasos[paso] === 'proposiciones';
-        const listaPaso = () => (esProp() ? r.proposiciones : r.constituyentes);
-        const totalPaso = () => (esProp() ? or.proposiciones.length : or.constituyentes.length);
-
-        function tocar(i) {
-          const p = pasos[paso];
-          if (p === 'verbos') {
-            r.verbos = r.verbos.includes(i) ? r.verbos.filter((v) => v !== i) : [...r.verbos, i];
-          } else if (!sel) {
-            if (listaPaso().length >= totalPaso()) {
-              anunciar('Ya está todo marcado. Quita algo de la lista si quieres cambiarlo.');
-              return;
-            }
-            sel = { inicio: i, fin: null, nexo: [], fase: 'fin' };
-          } else if (sel.fase === 'fin') {
-            sel.fin = Math.max(i, sel.inicio);
-            sel.inicio = Math.min(i, sel.inicio);
-            sel.fase = esProp() ? 'nexo' : 'etiqueta';
-          } else if (sel.fase === 'nexo' && i >= sel.inicio && i <= sel.fin) {
-            sel.nexo = sel.nexo.includes(i) ? sel.nexo.filter((v) => v !== i) : [...sel.nexo, i].sort((a, b) => a - b);
-          } else {
-            return; // fuera de la proposición, o eligiendo la etiqueta: no hace nada
-          }
-          pintar();
-          const boton = linea.querySelector(`[data-i="${i}"]`);
-          if (boton) boton.focus({ preventScroll: true });
-        }
-
-        function guardar(etiqueta) {
-          if (esProp()) r.proposiciones.push({ inicio: sel.inicio, fin: sel.fin, nexo: sel.nexo.slice(), tipo: etiqueta });
-          else r.constituyentes.push({ inicio: sel.inicio, fin: sel.fin, etiqueta });
-          anunciar(`Marcado: ${trozo(or, sel.inicio, sel.fin)}, ${etiqueta}.`);
-          sel = null;
-          pintar();
-          const primera = linea.querySelector('button');
-          if (primera) primera.focus({ preventScroll: true });
-        }
-
-        function pintar() {
-          const p = pasos[paso];
-          titulo.textContent = nombrePaso();
-          // Palabras
-          Comun.reemplazar(linea, or.palabras.map((w, i) => {
-            const enSel = sel && (sel.fin == null ? i === sel.inicio : i >= sel.inicio && i <= sel.fin);
-            const clases = ['palabra'];
-            if (r.verbos.includes(i)) clases.push('es-verbo');
-            if (enSel) clases.push('en-seleccion');
-            if (sel && (i === sel.inicio || i === sel.fin)) clases.push('extremo');
-            if (sel && sel.nexo.includes(i)) clases.push('es-nexo');
-            const pulsada = p === 'verbos' ? r.verbos.includes(i) : (sel && sel.fase === 'nexo' ? sel.nexo.includes(i) : !!enSel);
-            return el('button', { class: clases.join(' '), type: 'button', 'data-i': String(i), 'aria-pressed': String(pulsada), onclick: () => tocar(i) }, w);
-          }));
-
-          // Instrucción y controles: una sola cosa cada vez
-          let texto = '';
-          const botones = [];
-          const cancelar = () => el('button', { class: 'btn', type: 'button', onclick: () => { sel = null; pintar(); } }, 'Cancelar');
-          if (p === 'verbos') {
-            texto = 'Toca las palabras de los verbos. Un tiempo compuesto o una pasiva se marca entero («ha llamado»).';
-            botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !r.verbos.length, onclick: avanzar }, 'Hecho'));
-          } else {
-            const prop = esProp();
-            const lista = listaPaso();
-            const total = totalPaso();
-            const cual = prop ? `la proposición ${lista.length + 1} de ${total}` : `el constituyente ${lista.length + 1} de ${total}`;
-            if (!sel && lista.length >= total) {
-              texto = '¡Todo marcado! Si quieres cambiar algo, quítalo de la lista.';
-              botones.push(el('button', { class: 'btn primario', type: 'button', onclick: avanzar }, paso + 1 >= pasos.length ? 'Corregir' : 'Siguiente paso'));
-            } else if (!sel) {
-              texto = `Toca la primera palabra de ${cual}.`;
-            } else if (sel.fase === 'fin') {
-              texto = 'Ahora toca la última palabra. Si es una sola palabra, tócala otra vez.';
-              botones.push(cancelar());
-            } else if (sel.fase === 'nexo') {
-              texto = '¿Cuál es el nexo? Toca sus palabras y pulsa «Listo». Si no tiene, pulsa «Sin nexo».';
-              botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !sel.nexo.length, onclick: () => { sel.fase = 'etiqueta'; pintar(); } }, 'Listo'));
-              botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { sel.nexo = []; sel.fase = 'etiqueta'; pintar(); } }, 'Sin nexo'));
-              botones.push(cancelar());
-            } else {
-              texto = prop ? `¿De qué tipo es «${trozo(or, sel.inicio, sel.fin)}»?` : `¿Qué es «${trozo(or, sel.inicio, sel.fin)}»?`;
-              const opciones = prop ? tipos : etiquetasConst;
-              const select = el('select', { id: 'select-etiqueta', class: 'select-etiqueta', 'aria-label': prop ? 'Tipo' : 'Etiqueta' },
-                el('option', { value: '' }, prop ? 'Elige el tipo…' : 'Elige la etiqueta…'),
-                opciones.map((e) => el('option', { value: e }, e)));
-              select.addEventListener('change', () => { if (select.value) guardar(select.value); });
-              botones.push(el('div', { class: 'campo-etiqueta' }, select));
-              botones.push(cancelar());
-            }
-          }
-          instruccion.textContent = texto;
-          Comun.reemplazar(controles, el('div', { class: 'fila-botones' }, botones));
-
-          // Lo ya marcado en este paso
-          const lista = p === 'proposiciones' ? r.proposiciones : p === 'constituyentes' ? r.constituyentes : [];
-          Comun.reemplazar(marcados, lista.map((m, k) => el('li', {},
-            el('span', { class: 'marcado-trozo' }, `[${trozo(or, m.inicio, m.fin)}]`), ' ',
-            el('span', { class: 'marcado-etiqueta' }, m.tipo || m.etiqueta),
-            m.nexo && m.nexo.length ? el('span', { class: 'nota' }, ` · nexo: ${palabrasDe(or, m.nexo)}`) : null,
-            el('button', { class: 'btn pequeno quitar', type: 'button', 'aria-label': `Quitar ${trozo(or, m.inicio, m.fin)}`, onclick: () => {
-              lista.splice(k, 1);
-              pintar();
-            } }, '✕'))));
-        }
-
-        function avanzar() {
-          sel = null;
-          paso++;
-          if (paso >= pasos.length) { resolver(); return; }
-          pintar();
-          enfocar(titulo);
-        }
-
-        function resolver() {
-          const corr = corregir(or, r);
-          corr.comprobaciones.forEach((c) => historial.push({
-            item: { enunciado: c.enunciado, respuesta: c.respuesta }, acierto: c.ok, dada: c.dada, original: or }));
+        function siguiente() {
           actualizar();
-          const ac = corr.comprobaciones.filter((c) => c.ok).length;
-          const tot = corr.comprobaciones.length;
-          if (ac === tot) sonido.acierto(); else sonido.fallo();
+          const item = Preguntas.barajarOpciones(preguntas[q]);
+          Preguntas.preguntaAlumno(zona, item, {
+            cabecera: [
+              el('p', { class: 'nota' }, `Pregunta ${q + 1} de ${preguntas.length} de esta oración`),
+              oracionResaltada(or, item.inicio, item.fin),
+            ],
+            textoSeguir: q + 1 >= preguntas.length ? 'Ver el análisis' : 'Siguiente',
+            alResponder: (ok, dada) => {
+              respuestas.push({ clase: item.clase, k: item.k, ok, dada });
+              historial.push({ item: { ...item, enunciado: `${or.texto} → ${item.segmento}` }, acierto: ok, dada, original: or });
+              actualizar();
+            },
+            alSeguir: () => { q++; if (q >= preguntas.length) final(); else siguiente(); },
+          });
+        }
+
+        function final() {
+          const ac = respuestas.filter((r) => r.ok).length;
+          const tot = respuestas.length;
           const seguir = el('button', { class: 'btn primario grande', type: 'button', onclick: () => {
             numero++;
-            if (numero >= lista.length) terminar(); else analizar(lista[numero]);
+            if (numero >= lista.length) terminar(); else oracion(lista[numero]);
           } }, numero + 1 >= lista.length ? 'Ver resultado' : 'Siguiente oración');
-          const tituloRes = el('h2', { class: 'paso-titulo' }, 'Tu análisis');
-          Comun.reemplazar(zona, el('div', { class: 'tarjeta' },
+          const tituloRes = el('h2', { class: 'paso-titulo' }, 'El análisis completo');
+          Comun.reemplazar(zona, el('div', {},
             tituloRes,
             el('p', { class: ac === tot ? 'resultado-acierto' : 'resultado-fallo' },
               el('span', { 'aria-hidden': 'true' }, ac === tot ? '✓ ' : '✗ '), `${ac} de ${tot} aciertos en esta oración`),
-            dibujarAnalisis(or, corr),
+            dibujarAnalisis(or, correccionDibujo(or, respuestas)),
             el('p', { class: 'nota leyenda-dibujo' },
               el('span', { class: 'muestra acierto' }, '✓ acierto'), ' ', el('span', { class: 'muestra fallo' }, '✗ fallo'),
-              ' · Entre paréntesis, lo que marcaste tú.'),
-            corr.sobrantes.length ? el('p', { class: 'nota' }, `También marcaste: ${corr.sobrantes.map((s) => `[${trozo(or, s.inicio, s.fin)}] ${s.etiqueta}`).join(', ')}.`) : null,
+              ' · Entre paréntesis, lo que elegiste tú.'),
             or.original.explicacion ? el('p', { class: 'explicacion' }, or.original.explicacion) : null,
             el('div', { class: 'fila-botones' }, seguir)));
           anunciar(`${ac} de ${tot} aciertos en esta oración.`);
@@ -464,30 +336,41 @@
 
   /* ---------- Modo clase ---------- */
 
-  function itemsClase(banco) {
-    return (banco.oraciones || []).map(prepararOracion).map((or) => ({
-      tipo: 'abierta',
-      previo: or.proposiciones.length ? 'Verbos, proposiciones (nexo y tipo) y constituyentes' : 'Verbos y constituyentes',
-      enunciado: or.texto,
-      respuesta: 'Análisis en pantalla',
-      dibujar: () => el('p', { class: 'oracion-clase' }, or.texto),
-      dibujarSolucion: () => dibujarAnalisis(or, null),
-    }));
+  function itemsClase(banco, etiquetas) {
+    return (banco.oraciones || []).map(prepararOracion).flatMap((or) => preguntasDeOracion(or, etiquetas).map((q) => ({
+      ...q,
+      enunciado: `${or.texto} → ${q.segmento}`,
+      previo: q.enunciado,
+      dibujar: () => oracionResaltada(or, q.inicio, q.fin, 'oracion-resaltada oracion-clase'),
+    })));
+  }
+
+  /**
+   * Opciones del banco elegido. Para el tipo de oración se juntan además los tipos de los demás niveles
+   * (si se pueden cargar), para que en «Yuxtapuestas» también haya coordinadas o subordinadas entre las opciones.
+   */
+  async function etiquetasDe(ctx) {
+    const propias = repartirEtiquetas(ctx.bancos[0]);
+    const otros = ctx.catalogo.bancos.filter((b) => b.juego === 'analisis' && b.id !== ctx.bancos[0].id);
+    const cargados = await Promise.all(otros.map((e) => ctx.cargarBanco(e).catch(() => null)));
+    const tipos = propias.tipos.slice();
+    cargados.filter(Boolean).forEach((b) => repartirEtiquetas(b).tipos.forEach((t) => { if (!tipos.includes(t)) tipos.push(t); }));
+    return { tipos, constituyentes: propias.constituyentes };
   }
 
   Juegos.analisis = {
-    iniciar(contenedor, ctx) {
+    async iniciar(contenedor, ctx) {
+      const ruta = location.search;
+      const etiquetas = await etiquetasDe(ctx);
+      if (location.search !== ruta) return; // ya se ha cambiado de pantalla
       if (ctx.modo === 'clase' && !ctx.scorm) {
-        const items = ctx.bancos.flatMap(itemsClase);
+        const items = ctx.bancos.flatMap((b) => itemsClase(b, etiquetas));
         Preguntas.partidaClase(contenedor, { ctx, titulo: 'Análisis guiado', items, clave: 'clase:analisis',
           cabecera: selectorNivel(ctx, ctx.bancos[0].id),
-          ayuda: 'Se proyecta una oración; el equipo la analiza en voz alta. Con «Acierto», «Fallo» o «Pasar» aparece el análisis completo.' });
+          ayuda: 'Se proyecta una oración con una parte resaltada; el equipo dice en voz alta su función o el tipo de oración.' });
       } else {
-        modoAlumno(contenedor, ctx);
+        modoAlumno(contenedor, ctx, etiquetas);
       }
     },
   };
-
-  // Para pruebas
-  window.Analisis = { prepararOracion, corregir, repartirEtiquetas, NOMBRES_NIVEL };
 })();

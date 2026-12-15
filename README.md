@@ -211,15 +211,16 @@ Si un segmento admite dos lecturas, añade la otra en `aceptadas_a` o `aceptadas
 Las palabras se cuentan separando por espacios, empezando en 0; la puntuación va pegada a la palabra
 («fiesta,» es una palabra). En cada oración:
 
-- `verbos` (opcional): los verbos que el alumno debe marcar en el paso 1. Cada uno es un número de
+- `verbos` (opcional; ahora el juego no lo usa): los verbos que el alumno debe marcar en el paso 1. Cada uno es un número de
   palabra o, si son varias palabras seguidas (tiempos compuestos, pasivas), una lista:
   `"verbos": [1, [3, 4]]` para «No sé quién ha llamado». Si no está, cada constituyente `NV` es un verbo.
 - `proposiciones`: `inicio`, `fin`, `nexo` (lista de números de palabra; vacía si no hay) y `tipo`.
 - `constituyentes`: `inicio`, `fin` y `etiqueta`.
 
-El desplegable del tipo de proposición ofrece las etiquetas de `etiquetas_validas` que se usan como
-`tipo` en el fichero (y las que empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»); el de los
-constituyentes, todas las demás.
+En el juego se resalta cada proposición y cada constituyente, y el alumno elige entre botones. Para las
+proposiciones, las opciones son las etiquetas de `etiquetas_validas` usadas como `tipo` (y las que
+empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»), juntando las de todos los niveles; para los
+constituyentes, la correcta y otras tres al azar entre las demás etiquetas del fichero.
 
 ### Validar los datos
 

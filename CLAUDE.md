@@ -108,11 +108,12 @@ variedades de la lengua, rasgos Ilustración / Romanticismo.
 en cada una (p. ej. CD / C. de régimen, CC de lugar / complemento locativo argumental, atributo /
 C. predicativo). Formato como en el primer parcial de la profesora.
 
-**Análisis guiado.** Oración segmentada en palabras. Por pasos:
-1. tocar el verbo o los verbos;
-2. delimitar sintagmas o proposiciones (marcar inicio y fin);
-3. asignar la etiqueta desde un desplegable;
-4. en compuestas, marcar el nexo y el tipo de relación.
+**Análisis guiado.** Oración segmentada en palabras. Decisión de la profesora (dic. 2026): nada de marcar
+inicio y fin, que resultaba lioso. En cada oración se resalta, una cada vez, cada proposición y cada
+constituyente del banco, y el alumno elige tocando un botón el tipo de oración (coordinada, yuxtapuesta,
+subordinada…) o la función sintáctica. Al terminar la oración se dibuja el análisis completo en cajas
+debajo de ella, con los aciertos en verde y los fallos en rojo. Para el tipo de oración se mezclan los
+tipos de todos los niveles, para que haya opciones de sobra también en «Yuxtapuestas».
 Niveles: oración simple → coordinadas y yuxtapuestas → subordinadas sustantivas → (más adelante)
 adjetivas o de relativo. **Las etiquetas deben salir del JSON** (`etiquetas_validas`), porque la
 profesora usa su propia terminología.
