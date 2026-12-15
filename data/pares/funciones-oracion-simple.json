@@ -15,14 +15,7 @@
         "CD",
         "C. régimen",
         "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
-        "Atributo",
-        "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "CC lugar"
       ],
       "explicacion": "«Pensar algo» lleva CD (lo pienso); «pensar en algo» exige la preposición «en»: C. régimen (pienso en ello).",
       "revisar": true
@@ -36,16 +29,9 @@
       "funcion_b": "CI",
       "opciones": [
         "CD",
-        "C. régimen",
         "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
-        "Atributo",
-        "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "C. régimen",
+        "C. agente"
       ],
       "explicacion": "«Vi a María» → la vi (CD). «Escribí a María» → le escribí (CI).",
       "revisar": true
@@ -58,17 +44,10 @@
       "funcion_a": "C. régimen",
       "funcion_b": "CC modo",
       "opciones": [
-        "CD",
         "C. régimen",
-        "CI",
         "CC modo",
-        "C. locativo",
-        "CC lugar",
-        "Atributo",
-        "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "CD",
+        "Atributo"
       ],
       "explicacion": "«Hablar de algo» pide la preposición (habla de ello). «De pie» indica cómo habla: CC modo.",
       "revisar": true
@@ -81,17 +60,10 @@
       "funcion_a": "C. locativo",
       "funcion_b": "CC lugar",
       "opciones": [
-        "CD",
-        "C. régimen",
-        "CI",
-        "CC modo",
         "C. locativo",
         "CC lugar",
-        "Atributo",
-        "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "C. régimen",
+        "CD"
       ],
       "explicacion": "Con «poner» el lugar es obligatorio (*Puso el libro): C. locativo argumental. Con «leer» se puede quitar: CC lugar.",
       "revisar": true
@@ -104,17 +76,10 @@
       "funcion_a": "C. locativo",
       "funcion_b": "CC lugar",
       "opciones": [
-        "CD",
-        "C. régimen",
-        "CI",
-        "CC modo",
         "C. locativo",
         "CC lugar",
         "Atributo",
-        "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "C. régimen"
       ],
       "explicacion": "«Vivir» necesita el lugar para tener sentido completo: C. locativo. «Estudiar» no lo necesita: CC lugar.",
       "revisar": true
@@ -127,17 +92,10 @@
       "funcion_a": "Atributo",
       "funcion_b": "C. predicativo",
       "opciones": [
-        "CD",
-        "C. régimen",
-        "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
         "Atributo",
         "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "CC modo",
+        "CD"
       ],
       "explicacion": "Con el verbo copulativo «estar» es atributo (lo está). Con un verbo predicativo como «llegar», concuerda con el sujeto: C. predicativo.",
       "revisar": true
@@ -150,17 +108,10 @@
       "funcion_a": "Atributo",
       "funcion_b": "C. predicativo",
       "opciones": [
-        "CD",
-        "C. régimen",
-        "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
         "Atributo",
         "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "CC modo",
+        "CD"
       ],
       "explicacion": "«Parecer» es copulativo: atributo (lo parecen). «Salir» es predicativo: C. predicativo.",
       "revisar": true
@@ -173,17 +124,10 @@
       "funcion_a": "C. agente",
       "funcion_b": "CC causa",
       "opciones": [
-        "CD",
-        "C. régimen",
-        "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
-        "Atributo",
-        "C. predicativo",
         "C. agente",
         "CC causa",
-        "CC compañía"
+        "C. régimen",
+        "CI"
       ],
       "explicacion": "En la activa, «los obreros» pasa a sujeto (Los obreros construyeron la casa): C. agente. «Por necesidad» expresa la causa.",
       "revisar": true
@@ -196,17 +140,10 @@
       "funcion_a": "C. régimen",
       "funcion_b": "CC compañía",
       "opciones": [
-        "CD",
         "C. régimen",
-        "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
-        "Atributo",
-        "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "CC compañía",
+        "CD",
+        "CI"
       ],
       "explicacion": "«Soñar con» exige la preposición: C. régimen. «Cenar con alguien» indica compañía y se puede quitar.",
       "revisar": true
@@ -219,17 +156,10 @@
       "funcion_a": "Atributo",
       "funcion_b": "C. predicativo",
       "opciones": [
-        "CD",
-        "C. régimen",
-        "CI",
-        "CC modo",
-        "C. locativo",
-        "CC lugar",
         "Atributo",
         "C. predicativo",
-        "C. agente",
-        "CC causa",
-        "CC compañía"
+        "CC modo",
+        "C. régimen"
       ],
       "explicacion": "Con «ser» es atributo (lo es). Con «trabajar», «de médico» se refiere al sujeto a través de un verbo predicativo: C. predicativo.",
       "revisar": true
