@@ -123,8 +123,8 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 }
 ```
 
-- `juego`: `rosco`, `test`, `clasificar` o `analisis`. Los tres primeros sirven también en la Ruleta.
-  (`analisis` se usará en el juego de análisis guiado, fase 3; de momento no sale en el menú.)
+- `juego`: `rosco`, `test`, `clasificar`, `pares` o `analisis`. Los tres primeros sirven también en la Ruleta.
+- `corto` (opcional): nombre corto. En el análisis guiado es el texto del selector de nivel («Simple», «Coordinadas»…).
 - `bloque`: `gramatica`, `literatura` o `textos` (decide el color).
 - `evaluacion`: 1, 2 o 3 (agrupa los temas en el menú).
 - `id`: igual que el `id` de dentro del fichero. Es lo que aparece en el código de resultado.
@@ -197,6 +197,30 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 
 Cada `caja` de los elementos debe escribirse exactamente igual que en `cajas`. Opcional:
 `"pregunta": "¿Qué valor tiene el se?"` cambia el texto que sale encima de cada tarjeta en clase y en la Ruleta.
+
+### Pares mínimos (`data/pares/*.json`)
+
+Cada par tiene las oraciones `a` y `b`, el trozo que se resalta en cada una (`segmento_a`, `segmento_b`,
+copiado tal cual de la oración), su función (`funcion_a`, `funcion_b`), las `opciones` entre las que se
+elige (deben incluir las dos funciones) y la `explicacion`, que se muestra si el alumno falla.
+Si un segmento admite dos lecturas, añade la otra en `aceptadas_a` o `aceptadas_b`
+(por ejemplo, `"aceptadas_b": ["C. régimen"]`): las dos cuentan como correctas.
+
+### Análisis guiado (`data/analisis/*.json`)
+
+Las palabras se cuentan separando por espacios, empezando en 0; la puntuación va pegada a la palabra
+(«fiesta,» es una palabra). En cada oración:
+
+- `verbos` (opcional; ahora el juego no lo usa): los verbos que el alumno debe marcar en el paso 1. Cada uno es un número de
+  palabra o, si son varias palabras seguidas (tiempos compuestos, pasivas), una lista:
+  `"verbos": [1, [3, 4]]` para «No sé quién ha llamado». Si no está, cada constituyente `NV` es un verbo.
+- `proposiciones`: `inicio`, `fin`, `nexo` (lista de números de palabra; vacía si no hay) y `tipo`.
+- `constituyentes`: `inicio`, `fin` y `etiqueta`.
+
+En el juego se resalta cada proposición y cada constituyente, y el alumno elige entre botones. Para las
+proposiciones, las opciones son las etiquetas de `etiquetas_validas` usadas como `tipo` (y las que
+empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»), juntando las de todos los niveles; para los
+constituyentes, la correcta y otras tres al azar entre las demás etiquetas del fichero.
 
 ### Validar los datos
 
@@ -288,11 +312,14 @@ js/rosco.js
 js/ruleta.js
 js/test.js
 js/clasificar.js
+js/pares.js           pares mínimos
+js/analisis.js        análisis guiado por pasos
 data/catalogo.json    lista de temas
 data/roscos/*.json
 data/preguntas/*.json
 data/clasificar/*.json
-data/analisis/*.json  (para la fase 3)
+data/pares/*.json
+data/analisis/*.json
 scorm/empaquetar.py   genera los .zip SCORM
 scorm/puente.html     página de los paquetes enlazados (pasa la nota a Moodle)
 tools/validar.py      valida los JSON de data/

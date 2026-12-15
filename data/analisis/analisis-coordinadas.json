@@ -28,6 +28,10 @@
   "oraciones": [
     {
       "texto": "Mi padre cocina y mi madre friega los platos",
+      "verbos": [
+        2,
+        6
+      ],
       "constituyentes": [
         {
           "inicio": 0,
@@ -75,6 +79,10 @@
     },
     {
       "texto": "No estudia ni trabaja",
+      "verbos": [
+        1,
+        3
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -96,6 +104,10 @@
     },
     {
       "texto": "¿Vienes al cine o te quedas en casa?",
+      "verbos": [
+        0,
+        5
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -117,6 +129,10 @@
     },
     {
       "texto": "Estudié mucho pero suspendí el examen",
+      "verbos": [
+        0,
+        3
+      ],
       "constituyentes": [
         {
           "inicio": 4,
@@ -144,6 +160,11 @@
     },
     {
       "texto": "Quería ir a la fiesta, pero no me dejaron",
+      "verbos": [
+        0,
+        1,
+        8
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -165,6 +186,10 @@
     },
     {
       "texto": "No vino a clase, es decir, estaba enfermo",
+      "verbos": [
+        1,
+        6
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -187,6 +212,10 @@
     },
     {
       "texto": "Unas veces sale con sus amigos, otras veces se queda en casa",
+      "verbos": [
+        2,
+        9
+      ],
       "constituyentes": [],
       "proposiciones": [
         {

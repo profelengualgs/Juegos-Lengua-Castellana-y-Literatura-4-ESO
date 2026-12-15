@@ -109,11 +109,12 @@ variedades de la lengua, rasgos Ilustración / Romanticismo.
 en cada una (p. ej. CD / C. de régimen, CC de lugar / complemento locativo argumental, atributo /
 C. predicativo). Formato como en el primer parcial de la profesora.
 
-**Análisis guiado.** Oración segmentada en palabras. Por pasos:
-1. tocar el verbo o los verbos;
-2. delimitar sintagmas o proposiciones (marcar inicio y fin);
-3. asignar la etiqueta desde un desplegable;
-4. en compuestas, marcar el nexo y el tipo de relación.
+**Análisis guiado.** Oración segmentada en palabras. Decisión de la profesora (dic. 2026): nada de marcar
+inicio y fin, que resultaba lioso. En cada oración se resalta, una cada vez, cada proposición y cada
+constituyente del banco, y el alumno elige tocando un botón el tipo de oración (coordinada, yuxtapuesta,
+subordinada…) o la función sintáctica. Al terminar la oración se dibuja el análisis completo en cajas
+debajo de ella, con los aciertos en verde y los fallos en rojo. Para el tipo de oración se mezclan los
+tipos de todos los niveles, para que haya opciones de sobra también en «Yuxtapuestas».
 Niveles: oración simple → coordinadas y yuxtapuestas → subordinadas sustantivas → (más adelante)
 adjetivas o de relativo. **Las etiquetas deben salir del JSON** (`etiquetas_validas`), porque la
 profesora usa su propia terminología.
@@ -192,18 +193,25 @@ Letras del rosco: A B C D E F G H I J L M N Ñ O P Q R S T U V X Y Z.
 ### Pares mínimos
 ```json
 { "id": "…", "pares": [ { "a": "…", "b": "…", "segmento_a": "…", "segmento_b": "…",
-  "funcion_a": "…", "funcion_b": "…", "opciones": ["CD", "C. régimen", "…"], "explicacion": "…" } ] }
+  "funcion_a": "…", "funcion_b": "…", "aceptadas_b": ["…"], "opciones": ["CD", "C. régimen", "…"], "explicacion": "…" } ] }
 ```
+`aceptadas_a` y `aceptadas_b` son opcionales: otras funciones que también cuentan como correctas cuando hay
+doble lectura. Deben estar en `opciones`.
 
 ### Análisis guiado
 ```json
 { "id": "…", "nivel": "simple|coordinada|yuxtapuesta|sustantiva|adjetiva",
   "etiquetas_validas": ["SN Sujeto", "SV PV", "CD", "CI", "CC Lugar", "C. Locativo", "…"],
-  "oraciones": [ { "texto": "…",
+  "oraciones": [ { "texto": "…", "verbos": [2],
     "constituyentes": [ { "inicio": 0, "fin": 2, "etiqueta": "SN Sujeto" } ],
     "proposiciones": [ { "inicio": 0, "fin": 5, "tipo": "…", "nexo": [3] } ] } ] }
 ```
 `inicio` y `fin` son índices de palabra, empezando en 0 e incluyendo los dos extremos.
+Las palabras se separan por espacios (la puntuación va pegada a la palabra). `verbos` es opcional: cada verbo es
+un número de palabra o, si tiene varias palabras seguidas (tiempo compuesto, pasiva), una lista: `[1, [3, 4]]`.
+Si falta, cada constituyente `NV` es un verbo. En el juego, las opciones de tipo de proposición son las etiquetas
+usadas como `tipo` (más las que empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»); el resto son etiquetas
+de constituyente.
 
 ## Diseño
 

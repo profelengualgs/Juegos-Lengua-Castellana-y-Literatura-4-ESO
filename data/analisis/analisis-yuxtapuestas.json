@@ -24,6 +24,10 @@
   "oraciones": [
     {
       "texto": "Llegué tarde; la puerta estaba cerrada",
+      "verbos": [
+        0,
+        4
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -43,6 +47,10 @@
     },
     {
       "texto": "Hace frío, ponte el abrigo",
+      "verbos": [
+        0,
+        2
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -62,6 +70,10 @@
     },
     {
       "texto": "Me encanta el verano: tengo más tiempo libre",
+      "verbos": [
+        1,
+        4
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -81,6 +93,11 @@
     },
     {
       "texto": "Vine, vi, vencí",
+      "verbos": [
+        0,
+        1,
+        2
+      ],
       "constituyentes": [],
       "proposiciones": [
         {
@@ -106,6 +123,10 @@
     },
     {
       "texto": "No te preocupes, todo saldrá bien",
+      "verbos": [
+        2,
+        4
+      ],
       "constituyentes": [],
       "proposiciones": [
         {

@@ -173,6 +173,16 @@ def validar_pares(d, donde):
         for campo in ("funcion_a", "funcion_b"):
             if p.get(campo) and p[campo] not in ops:
                 error(sp, f"«{p[campo]}» ({campo}) no está en «opciones»")
+        for lado in ("a", "b"):
+            otras = p.get(f"aceptadas_{lado}")
+            if otras is None:
+                continue
+            if not isinstance(otras, list):
+                error(sp, f"«aceptadas_{lado}» debe ser una lista")
+                continue
+            for f in otras:
+                if f not in ops:
+                    error(sp, f"«{f}» (aceptadas_{lado}) no está en «opciones»")
         if p.get("segmento_a") and p.get("a") and p["segmento_a"] not in p["a"]:
             error(sp, "«segmento_a» no aparece en la oración «a»")
         if p.get("segmento_b") and p.get("b") and p["segmento_b"] not in p["b"]:
@@ -205,6 +215,15 @@ def validar_analisis(d, donde):
             for k in pr.get("nexo") or []:
                 if not (isinstance(k, int) and 0 <= k < n):
                     error(so, f"nexo en la palabra {k} fuera de rango")
+        verbos = o.get("verbos")
+        if verbos is not None:
+            def grupo_ok(v):
+                g = v if isinstance(v, list) else [v]
+                return bool(g) and all(isinstance(k, int) and 0 <= k < n for k in g) and sorted(g) == list(range(min(g), max(g) + 1))
+            if not isinstance(verbos, list) or not all(grupo_ok(v) for v in verbos):
+                error(so, f"«verbos»: cada verbo es un número de palabra (0–{n - 1}) o una lista de palabras seguidas, como [3, 4]")
+        elif not any(c.get("etiqueta") == "NV" for c in o.get("constituyentes") or []):
+            aviso(so, "sin «verbos» ni constituyente «NV»: el juego se saltará el paso de los verbos")
     if not d.get("oraciones"):
         error(donde, "falta la lista «oraciones»")
 

@@ -539,3 +539,71 @@ body.modo-clase .cabecera { padding-block: .25rem; }
 
 /* En SCORM el juego va dentro del Aula Virtual: sin cabecera propia. */
 body.en-scorm .marca { pointer-events: none; }
+
+/* ---------- Pares mínimos ---------- */
+
+mark.segmento { background: #fde68a; color: inherit; padding: .05em .25em; border-radius: 5px; font-weight: 700; box-shadow: inset 0 -3px 0 #ca8a04; }
+.par-oraciones { display: grid; gap: .5em; }
+.par-oracion { display: flex; align-items: baseline; gap: .6rem; font-size: 1.25rem; font-weight: 600; margin: .2rem 0; line-height: 1.4; }
+.par-letra { flex: none; display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--gramatica); color: #fff; font-weight: 800; font-size: .85em; }
+.par-bloque { background: var(--superficie); border-radius: var(--radio); box-shadow: var(--sombra); padding: 1rem; margin-bottom: .8rem; }
+.par-pregunta { color: var(--texto-suave); margin: .3rem 0 .5rem; }
+.opciones-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.btn.opcion-par { min-height: 52px; font-weight: 650; justify-content: center; text-align: center; }
+.btn.opcion-par[aria-pressed="true"] { border-color: var(--gramatica); background: #eef3fb; box-shadow: 0 0 0 2px var(--gramatica); }
+.btn.opcion-par.correcta { background: var(--acierto-claro); border-color: var(--acierto); color: #0f5a2b; opacity: 1; }
+.btn.opcion-par.incorrecta { background: var(--fallo-claro); border-color: var(--fallo); color: #8a1a20; opacity: 1; }
+.par-oraciones.grande .par-oracion { font-size: 1em; }
+.par-opciones-clase { list-style: none; padding: 0; margin: .8em 0 0; display: flex; flex-wrap: wrap; gap: .4em; font-size: .6em; font-weight: 600; }
+.par-opciones-clase li { padding: .2em .7em; border-radius: 999px; background: #ece9e3; }
+
+/* ---------- Análisis guiado ---------- */
+
+.selector-nivel { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-bottom: .75rem; }
+.selector-nivel ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.selector-nivel-titulo { font-weight: 700; color: var(--texto-suave); }
+.chapa-nivel { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .9rem; border-radius: 999px; border: 2px solid var(--borde); background: #fff; text-decoration: none; font-weight: 650; }
+.chapa-nivel.actual { background: var(--gramatica); border-color: var(--gramatica); color: #fff; }
+
+.paso-titulo { font-size: 1.1rem; margin: 0 0 .6rem; color: var(--gramatica); }
+.oracion-resaltada { font-size: 1.3rem; font-weight: 600; line-height: 1.7; margin: .3rem 0 .6rem; }
+.oracion-resaltada mark.segmento { padding: .1em .3em; }
+
+/* Dibujo final del análisis: palabras arriba y cajas debajo */
+.analisis-dibujo-marco { overflow-x: auto; padding: .4rem 0 .8rem; -webkit-overflow-scrolling: touch; }
+.analisis-dibujo { display: grid; gap: 4px 4px; width: 100%; align-items: stretch; }
+.dibujo-palabra { padding: .15rem .25rem; font-size: 1.1rem; font-weight: 600; text-align: center; white-space: nowrap; }
+.dibujo-palabra.nexo { font-style: italic; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.dibujo-palabra.verbo { text-decoration: underline 3px; text-underline-offset: 4px; }
+.dibujo-marca-verbo { justify-self: stretch; text-align: center; font-size: .8rem; font-weight: 800; padding: 0 .45rem; border-radius: 999px; }
+.dibujo-caja {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 .25rem;
+  min-width: 0; padding: .2rem .3rem; font-size: .85rem; hyphens: manual; font-weight: 700; text-align: center; line-height: 1.2;
+  border: 2px solid; border-top-width: 0; border-radius: 0 0 8px 8px;
+}
+.dibujo-caja small { font-weight: 500; font-size: .78rem; }
+.dibujo-caja.prop { border-style: dashed; border-top-width: 0; }
+.neutro { border-color: #6b7280; background: #f3f4f6; color: var(--texto); }
+.dibujo-palabra.verbo.neutro { background: none; }
+.acierto.dibujo-caja, .dibujo-marca-verbo.acierto, .muestra.acierto { border-color: var(--acierto); background: var(--acierto-claro); color: #0f5a2b; }
+.fallo.dibujo-caja, .dibujo-marca-verbo.fallo, .muestra.fallo { border-color: var(--fallo); background: var(--fallo-claro); color: #8a1a20; }
+.dibujo-palabra.verbo.acierto { text-decoration-color: var(--acierto); }
+.dibujo-palabra.verbo.fallo { text-decoration-color: var(--fallo); }
+.dibujo-marca-verbo.neutro { border: 0; }
+.icono-estado { font-weight: 900; }
+.muestra { display: inline-block; padding: 0 .45rem; border-radius: 6px; border: 2px solid; font-weight: 700; }
+
+.oracion-clase { font-size: 1.15em; margin: .2em 0; }
+body.modo-clase .analisis-dibujo-marco { font-size: 1.4em; }
+body.modo-clase .dibujo-palabra { font-size: 1.3em; }
+body.modo-clase .dibujo-caja { font-size: 1em; }
+body.modo-clase .solucion-profe { display: block; background: #fffbe8; font-weight: 400; }
+
+@media (max-width: 819px) {
+  .par-oracion { font-size: 1.12rem; }
+  .oracion-resaltada { font-size: 1.15rem; }
+  .dibujo-palabra { font-size: .98rem; padding-inline: .1rem; }
+  .dibujo-caja { font-size: .78rem; }
+  .dibujo-caja small { font-size: .72rem; }
+}
+.analisis-dibujo + .analisis-dibujo { margin-top: .9rem; }
