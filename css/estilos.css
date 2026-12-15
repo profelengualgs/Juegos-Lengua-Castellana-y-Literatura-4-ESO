@@ -578,7 +578,7 @@ mark.segmento { background: #fde68a; color: inherit; padding: .05em .25em; borde
 .palabra.en-seleccion { background: #fff3c4; border-color: #ca8a04; }
 .palabra.extremo { box-shadow: 0 0 0 3px #ca8a04; }
 .palabra.es-nexo { background: #7c2d12; border-color: #7c2d12; color: #fff; }
-.instruccion-analisis { font-weight: 600; margin: .2rem 0 .4rem; }
+.instruccion-analisis { font-weight: 700; font-size: 1.08rem; margin: .2rem 0 .6rem; padding: .6rem .8rem; border-radius: 10px; background: #fff7d6; border-left: 5px solid #ca8a04; }
 .controles-analisis .fila-botones { align-items: flex-end; }
 .campo-etiqueta { display: grid; gap: .2rem; flex: 1 1 14rem; }
 .select-etiqueta { min-height: 48px; font: inherit; font-size: 1.05rem; padding: .3rem .5rem; border-radius: 10px; border: 2px solid var(--borde); background: #fff; }

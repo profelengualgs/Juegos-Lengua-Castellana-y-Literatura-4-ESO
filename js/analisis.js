@@ -44,7 +44,6 @@
   const trozo = (or, a, b) => or.palabras.slice(a, b + 1).join(' ');
   const palabrasDe = (or, lista) => (lista.length ? lista.map((i) => or.palabras[i]).join(' ') : '—');
   const verbosDe = (or, grupos) => (grupos.length ? grupos.map((g) => palabrasDe(or, g)).join(', ') : '—');
-  const claveGrupos = (grupos) => grupos.map((g) => g.join('-'));
 
   /* ---------- Corrección ---------- */
 
@@ -56,7 +55,15 @@
       enunciado: `«${breve}» · ${que}` });
 
     if (or.verbos.length) {
-      anota('Verbos', mismoConjunto(claveGrupos(or.verbos), claveGrupos(r.verbos)), verbosDe(or, or.verbos), verbosDe(or, r.verbos), { clase: 'verbos' });
+      // El alumno toca las palabras de los verbos; un tiempo compuesto se marca entero y cuenta como un verbo.
+      const tocadas = r.verbos.slice().sort((a, b) => a - b);
+      const gruposAlumno = tocadas.reduce((gs, i) => {
+        const ult = gs[gs.length - 1];
+        if (ult && ult[ult.length - 1] === i - 1 && or.verbos.some((g) => g.includes(i) && g.includes(i - 1))) ult.push(i);
+        else gs.push([i]);
+        return gs;
+      }, []);
+      anota('Verbos', mismoConjunto(or.palabrasVerbo, tocadas), verbosDe(or, or.verbos), verbosDe(or, gruposAlumno), { clase: 'verbos' });
     }
 
     const propsAlumno = r.proposiciones.slice().sort((a, b) => a.inicio - b.inicio);
@@ -234,9 +241,10 @@
         titulo,
         el('p', { class: 'subtitulo' }, 'Analiza cada oración por pasos, tocando las palabras:'),
         el('ol', { class: 'pasos-analisis' },
-          el('li', {}, 'Toca el verbo o los verbos. Los tiempos compuestos y las pasivas («ha llamado», «fue escrita») son un solo verbo.'),
-          hayProps ? el('li', {}, 'Toca la primera y la última palabra de cada proposición, marca el nexo y elige el tipo.') : null,
-          el('li', {}, 'Toca la primera y la última palabra de cada constituyente y elige su etiqueta.')),
+          el('li', {}, 'Toca los verbos.'),
+          hayProps ? el('li', {}, 'Marca cada proposición: su primera palabra, su última palabra, el nexo y el tipo.') : null,
+          el('li', {}, 'Marca cada constituyente: su primera palabra, su última palabra y la etiqueta.')),
+        el('p', { class: 'nota' }, 'En cada momento, la frase de arriba te dice qué tocar.'),
         el('p', { class: 'nota' }, 'Al final verás el análisis completo: lo que aciertes, en verde; lo que falles, en rojo.'),
         el('fieldset', { class: 'grupo-niveles' }, el('legend', {}, '¿Cuántas oraciones?'),
           opcionesCantidad.map((o, i) => el('label', { class: 'opcion-nivel', for: `cant-${i}` },
@@ -283,16 +291,15 @@
         if (or.constituyentes.length) pasos.push('constituyentes');
         const r = { verbos: [], proposiciones: [], constituyentes: [] };
         let paso = 0;
-        // Selección en curso: { inicio, fin, nexo: [] }
+        // Selección en curso: { inicio, fin, nexo: [], fase: 'fin' | 'nexo' | 'etiqueta' }
         let sel = null;
-        let verboCompuesto = false; // marcando un verbo de varias palabras (primera y última)
 
         const titulo = el('h2', { class: 'paso-titulo' });
         const instruccion = el('p', { class: 'instruccion-analisis', role: 'status' });
         const linea = el('div', { class: 'oracion-palabras', role: 'group', 'aria-label': 'Palabras de la oración' });
         const controles = el('div', { class: 'controles-analisis' });
         const marcados = el('ul', { class: 'lista-marcados' });
-        Comun.reemplazar(zona, el('div', { class: 'tarjeta' }, titulo, linea, instruccion, controles, marcados));
+        Comun.reemplazar(zona, el('div', { class: 'tarjeta' }, titulo, instruccion, linea, controles, marcados));
         pintar();
         enfocar(titulo);
 
@@ -304,40 +311,42 @@
           return `${n} · Los constituyentes`;
         }
 
+        const esProp = () => pasos[paso] === 'proposiciones';
+        const listaPaso = () => (esProp() ? r.proposiciones : r.constituyentes);
+        const totalPaso = () => (esProp() ? or.proposiciones.length : or.constituyentes.length);
+
         function tocar(i) {
           const p = pasos[paso];
           if (p === 'verbos') {
-            if (verboCompuesto && !sel) {
-              sel = { inicio: i, fin: null, nexo: [] };
-            } else if (verboCompuesto) {
-              const g = rango(Math.min(i, sel.inicio), Math.max(i, sel.inicio));
-              r.verbos = [...r.verbos.filter((v) => !v.some((k) => g.includes(k))), g].sort((a, b) => a[0] - b[0]);
-              anunciar(`Verbo marcado: ${palabrasDe(or, g)}.`);
-              sel = null;
-              verboCompuesto = false;
-            } else {
-              const ya = r.verbos.find((v) => v.includes(i));
-              r.verbos = ya ? r.verbos.filter((v) => v !== ya) : [...r.verbos, [i]].sort((a, b) => a[0] - b[0]);
-            }
-          } else if (p === 'proposiciones' && r.proposiciones.length >= or.proposiciones.length && !sel) {
-            anunciar('Ya has marcado todas las proposiciones. Quita alguna si quieres cambiarla.');
-            return;
-          } else if (p === 'constituyentes' && r.constituyentes.length >= or.constituyentes.length && !sel) {
-            anunciar('Ya has marcado todos los constituyentes. Quita alguno si quieres cambiarlo.');
-            return;
+            r.verbos = r.verbos.includes(i) ? r.verbos.filter((v) => v !== i) : [...r.verbos, i];
           } else if (!sel) {
-            sel = { inicio: i, fin: null, nexo: [] };
-          } else if (sel.fin == null) {
+            if (listaPaso().length >= totalPaso()) {
+              anunciar('Ya está todo marcado. Quita algo de la lista si quieres cambiarlo.');
+              return;
+            }
+            sel = { inicio: i, fin: null, nexo: [], fase: 'fin' };
+          } else if (sel.fase === 'fin') {
             sel.fin = Math.max(i, sel.inicio);
             sel.inicio = Math.min(i, sel.inicio);
-          } else if (p === 'proposiciones' && i >= sel.inicio && i <= sel.fin) {
+            sel.fase = esProp() ? 'nexo' : 'etiqueta';
+          } else if (sel.fase === 'nexo' && i >= sel.inicio && i <= sel.fin) {
             sel.nexo = sel.nexo.includes(i) ? sel.nexo.filter((v) => v !== i) : [...sel.nexo, i].sort((a, b) => a - b);
           } else {
-            sel = { inicio: i, fin: null, nexo: [] };
+            return; // fuera de la proposición, o eligiendo la etiqueta: no hace nada
           }
           pintar();
           const boton = linea.querySelector(`[data-i="${i}"]`);
           if (boton) boton.focus({ preventScroll: true });
+        }
+
+        function guardar(etiqueta) {
+          if (esProp()) r.proposiciones.push({ inicio: sel.inicio, fin: sel.fin, nexo: sel.nexo.slice(), tipo: etiqueta });
+          else r.constituyentes.push({ inicio: sel.inicio, fin: sel.fin, etiqueta });
+          anunciar(`Marcado: ${trozo(or, sel.inicio, sel.fin)}, ${etiqueta}.`);
+          sel = null;
+          pintar();
+          const primera = linea.querySelector('button');
+          if (primera) primera.focus({ preventScroll: true });
         }
 
         function pintar() {
@@ -347,81 +356,55 @@
           Comun.reemplazar(linea, or.palabras.map((w, i) => {
             const enSel = sel && (sel.fin == null ? i === sel.inicio : i >= sel.inicio && i <= sel.fin);
             const clases = ['palabra'];
-            if (r.verbos.some((v) => v.includes(i))) clases.push('es-verbo');
+            if (r.verbos.includes(i)) clases.push('es-verbo');
             if (enSel) clases.push('en-seleccion');
             if (sel && (i === sel.inicio || i === sel.fin)) clases.push('extremo');
             if (sel && sel.nexo.includes(i)) clases.push('es-nexo');
-            const pulsada = p === 'verbos' ? r.verbos.some((v) => v.includes(i)) : (p === 'proposiciones' && sel && sel.fin != null ? sel.nexo.includes(i) : !!enSel);
+            const pulsada = p === 'verbos' ? r.verbos.includes(i) : (sel && sel.fase === 'nexo' ? sel.nexo.includes(i) : !!enSel);
             return el('button', { class: clases.join(' '), type: 'button', 'data-i': String(i), 'aria-pressed': String(pulsada), onclick: () => tocar(i) }, w);
           }));
 
-          // Instrucción y controles
+          // Instrucción y controles: una sola cosa cada vez
           let texto = '';
           const botones = [];
+          const cancelar = () => el('button', { class: 'btn', type: 'button', onclick: () => { sel = null; pintar(); } }, 'Cancelar');
           if (p === 'verbos') {
-            if (!verboCompuesto) {
-              texto = 'Toca el verbo o los verbos de la oración. Vuelve a tocar un verbo para desmarcarlo.';
-              botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !r.verbos.length, onclick: avanzar }, 'Hecho'));
-              botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { verboCompuesto = true; sel = null; pintar(); } },
-                'Marcar un verbo de varias palabras'));
-              botones.push(el('p', { class: 'nota' }, 'Por ejemplo, un tiempo compuesto o una pasiva: «ha llamado», «fue escrita».'));
-            } else {
-              texto = sel ? 'Ahora toca la última palabra del verbo.' : 'Toca la primera palabra del verbo (por ejemplo, «ha» en «ha llamado»).';
-              botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { verboCompuesto = false; sel = null; pintar(); } }, 'Cancelar'));
-            }
+            texto = 'Toca las palabras de los verbos. Un tiempo compuesto o una pasiva se marca entero («ha llamado»).';
+            botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !r.verbos.length, onclick: avanzar }, 'Hecho'));
           } else {
-            const esProp = p === 'proposiciones';
-            const lista = esProp ? r.proposiciones : r.constituyentes;
-            const total = esProp ? or.proposiciones.length : or.constituyentes.length;
-            const nombre = esProp ? 'proposición' : 'constituyente';
-            const plural = esProp ? 'proposiciones' : 'constituyentes';
-            if (lista.length >= total && !sel) {
-              texto = `Has marcado ${total === 1 ? `la ${nombre}` : `${esProp ? 'las' : 'los'} ${total} ${plural}`}. Puedes quitar ${esProp ? 'alguna' : 'alguno'} para cambiar${esProp ? 'la' : 'lo'} o seguir.`;
+            const prop = esProp();
+            const lista = listaPaso();
+            const total = totalPaso();
+            const cual = prop ? `la proposición ${lista.length + 1} de ${total}` : `el constituyente ${lista.length + 1} de ${total}`;
+            if (!sel && lista.length >= total) {
+              texto = '¡Todo marcado! Si quieres cambiar algo, quítalo de la lista.';
               botones.push(el('button', { class: 'btn primario', type: 'button', onclick: avanzar }, paso + 1 >= pasos.length ? 'Corregir' : 'Siguiente paso'));
+            } else if (!sel) {
+              texto = `Toca la primera palabra de ${cual}.`;
+            } else if (sel.fase === 'fin') {
+              texto = 'Ahora toca la última palabra. Si es una sola palabra, tócala otra vez.';
+              botones.push(cancelar());
+            } else if (sel.fase === 'nexo') {
+              texto = '¿Cuál es el nexo? Toca sus palabras y pulsa «Listo». Si no tiene, pulsa «Sin nexo».';
+              botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !sel.nexo.length, onclick: () => { sel.fase = 'etiqueta'; pintar(); } }, 'Listo'));
+              botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { sel.nexo = []; sel.fase = 'etiqueta'; pintar(); } }, 'Sin nexo'));
+              botones.push(cancelar());
             } else {
-              const cual = `${esProp ? 'la' : 'el'} ${nombre} ${lista.length + 1} de ${total}`;
-              if (!sel) texto = `Toca la primera palabra de ${cual}.`;
-              else if (sel.fin == null) texto = `Ahora toca la última palabra de ${cual}. Si solo tiene una palabra, vuelve a tocarla.`;
-              else {
-                texto = esProp
-                  ? `Toca la palabra o palabras del nexo (si no tiene, no toques ninguna) y elige el tipo.`
-                  : `Elige la etiqueta de «${trozo(or, sel.inicio, sel.fin)}».`;
-                const opciones = esProp ? tipos : etiquetasConst;
-                const idSelect = `select-${nombre}`;
-                const select = el('select', { id: idSelect, class: 'select-etiqueta' },
-                  el('option', { value: '' }, esProp ? 'Elige el tipo…' : 'Elige la etiqueta…'),
-                  opciones.map((e) => el('option', { value: e, selected: sel.etiqueta === e }, e)));
-                const anadir = el('button', { class: 'btn primario', type: 'button', disabled: !sel.etiqueta, onclick: () => {
-                  if (esProp) r.proposiciones.push({ inicio: sel.inicio, fin: sel.fin, nexo: sel.nexo.slice(), tipo: sel.etiqueta });
-                  else r.constituyentes.push({ inicio: sel.inicio, fin: sel.fin, etiqueta: sel.etiqueta });
-                  anunciar(`${esProp ? 'Proposición' : 'Constituyente'} añadido: ${trozo(or, sel.inicio, sel.fin)}, ${sel.etiqueta}.`);
-                  sel = null;
-                  pintar();
-                  const primera = linea.querySelector('button');
-                  if (primera) primera.focus({ preventScroll: true });
-                } }, esProp ? 'Añadir proposición' : 'Añadir');
-                select.addEventListener('change', () => { sel.etiqueta = select.value; anadir.disabled = !select.value; });
-                botones.push(el('div', { class: 'campo-etiqueta' }, el('label', { for: idSelect }, esProp ? 'Tipo' : 'Etiqueta'), select));
-                if (esProp) botones.push(el('p', { class: 'nota' }, 'Nexo: ', el('strong', {}, sel.nexo.length ? palabrasDe(or, sel.nexo) : 'ninguno')));
-                botones.push(anadir);
-              }
-              if (sel) botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { sel = null; pintar(); } }, 'Empezar de nuevo'));
+              texto = prop ? `¿De qué tipo es «${trozo(or, sel.inicio, sel.fin)}»?` : `¿Qué es «${trozo(or, sel.inicio, sel.fin)}»?`;
+              const opciones = prop ? tipos : etiquetasConst;
+              const select = el('select', { id: 'select-etiqueta', class: 'select-etiqueta', 'aria-label': prop ? 'Tipo' : 'Etiqueta' },
+                el('option', { value: '' }, prop ? 'Elige el tipo…' : 'Elige la etiqueta…'),
+                opciones.map((e) => el('option', { value: e }, e)));
+              select.addEventListener('change', () => { if (select.value) guardar(select.value); });
+              botones.push(el('div', { class: 'campo-etiqueta' }, select));
+              botones.push(cancelar());
             }
           }
           instruccion.textContent = texto;
           Comun.reemplazar(controles, el('div', { class: 'fila-botones' }, botones));
 
           // Lo ya marcado en este paso
-          if (p === 'verbos') {
-            Comun.reemplazar(marcados, r.verbos.map((g) => el('li', {},
-              el('span', { class: 'marcado-trozo' }, `[${palabrasDe(or, g)}]`), ' ', el('span', { class: 'marcado-etiqueta' }, 'Verbo'),
-              el('button', { class: 'btn pequeno quitar', type: 'button', 'aria-label': `Quitar ${palabrasDe(or, g)}`, onclick: () => {
-                r.verbos = r.verbos.filter((v) => v !== g);
-                pintar();
-              } }, '✕'))));
-            return;
-          }
-          const lista = p === 'proposiciones' ? r.proposiciones : r.constituyentes;
+          const lista = p === 'proposiciones' ? r.proposiciones : p === 'constituyentes' ? r.constituyentes : [];
           Comun.reemplazar(marcados, lista.map((m, k) => el('li', {},
             el('span', { class: 'marcado-trozo' }, `[${trozo(or, m.inicio, m.fin)}]`), ' ',
             el('span', { class: 'marcado-etiqueta' }, m.tipo || m.etiqueta),
@@ -434,7 +417,6 @@
 
         function avanzar() {
           sel = null;
-          verboCompuesto = false;
           paso++;
           if (paso >= pasos.length) { resolver(); return; }
           pintar();
