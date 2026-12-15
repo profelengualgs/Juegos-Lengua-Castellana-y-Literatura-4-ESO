@@ -203,14 +203,17 @@ Cada `caja` de los elementos debe escribirse exactamente igual que en `cajas`. O
 Cada par tiene las oraciones `a` y `b`, el trozo que se resalta en cada una (`segmento_a`, `segmento_b`,
 copiado tal cual de la oración), su función (`funcion_a`, `funcion_b`), las `opciones` entre las que se
 elige (deben incluir las dos funciones) y la `explicacion`, que se muestra si el alumno falla.
+Si un segmento admite dos lecturas, añade la otra en `aceptadas_a` o `aceptadas_b`
+(por ejemplo, `"aceptadas_b": ["C. régimen"]`): las dos cuentan como correctas.
 
 ### Análisis guiado (`data/analisis/*.json`)
 
 Las palabras se cuentan separando por espacios, empezando en 0; la puntuación va pegada a la palabra
 («fiesta,» es una palabra). En cada oración:
 
-- `verbos` (opcional): números de las palabras que el alumno debe tocar en el paso 1. Si no está, se
-  toman las palabras de los constituyentes con etiqueta `NV`.
+- `verbos` (opcional): los verbos que el alumno debe marcar en el paso 1. Cada uno es un número de
+  palabra o, si son varias palabras seguidas (tiempos compuestos, pasivas), una lista:
+  `"verbos": [1, [3, 4]]` para «No sé quién ha llamado». Si no está, cada constituyente `NV` es un verbo.
 - `proposiciones`: `inicio`, `fin`, `nexo` (lista de números de palabra; vacía si no hay) y `tipo`.
 - `constituyentes`: `inicio`, `fin` y `etiqueta`.
 

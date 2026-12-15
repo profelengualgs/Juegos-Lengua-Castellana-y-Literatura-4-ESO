@@ -32,13 +32,21 @@ const Pares = (() => {
         el('span', { class: 'par-texto' }, resaltar(par[lado], par[`segmento_${lado}`])))));
   }
 
+  /** Funciones que cuentan como correctas en un lado: la principal y las de «aceptadas_a» / «aceptadas_b». */
+  const validas = (p, lado) => [p[`funcion_${lado}`], ...(p[`aceptadas_${lado}`] || [])];
+  /** «C. predicativo (o C. régimen)» */
+  const textoFuncion = (p, lado) => {
+    const otras = p[`aceptadas_${lado}`] || [];
+    return otras.length ? `${p[`funcion_${lado}`]} (o ${otras.join(' o ')})` : p[`funcion_${lado}`];
+  };
+
   function itemDePar(p) {
     return {
       ...p,
       tipo: 'abierta',
       previo: '¿Qué función cumple el segmento resaltado en cada oración?',
       enunciado: `A: ${p.a} («${p.segmento_a}») · B: ${p.b} («${p.segmento_b}»)`,
-      respuesta: `A: ${p.funcion_a} · B: ${p.funcion_b}`,
+      respuesta: `A: ${textoFuncion(p, 'a')} · B: ${textoFuncion(p, 'b')}`,
       aceptadas: [],
       dibujar: () => [
         dibujarPar(p, { grande: true }),
@@ -157,13 +165,14 @@ const Pares = (() => {
           if (corregido || !elegida.a || !elegida.b) return;
           corregido = true;
           comprobar.hidden = true;
-          const okA = elegida.a === item.funcion_a;
-          const okB = elegida.b === item.funcion_b;
+          const okA = validas(item, 'a').includes(elegida.a);
+          const okB = validas(item, 'b').includes(elegida.b);
           const ok = okA && okB;
           ['a', 'b'].forEach((lado) => botones[lado].forEach((b) => {
             b.disabled = true;
             const v = b.dataset.valor;
-            if (v === item[`funcion_${lado}`]) { b.classList.add('correcta'); b.prepend(el('span', { 'aria-hidden': 'true' }, '✓ ')); }
+            if (v === elegida[lado] && validas(item, lado).includes(v)) { b.classList.add('correcta'); b.prepend(el('span', { 'aria-hidden': 'true' }, '✓ ')); }
+            else if (v === item[`funcion_${lado}`] && !validas(item, lado).includes(elegida[lado])) { b.classList.add('correcta'); b.prepend(el('span', { 'aria-hidden': 'true' }, '✓ ')); }
             else if (v === elegida[lado]) { b.classList.add('incorrecta'); b.prepend(el('span', { 'aria-hidden': 'true' }, '✗ ')); }
           }));
           historial.push({ item, acierto: ok, dada: `A: ${elegida.a} · B: ${elegida.b}`, original: item });
@@ -172,18 +181,20 @@ const Pares = (() => {
             numero + 1 >= total ? 'Ver resultado' : 'Siguiente par');
           if (ok) {
             sonido.acierto();
-            Comun.reemplazar(resultado, el('p', { class: 'resultado-acierto' }, el('span', { 'aria-hidden': 'true' }, '✓ '), '¡Correcto!'), seguir);
-            anunciar(`Correcto. A: ${item.funcion_a}. B: ${item.funcion_b}.`);
+            const dobleLectura = (item.aceptadas_a || []).length || (item.aceptadas_b || []).length;
+            Comun.reemplazar(resultado, el('p', { class: 'resultado-acierto' }, el('span', { 'aria-hidden': 'true' }, '✓ '), '¡Correcto!'),
+              dobleLectura && item.explicacion ? el('p', { class: 'explicacion' }, item.explicacion) : null, seguir);
+            anunciar(`Correcto. A: ${elegida.a}. B: ${elegida.b}.`);
           } else {
             sonido.fallo();
             const fallos = [!okA ? 'A' : null, !okB ? 'B' : null].filter(Boolean).join(' y la ');
             Comun.reemplazar(resultado,
               el('p', { class: 'resultado-fallo' }, el('span', { 'aria-hidden': 'true' }, '✗ '), `Revisa la ${fallos}`),
               el('div', { class: 'solucion' },
-                el('p', {}, el('span', { class: 'etiqueta-suave' }, 'A: '), el('strong', {}, item.funcion_a), ' · ', el('span', { class: 'etiqueta-suave' }, 'B: '), el('strong', {}, item.funcion_b)),
+                el('p', {}, el('span', { class: 'etiqueta-suave' }, 'A: '), el('strong', {}, textoFuncion(item, 'a')), ' · ', el('span', { class: 'etiqueta-suave' }, 'B: '), el('strong', {}, textoFuncion(item, 'b'))),
                 item.explicacion ? el('p', { class: 'explicacion' }, item.explicacion) : null),
               seguir);
-            anunciar(`Fallo. A: ${item.funcion_a}. B: ${item.funcion_b}. ${item.explicacion || ''}`);
+            anunciar(`Fallo. A: ${textoFuncion(item, 'a')}. B: ${textoFuncion(item, 'b')}. ${item.explicacion || ''}`);
           }
           resultado.hidden = false;
           seguir.focus({ preventScroll: true });

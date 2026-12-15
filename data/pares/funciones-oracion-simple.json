@@ -155,13 +155,16 @@
       "segmento_b": "de médico",
       "funcion_a": "Atributo",
       "funcion_b": "C. predicativo",
+      "aceptadas_b": [
+        "C. régimen"
+      ],
       "opciones": [
         "Atributo",
         "C. predicativo",
         "CC modo",
         "C. régimen"
       ],
-      "explicacion": "Con «ser» es atributo (lo es). Con «trabajar», «de médico» se refiere al sujeto a través de un verbo predicativo: C. predicativo.",
+      "explicacion": "Con «ser» es atributo (lo es). Con «trabajar», «de médico» se refiere al sujeto a través de un verbo predicativo: C. predicativo. Aquí se admiten dos lecturas: C. predicativo o C. régimen («trabajar de algo»).",
       "revisar": true
     }
   ]

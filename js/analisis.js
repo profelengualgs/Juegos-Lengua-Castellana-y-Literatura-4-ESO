@@ -31,16 +31,20 @@
   function prepararOracion(o, indice) {
     const palabras = String(o.texto).trim().split(/\s+/);
     const constituyentes = (o.constituyentes || []).slice().sort((a, b) => a.inicio - b.inicio || b.fin - a.fin);
-    const verbos = Array.isArray(o.verbos)
-      ? o.verbos.slice().sort((a, b) => a - b)
-      : constituyentes.filter((c) => c.etiqueta === 'NV').flatMap((c) => rango(c.inicio, c.fin));
+    // Cada verbo es un grupo de palabras: «ha llamado» o «fue escrita» cuentan como un solo verbo.
+    const verbos = (Array.isArray(o.verbos)
+      ? o.verbos.map((v) => (Array.isArray(v) ? v.slice().sort((a, b) => a - b) : [v]))
+      : constituyentes.filter((c) => c.etiqueta === 'NV').map((c) => rango(c.inicio, c.fin)))
+      .sort((a, b) => a[0] - b[0]);
     const proposiciones = (o.proposiciones || []).slice().sort((a, b) => a.inicio - b.inicio)
       .map((p) => ({ ...p, nexo: (p.nexo || []).slice().sort((a, b) => a - b) }));
-    return { indice, texto: o.texto, palabras, verbos: [...new Set(verbos)], constituyentes, proposiciones, original: o };
+    return { indice, texto: o.texto, palabras, verbos, palabrasVerbo: verbos.flat(), constituyentes, proposiciones, original: o };
   }
 
   const trozo = (or, a, b) => or.palabras.slice(a, b + 1).join(' ');
   const palabrasDe = (or, lista) => (lista.length ? lista.map((i) => or.palabras[i]).join(' ') : '—');
+  const verbosDe = (or, grupos) => (grupos.length ? grupos.map((g) => palabrasDe(or, g)).join(', ') : '—');
+  const claveGrupos = (grupos) => grupos.map((g) => g.join('-'));
 
   /* ---------- Corrección ---------- */
 
@@ -52,7 +56,7 @@
       enunciado: `«${breve}» · ${que}` });
 
     if (or.verbos.length) {
-      anota('Verbos', mismoConjunto(or.verbos, r.verbos), palabrasDe(or, or.verbos), palabrasDe(or, r.verbos), { clase: 'verbos' });
+      anota('Verbos', mismoConjunto(claveGrupos(or.verbos), claveGrupos(r.verbos)), verbosDe(or, or.verbos), verbosDe(or, r.verbos), { clase: 'verbos' });
     }
 
     const propsAlumno = r.proposiciones.slice().sort((a, b) => a.inicio - b.inicio);
@@ -154,15 +158,15 @@
       repartirFilas(cp);
       const rejilla = el('div', { class: 'analisis-dibujo', style: `grid-template-columns: repeat(${b - a + 1}, auto)`, 'aria-hidden': 'true' });
       for (let i = a; i <= b; i++) {
-        const esVerbo = or.verbos.includes(i);
+        const esVerbo = or.palabrasVerbo.includes(i);
         rejilla.append(el('span', {
           class: `dibujo-palabra${esVerbo ? ` verbo ${estado(verbosOk)}` : ''}${nexos.has(i) ? ' nexo' : ''}`,
           style: `grid-column: ${i - a + 1}; grid-row: 1`,
         }, or.palabras[i]));
       }
-      const vs = or.verbos.filter((i) => i >= a && i <= b);
-      vs.forEach((i) => rejilla.append(el('span', { class: `dibujo-marca-verbo ${estado(verbosOk)}`, style: `grid-column: ${i - a + 1}; grid-row: 2` },
-        icono(verbosOk), 'V')));
+      const vs = or.verbos.filter((g) => g[0] >= a && g[g.length - 1] <= b);
+      vs.forEach((g) => rejilla.append(el('span', { class: `dibujo-marca-verbo ${estado(verbosOk)}`,
+        style: `grid-column: ${g[0] - a + 1} / ${g[g.length - 1] - a + 2}; grid-row: 2` }, icono(verbosOk), 'V')));
       const base = vs.length ? 3 : 2;
       [...cc, ...cp].forEach((c) => {
         const fila = base + (c.tipo === 'prop' ? filasConst + c.fila : c.fila);
@@ -176,7 +180,7 @@
 
     // Lista en texto para lectores de pantalla y para quien no distinga colores.
     const lista = el('ul', { class: 'solo-lectores' },
-      or.verbos.length ? el('li', {}, `Verbos: ${palabrasDe(or, or.verbos)}${verbosOk == null ? '' : verbosOk ? ', acierto' : ', fallo'}`) : null,
+      or.verbos.length ? el('li', {}, `Verbos: ${verbosDe(or, or.verbos)}${verbosOk == null ? '' : verbosOk ? ', acierto' : ', fallo'}`) : null,
       [...cajasConst, ...cajasProp].map((c) => el('li', {}, `${trozo(or, c.inicio, c.fin)}: ${c.etiqueta}${c.ok == null ? '' : c.ok ? ', acierto' : `, fallo${c.detalle ? ` (${c.detalle})` : ''}`}`)));
     return el('div', { class: 'analisis-dibujo-marco', role: 'group', 'aria-label': `Análisis de «${or.texto}»` }, rejillas, lista);
   }
@@ -230,7 +234,7 @@
         titulo,
         el('p', { class: 'subtitulo' }, 'Analiza cada oración por pasos, tocando las palabras:'),
         el('ol', { class: 'pasos-analisis' },
-          el('li', {}, 'Toca el verbo o los verbos.'),
+          el('li', {}, 'Toca el verbo o los verbos. Los tiempos compuestos y las pasivas («ha llamado», «fue escrita») son un solo verbo.'),
           hayProps ? el('li', {}, 'Toca la primera y la última palabra de cada proposición, marca el nexo y elige el tipo.') : null,
           el('li', {}, 'Toca la primera y la última palabra de cada constituyente y elige su etiqueta.')),
         el('p', { class: 'nota' }, 'Al final verás el análisis completo: lo que aciertes, en verde; lo que falles, en rojo.'),
@@ -281,6 +285,7 @@
         let paso = 0;
         // Selección en curso: { inicio, fin, nexo: [] }
         let sel = null;
+        let verboCompuesto = false; // marcando un verbo de varias palabras (primera y última)
 
         const titulo = el('h2', { class: 'paso-titulo' });
         const instruccion = el('p', { class: 'instruccion-analisis', role: 'status' });
@@ -302,7 +307,18 @@
         function tocar(i) {
           const p = pasos[paso];
           if (p === 'verbos') {
-            r.verbos = r.verbos.includes(i) ? r.verbos.filter((v) => v !== i) : [...r.verbos, i].sort((a, b) => a - b);
+            if (verboCompuesto && !sel) {
+              sel = { inicio: i, fin: null, nexo: [] };
+            } else if (verboCompuesto) {
+              const g = rango(Math.min(i, sel.inicio), Math.max(i, sel.inicio));
+              r.verbos = [...r.verbos.filter((v) => !v.some((k) => g.includes(k))), g].sort((a, b) => a[0] - b[0]);
+              anunciar(`Verbo marcado: ${palabrasDe(or, g)}.`);
+              sel = null;
+              verboCompuesto = false;
+            } else {
+              const ya = r.verbos.find((v) => v.includes(i));
+              r.verbos = ya ? r.verbos.filter((v) => v !== ya) : [...r.verbos, [i]].sort((a, b) => a[0] - b[0]);
+            }
           } else if (p === 'proposiciones' && r.proposiciones.length >= or.proposiciones.length && !sel) {
             anunciar('Ya has marcado todas las proposiciones. Quita alguna si quieres cambiarla.');
             return;
@@ -331,11 +347,11 @@
           Comun.reemplazar(linea, or.palabras.map((w, i) => {
             const enSel = sel && (sel.fin == null ? i === sel.inicio : i >= sel.inicio && i <= sel.fin);
             const clases = ['palabra'];
-            if (r.verbos.includes(i)) clases.push('es-verbo');
+            if (r.verbos.some((v) => v.includes(i))) clases.push('es-verbo');
             if (enSel) clases.push('en-seleccion');
             if (sel && (i === sel.inicio || i === sel.fin)) clases.push('extremo');
             if (sel && sel.nexo.includes(i)) clases.push('es-nexo');
-            const pulsada = p === 'verbos' ? r.verbos.includes(i) : (p === 'proposiciones' && sel && sel.fin != null ? sel.nexo.includes(i) : !!enSel);
+            const pulsada = p === 'verbos' ? r.verbos.some((v) => v.includes(i)) : (p === 'proposiciones' && sel && sel.fin != null ? sel.nexo.includes(i) : !!enSel);
             return el('button', { class: clases.join(' '), type: 'button', 'data-i': String(i), 'aria-pressed': String(pulsada), onclick: () => tocar(i) }, w);
           }));
 
@@ -343,8 +359,16 @@
           let texto = '';
           const botones = [];
           if (p === 'verbos') {
-            texto = 'Toca el verbo o los verbos de la oración. Vuelve a tocar una palabra para desmarcarla.';
-            botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !r.verbos.length, onclick: avanzar }, 'Hecho'));
+            if (!verboCompuesto) {
+              texto = 'Toca el verbo o los verbos de la oración. Vuelve a tocar un verbo para desmarcarlo.';
+              botones.push(el('button', { class: 'btn primario', type: 'button', disabled: !r.verbos.length, onclick: avanzar }, 'Hecho'));
+              botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { verboCompuesto = true; sel = null; pintar(); } },
+                'Marcar un verbo de varias palabras'));
+              botones.push(el('p', { class: 'nota' }, 'Por ejemplo, un tiempo compuesto o una pasiva: «ha llamado», «fue escrita».'));
+            } else {
+              texto = sel ? 'Ahora toca la última palabra del verbo.' : 'Toca la primera palabra del verbo (por ejemplo, «ha» en «ha llamado»).';
+              botones.push(el('button', { class: 'btn', type: 'button', onclick: () => { verboCompuesto = false; sel = null; pintar(); } }, 'Cancelar'));
+            }
           } else {
             const esProp = p === 'proposiciones';
             const lista = esProp ? r.proposiciones : r.constituyentes;
@@ -388,7 +412,16 @@
           Comun.reemplazar(controles, el('div', { class: 'fila-botones' }, botones));
 
           // Lo ya marcado en este paso
-          const lista = p === 'proposiciones' ? r.proposiciones : p === 'constituyentes' ? r.constituyentes : [];
+          if (p === 'verbos') {
+            Comun.reemplazar(marcados, r.verbos.map((g) => el('li', {},
+              el('span', { class: 'marcado-trozo' }, `[${palabrasDe(or, g)}]`), ' ', el('span', { class: 'marcado-etiqueta' }, 'Verbo'),
+              el('button', { class: 'btn pequeno quitar', type: 'button', 'aria-label': `Quitar ${palabrasDe(or, g)}`, onclick: () => {
+                r.verbos = r.verbos.filter((v) => v !== g);
+                pintar();
+              } }, '✕'))));
+            return;
+          }
+          const lista = p === 'proposiciones' ? r.proposiciones : r.constituyentes;
           Comun.reemplazar(marcados, lista.map((m, k) => el('li', {},
             el('span', { class: 'marcado-trozo' }, `[${trozo(or, m.inicio, m.fin)}]`), ' ',
             el('span', { class: 'marcado-etiqueta' }, m.tipo || m.etiqueta),
@@ -401,6 +434,7 @@
 
         function avanzar() {
           sel = null;
+          verboCompuesto = false;
           paso++;
           if (paso >= pasos.length) { resolver(); return; }
           pintar();

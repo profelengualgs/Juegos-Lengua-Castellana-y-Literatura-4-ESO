@@ -188,8 +188,10 @@
       "texto": "No sé quién ha llamado",
       "verbos": [
         1,
-        3,
-        4
+        [
+          3,
+          4
+        ]
       ],
       "constituyentes": [
         {
@@ -214,8 +216,10 @@
       "texto": "Me alegro de que hayas aprobado",
       "verbos": [
         1,
-        4,
-        5
+        [
+          4,
+          5
+        ]
       ],
       "constituyentes": [
         {

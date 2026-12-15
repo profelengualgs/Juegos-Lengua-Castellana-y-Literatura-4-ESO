@@ -187,8 +187,10 @@ Letras del rosco: A B C D E F G H I J L M N Ñ O P Q R S T U V X Y Z.
 ### Pares mínimos
 ```json
 { "id": "…", "pares": [ { "a": "…", "b": "…", "segmento_a": "…", "segmento_b": "…",
-  "funcion_a": "…", "funcion_b": "…", "opciones": ["CD", "C. régimen", "…"], "explicacion": "…" } ] }
+  "funcion_a": "…", "funcion_b": "…", "aceptadas_b": ["…"], "opciones": ["CD", "C. régimen", "…"], "explicacion": "…" } ] }
 ```
+`aceptadas_a` y `aceptadas_b` son opcionales: otras funciones que también cuentan como correctas cuando hay
+doble lectura. Deben estar en `opciones`.
 
 ### Análisis guiado
 ```json
@@ -199,8 +201,9 @@ Letras del rosco: A B C D E F G H I J L M N Ñ O P Q R S T U V X Y Z.
     "proposiciones": [ { "inicio": 0, "fin": 5, "tipo": "…", "nexo": [3] } ] } ] }
 ```
 `inicio` y `fin` son índices de palabra, empezando en 0 e incluyendo los dos extremos.
-Las palabras se separan por espacios (la puntuación va pegada a la palabra). `verbos` es opcional: si falta,
-se usan las palabras de los constituyentes `NV`. Los tipos de proposición del desplegable son las etiquetas
+Las palabras se separan por espacios (la puntuación va pegada a la palabra). `verbos` es opcional: cada verbo es
+un número de palabra o, si tiene varias palabras seguidas (tiempo compuesto, pasiva), una lista: `[1, [3, 4]]`.
+Si falta, cada constituyente `NV` es un verbo. Los tipos de proposición del desplegable son las etiquetas
 usadas como `tipo` (más las que empiezan por «Coordinada», «Yuxtapuesta» o «Sub.»); el resto son etiquetas
 de constituyente.
 

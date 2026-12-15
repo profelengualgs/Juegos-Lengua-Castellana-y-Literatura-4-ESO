@@ -594,7 +594,7 @@ mark.segmento { background: #fde68a; color: inherit; padding: .05em .25em; borde
 .dibujo-palabra { padding: .15rem .25rem; font-size: 1.1rem; font-weight: 600; text-align: center; white-space: nowrap; }
 .dibujo-palabra.nexo { font-style: italic; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
 .dibujo-palabra.verbo { text-decoration: underline 3px; text-underline-offset: 4px; }
-.dibujo-marca-verbo { justify-self: center; font-size: .8rem; font-weight: 800; padding: 0 .45rem; border-radius: 999px; }
+.dibujo-marca-verbo { justify-self: stretch; text-align: center; font-size: .8rem; font-weight: 800; padding: 0 .45rem; border-radius: 999px; }
 .dibujo-caja {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 .25rem;
   min-width: 0; padding: .2rem .3rem; font-size: .85rem; hyphens: manual; font-weight: 700; text-align: center; line-height: 1.2;
