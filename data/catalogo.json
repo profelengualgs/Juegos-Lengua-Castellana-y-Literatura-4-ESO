@@ -41,22 +41,52 @@
       "ruta": "data/roscos/literatura-vanguardias-27.json"
     },
     {
-      "id": "ejemplo-valores-se",
-      "titulo": "Valores del se (ejemplo)",
+      "id": "valores-se",
+      "titulo": "Valores del se",
       "juego": "test",
       "bloque": "gramatica",
       "evaluacion": 1,
-      "ruta": "data/preguntas/ejemplo-valores-se.json",
+      "ruta": "data/preguntas/valores-se.json",
       "revisar": true
     },
     {
-      "id": "ejemplo-clasificar-se",
-      "titulo": "Clasifica los valores del se (ejemplo)",
+      "id": "clasificar-valores-se",
+      "titulo": "Clasifica los valores del se",
       "corto": "Valores del se",
       "juego": "clasificar",
       "bloque": "gramatica",
       "evaluacion": 1,
-      "ruta": "data/clasificar/ejemplo-valores-se.json",
+      "ruta": "data/clasificar/valores-se.json",
+      "revisar": true
+    },
+    {
+      "id": "clasificar-perifrasis",
+      "titulo": "Clasifica las perífrasis verbales",
+      "corto": "Perífrasis",
+      "juego": "clasificar",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/clasificar/perifrasis.json",
+      "revisar": true
+    },
+    {
+      "id": "clasificar-categorias",
+      "titulo": "Clasifica las categorías gramaticales",
+      "corto": "Categorías",
+      "juego": "clasificar",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/clasificar/categorias-gramaticales.json",
+      "revisar": true
+    },
+    {
+      "id": "pares-oracion-simple",
+      "titulo": "Pares mínimos: funciones de la oración simple",
+      "corto": "Pares mínimos",
+      "juego": "pares",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/pares/funciones-oracion-simple.json",
       "revisar": true
     },
     {
