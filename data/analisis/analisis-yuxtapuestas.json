@@ -1,0 +1,127 @@
+{
+  "id": "analisis-yuxtapuestas",
+  "titulo": "Oraciones yuxtapuestas",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "nivel": "yuxtapuesta",
+  "etiquetas_validas": [
+    "SN Sujeto",
+    "SV PV",
+    "NV",
+    "CD",
+    "CI",
+    "Atributo",
+    "C. predicativo",
+    "C. régimen",
+    "C. agente",
+    "C. locativo",
+    "CC tiempo",
+    "CC lugar",
+    "CC modo",
+    "CC cantidad",
+    "Yuxtapuesta"
+  ],
+  "oraciones": [
+    {
+      "texto": "Llegué tarde; la puerta estaba cerrada",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        },
+        {
+          "inicio": 2,
+          "fin": 5,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Hace frío, ponte el abrigo",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        },
+        {
+          "inicio": 2,
+          "fin": 4,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Me encanta el verano: tengo más tiempo libre",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 3,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        },
+        {
+          "inicio": 4,
+          "fin": 7,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Vine, vi, vencí",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "No te preocupes, todo saldrá bien",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 2,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        },
+        {
+          "inicio": 3,
+          "fin": 5,
+          "tipo": "Yuxtapuesta",
+          "nexo": []
+        }
+      ],
+      "revisar": true
+    }
+  ]
+}

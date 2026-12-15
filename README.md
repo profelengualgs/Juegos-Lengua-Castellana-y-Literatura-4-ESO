@@ -7,6 +7,8 @@ ningún sitio: el progreso se guarda solo en el navegador de cada dispositivo.
 **Fase 1 (lista):** Rosco y Ruleta, cada uno con modo alumno y modo clase, código de resultado,
 página para comprobar códigos y paquetes SCORM para el Aula Virtual.
 
+**Fase 2 (en curso):** Test y Clasificar, también con modo alumno y modo clase. Falta el Panel de letras.
+
 ---
 
 ## Probar en tu ordenador
@@ -67,6 +69,20 @@ Cada vez que subas cambios, la web se actualiza sola.
 
   Con un acierto el equipo vuelve a girar (como mucho 3 veces seguidas).
 
+### Test
+
+- **Alumno:** 10, 20 o todas las preguntas, sin reloj, con 30 s o con 15 s por pregunta. Las opciones
+  cambian de orden en cada partida. Tras cada fallo se ve la opción correcta y la `explicacion`.
+- **Clase:** de 2 a 6 equipos; cada pregunta es para un equipo y el turno rota. Acierto: +1 punto.
+
+### Clasificar
+
+- **Alumno:** se toca una tarjeta y después la caja donde va (en el ordenador también se puede
+  arrastrar). Se ven 5 tarjetas a la vez. Si falla, la tarjeta va a su caja correcta marcada con ✗ y se
+  muestra la explicación. Cronómetro opcional.
+- **Clase:** se proyecta cada tarjeta con todas las cajas numeradas y el equipo responde en voz alta.
+- Los bancos de Clasificar también sirven en la Ruleta (salen como preguntas de test).
+
 ### Atajos de teclado del modo clase
 
 | Tecla | Rosco | Ruleta |
@@ -75,7 +91,7 @@ Cada vez que subas cambios, la web se actualiza sola.
 | `A` | acierto | acierto |
 | `F` | fallo | fallo |
 | `P` | pasapalabra | pasar |
-| `S` | ver u ocultar la solución (para la profesora) | — |
+| `S` | ver u ocultar la solución (para la profesora) | — (en Test y Clasificar, marca la opción correcta) |
 | `Esc` | pausa | — |
 | `C` / `N` | — | usar o no un comodín |
 | `1`–`6` | — | elegir a qué equipo se le roba |
@@ -107,7 +123,8 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 }
 ```
 
-- `juego`: `rosco` para roscos; `test` para bancos de preguntas (los dos sirven también en la Ruleta).
+- `juego`: `rosco`, `test`, `clasificar` o `analisis`. Los tres primeros sirven también en la Ruleta.
+  (`analisis` se usará en el juego de análisis guiado, fase 3; de momento no sale en el menú.)
 - `bloque`: `gramatica`, `literatura` o `textos` (decide el color).
 - `evaluacion`: 1, 2 o 3 (agrupa los temas en el menú).
 - `id`: igual que el `id` de dentro del fichero. Es lo que aparece en el código de resultado.
@@ -162,6 +179,27 @@ Las preguntas **nunca** están en el código: viven en `data/`. Para añadir un 
 ```
 
 `correcta` es la posición de la opción buena empezando en 0 (la primera es 0, la segunda 1…).
+
+### Clasificar (`data/clasificar/*.json`)
+
+```json
+{
+  "id": "clasificar-valores-se",
+  "titulo": "Clasifica los valores del se",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "cajas": ["Reflexivo", "Recíproco", "Pasiva refleja", "Impersonal"],
+  "elementos": [
+    { "texto": "Se venden pisos", "caja": "Pasiva refleja", "explicacion": "…" }
+  ]
+}
+```
+
+Cada `caja` de los elementos debe escribirse exactamente igual que en `cajas`. Opcional:
+`"pregunta": "¿Qué valor tiene el se?"` cambia el texto que sale encima de cada tarjeta en clase y en la Ruleta.
+
+Los bancos `ejemplo-valores-se` y `ejemplo-clasificar-se` son solo de muestra (3 o 4 elementos marcados
+para revisar): bórralos del catálogo cuando tengas los tuyos.
 
 ### Validar los datos
 
@@ -222,11 +260,16 @@ css/estilos.css
 js/comun.js           utilidades: carga de datos, corrección tolerante, sonido, reloj, código
 js/scorm.js           envoltorio SCORM 1.2 (solo actúa si encuentra la API de Moodle)
 js/menu.js            menú: juego → tema → modo
+js/preguntas.js       piezas comunes: preguntas, resumen final, equipos y partida por equipos
 js/rosco.js
 js/ruleta.js
+js/test.js
+js/clasificar.js
 data/catalogo.json    lista de temas
 data/roscos/*.json
 data/preguntas/*.json
+data/clasificar/*.json
+data/analisis/*.json  (para la fase 3)
 scorm/empaquetar.py   genera los .zip SCORM
 tools/validar.py      valida los JSON de data/
 ```

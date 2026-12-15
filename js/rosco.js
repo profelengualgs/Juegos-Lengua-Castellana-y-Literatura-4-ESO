@@ -680,16 +680,7 @@
     }
   }
 
-  function selectorColor(nombre, valorActual, alCambiar) {
-    return el('fieldset', { class: 'selector-color' },
-      el('legend', {}, 'Color'),
-      Comun.COLORES_EQUIPO.map((c) => {
-        const id = `${nombre}-${c.valor.slice(1)}`;
-        return el('label', { class: 'muestra-color', for: id, style: `--muestra:${c.valor}`, title: c.nombre },
-          el('input', { type: 'radio', name: nombre, id, value: c.valor, checked: c.valor === valorActual, onchange: () => alCambiar(c.valor) }),
-          el('span', { class: 'solo-lectores' }, c.nombre));
-      }));
-  }
+  const selectorColor = (...args) => Preguntas.selectorColor(...args);
 
   function ayudaAtajos() {
     return el('details', { class: 'ayuda-atajos' },
@@ -710,6 +701,5 @@
       if (ctx.modo === 'clase' && !ctx.scorm) modoClase(contenedor, ctx);
       else modoAlumno(contenedor, ctx);
     },
-    selectorColor,
   };
 })();

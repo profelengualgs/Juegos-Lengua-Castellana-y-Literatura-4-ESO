@@ -15,6 +15,8 @@ DATA = RAIZ / "data"
 LETRAS_ROSCO = "A B C D E F G H I J L M N Ñ O P Q R S T U V X Y Z".split()
 BLOQUES = {"gramatica", "literatura", "textos"}
 JUEGOS = {"rosco", "test", "preguntas", "ruleta", "panel", "clasificar", "pares", "analisis", "textos"}
+CONTENIDO_DE_JUEGO = {"rosco": "letras", "test": "preguntas", "preguntas": "preguntas", "ruleta": "preguntas",
+                      "panel": "preguntas", "clasificar": "cajas", "pares": "pares", "analisis": "oraciones"}
 NIVELES_ANALISIS = {"simple", "coordinada", "yuxtapuesta", "sustantiva", "adjetiva"}
 
 errores = []
@@ -142,6 +144,12 @@ def validar_clasificar(d, donde):
     if not isinstance(cajas, list) or len(cajas) < 2:
         error(donde, "«cajas» debe tener al menos 2 nombres")
         return
+    if len(set(cajas)) != len(cajas):
+        error(donde, "hay cajas repetidas")
+    usadas = {e.get("caja") for e in d.get("elementos") or []}
+    vacias = [c for c in cajas if c not in usadas]
+    if vacias:
+        aviso(donde, f"cajas sin ningún elemento: {', '.join(vacias)}")
     for i, e in enumerate(d.get("elementos") or []):
         if not texto_no_vacio(e.get("texto")):
             error(f"{donde} › elemento {i + 1}", "falta «texto»")
@@ -259,8 +267,9 @@ def main():
             continue
         if datos.get("id") and datos["id"] != b.get("id"):
             error(b["ruta"], f"el «id» del fichero («{datos['id']}») no coincide con el del catálogo («{b.get('id')}»)")
-        if b.get("juego") == "rosco" and "letras" not in datos:
-            error(b["ruta"], "el catálogo dice que es un rosco, pero no tiene «letras»")
+        esperado = CONTENIDO_DE_JUEGO.get(b.get("juego"))
+        if esperado and esperado not in datos:
+            error(b["ruta"], f"el catálogo dice que es de «{b['juego']}», pero el fichero no tiene «{esperado}»")
         validar_banco(datos, b["ruta"])
         n = contar_revisar(datos) + (1 if b.get("revisar") is True else 0)
         if n:

@@ -15,10 +15,23 @@
     ruleta: {
       nombre: 'Ruleta',
       descripcion: 'Gira la rueda y responde una pregunta del tema que salga. Puedes mezclar varios temas.',
-      admite: ['rosco', 'test', 'preguntas', 'ruleta'],
+      admite: ['rosco', 'test', 'preguntas', 'ruleta', 'clasificar'],
       multiple: true,
     },
+    test: {
+      nombre: 'Test',
+      descripcion: 'Preguntas de opción múltiple. Si fallas, te explica por qué.',
+      admite: ['test', 'preguntas'],
+      multiple: false,
+    },
+    clasificar: {
+      nombre: 'Clasificar',
+      descripcion: 'Lleva cada tarjeta a su caja: valores del se, perífrasis, categorías…',
+      admite: ['clasificar'],
+      multiple: false,
+    },
   };
+  const NOMBRE_TIPO = { rosco: 'Rosco', test: 'Test', preguntas: 'Test', ruleta: 'Test', clasificar: 'Clasificar' };
   const ORDEN_BLOQUES = ['gramatica', 'literatura', 'textos'];
 
   const app = document.getElementById('app');
@@ -110,7 +123,7 @@
       el('ul', { class: 'rejilla-juegos' }, Object.entries(JUEGOS).map(([id, j]) => {
         const disponibles = bancosDe(id).length;
         return el('li', {}, el('a', { class: `tarjeta-juego juego-${id}`, href: construirUrl({ juego: id, modo: clase ? 'clase' : null }) },
-          el('span', { class: 'tarjeta-juego-icono', 'aria-hidden': 'true' }, id === 'rosco' ? iconoRosco() : iconoRuleta()),
+          el('span', { class: 'tarjeta-juego-icono', 'aria-hidden': 'true' }, ICONOS[id]()),
           el('span', { class: 'tarjeta-juego-nombre' }, j.nombre),
           el('span', { class: 'tarjeta-juego-desc' }, j.descripcion),
           el('span', { class: 'tarjeta-juego-cuenta' }, `${disponibles} ${disponibles === 1 ? 'tema' : 'temas'}`),
@@ -146,10 +159,12 @@
 
   function contenidoTarjetaBanco(b, juego) {
     const mejor = Comun.leerMejor(juego, b.id);
+    const mezcla = JUEGOS[juego].multiple;
     return [
-      el('span', { class: 'banco-titulo' }, b.titulo),
+      el('span', { class: 'banco-titulo' }, mezcla ? (b.corto || Preguntas.tituloCorto(b.titulo)) : b.titulo),
       el('span', { class: 'banco-meta' },
         el('span', { class: `chapa-bloque bloque-${b.bloque}` }, Comun.NOMBRES_BLOQUE[b.bloque] || b.bloque),
+        mezcla ? el('span', { class: 'chapa-tipo' }, NOMBRE_TIPO[b.juego] || b.juego) : null,
         b.revisar ? el('span', { class: 'chapa-revisar' }, 'Pendiente de revisar') : null,
         mejor ? el('span', { class: 'banco-mejor' }, `Tu mejor: ${mejor.aciertos}/${mejor.total}`) : null,
       ),
@@ -194,7 +209,7 @@
     Comun.reemplazar(app, el('section', {},
       el('div', { class: 'barra-juego' }, volver),
       titulo,
-      el('p', { class: 'subtitulo' }, 'Cada tema será una casilla de la ruleta. De los roscos se usan sus definiciones.'),
+      el('p', { class: 'subtitulo' }, 'Cada tema será una casilla de la ruleta. Mezcla temas de gramática y de literatura si quieres.'),
       [...grupos].map(([nombre, lista]) => el('fieldset', { class: 'grupo-bancos' },
         el('legend', {}, nombre),
         el('ul', { class: 'lista-bancos' }, lista.map((b) => el('li', {},
@@ -284,6 +299,28 @@
       el('a', { class: 'btn', href: volverA || './' }, 'Volver'),
     ));
     enfocar(titulo);
+  }
+
+  const ICONOS = { rosco: iconoRosco, ruleta: iconoRuleta, test: iconoTest, clasificar: iconoClasificar };
+
+  function svg(contenido) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(ns, 'svg');
+    s.setAttribute('viewBox', '0 0 64 64');
+    s.innerHTML = contenido; // dibujo fijo del propio código, sin datos externos
+    return s;
+  }
+
+  function iconoTest() {
+    return svg('<rect x="8" y="6" width="48" height="52" rx="8" fill="#1f5fbf"/>'
+      + '<circle cx="20" cy="22" r="5" fill="#fff"/><rect x="30" y="19" width="18" height="6" rx="3" fill="#fff"/>'
+      + '<circle cx="20" cy="40" r="5" fill="#fff"/><rect x="30" y="37" width="18" height="6" rx="3" fill="#fff"/>'
+      + '<path d="M16 40l3 3 6-7" stroke="#17803d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  }
+
+  function iconoClasificar() {
+    return svg('<rect x="6" y="34" width="22" height="22" rx="4" fill="#1f5fbf"/><rect x="36" y="34" width="22" height="22" rx="4" fill="#1d7a52"/>'
+      + '<rect x="18" y="6" width="28" height="16" rx="4" fill="#ca8a04"/><path d="M32 23v7m-4-3l4 4 4-4" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
   }
 
   function iconoRosco() {

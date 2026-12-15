@@ -20,18 +20,23 @@ SALIDA = Path(__file__).resolve().parent / "dist"
 
 ADMITE = {
     "rosco": {"rosco"},
-    "ruleta": {"rosco", "test", "preguntas", "ruleta"},
+    "ruleta": {"rosco", "test", "preguntas", "ruleta", "clasificar"},
+    "test": {"test", "preguntas"},
+    "clasificar": {"clasificar"},
 }
 FICHEROS_COMUNES = [
     "index.html",
     "css/estilos.css",
     "js/comun.js",
     "js/scorm.js",
+    "js/preguntas.js",
     "js/rosco.js",
     "js/ruleta.js",
+    "js/test.js",
+    "js/clasificar.js",
     "js/menu.js",
 ]
-NOMBRES = {"rosco": "Rosco", "ruleta": "Ruleta"}
+NOMBRES = {"rosco": "Rosco", "ruleta": "Ruleta", "test": "Test", "clasificar": "Clasificar"}
 
 
 def salir(msg):
@@ -46,8 +51,8 @@ def main():
     if juego not in ADMITE:
         salir(f"juego desconocido «{juego}». Disponibles: {', '.join(ADMITE)}")
     ids = [i for i in ids_texto.split("+") if i]
-    if juego == "rosco" and len(ids) != 1:
-        salir("el rosco usa un solo banco")
+    if juego != "ruleta" and len(ids) != 1:
+        salir(f"{juego} usa un solo banco (solo la ruleta mezcla varios)")
 
     catalogo = json.loads((RAIZ / "data/catalogo.json").read_text(encoding="utf-8"))
     entradas = []

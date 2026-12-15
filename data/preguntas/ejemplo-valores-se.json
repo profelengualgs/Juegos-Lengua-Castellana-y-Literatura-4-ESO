@@ -1,0 +1,32 @@
+{
+  "id": "ejemplo-valores-se",
+  "titulo": "Valores del se (ejemplo)",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "preguntas": [
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se venden pisos»?",
+      "opciones": ["Reflexivo", "Pasiva refleja", "Impersonal", "Recíproco"],
+      "correcta": 1,
+      "explicacion": "«Pisos» es el sujeto paciente y concuerda con el verbo: se venden pisos / se vende un piso.",
+      "revisar": true
+    },
+    {
+      "tipo": "test",
+      "enunciado": "¿Qué valor tiene «se» en «Se vive bien aquí»?",
+      "opciones": ["Pasiva refleja", "Reflexivo", "Impersonal"],
+      "correcta": 2,
+      "explicacion": "No hay sujeto posible: el verbo va siempre en tercera persona del singular.",
+      "revisar": true
+    },
+    {
+      "tipo": "abierta",
+      "enunciado": "¿Qué valor tiene «se» en «Marta se peina»?",
+      "respuesta": "reflexivo",
+      "aceptadas": ["se reflexivo", "reflexivo directo"],
+      "explicacion": "La acción recae sobre el propio sujeto: Marta peina a Marta.",
+      "revisar": true
+    }
+  ]
+}

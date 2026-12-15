@@ -13,36 +13,13 @@
   const COLORES_TEMA = ['#1f5fbf', '#a3324a', '#1d7a52', '#0e7490', '#9a3412', '#475569'];
   const MAX_SEGUIDOS = 3;
 
-  /* ---------- Preguntas ---------- */
+  const { itemsDeBanco, Mazo, tituloCorto } = Preguntas;
 
-  /** Convierte cualquier banco admitido en una lista de preguntas homogénea. */
-  function itemsDeBanco(banco) {
-    if (Array.isArray(banco.letras)) {
-      return banco.letras.flatMap((l) => (l.pistas || []).map((p) => ({
-        tipo: 'abierta',
-        previo: l.tipo === 'contiene' ? `Contiene la ${l.letra}` : `Empieza por ${l.letra}`,
-        enunciado: p.definicion,
-        respuesta: p.respuesta,
-        aceptadas: p.aceptadas || [],
-        explicacion: p.explicacion,
-        ejemplo: p.ejemplo,
-      })));
-    }
-    if (Array.isArray(banco.preguntas)) {
-      return banco.preguntas
-        .filter((p) => p.tipo === 'test' || p.tipo === 'abierta')
-        .map((p) => (p.tipo === 'test' ? { ...p, respuesta: p.opciones[p.correcta] } : { ...p, aceptadas: p.aceptadas || [] }));
-    }
-    return [];
-  }
-
-  /** Saca preguntas sin repetir hasta agotar el banco; luego vuelve a barajar. */
-  class Mazo {
-    constructor(items) { this.items = items; this.pila = []; }
-    sacar() {
-      if (!this.pila.length) this.pila = Comun.barajar(this.items);
-      return this.pila.pop();
-    }
+  /** Oscurece un color #rrggbb (para alternar tonos cuando un tema se repite en la rueda). */
+  function oscurecer(hex, f = 0.78) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f));
+    return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
   }
 
   function prepararTemas(ctx) {
@@ -55,18 +32,14 @@
     })).filter((t) => t.mazo.items.length);
   }
 
-  /** «Rosco de literatura: Realismo y Naturalismo» → «Realismo y Naturalismo» */
-  function tituloCorto(titulo) {
-    const tras = titulo.includes(':') ? titulo.split(':').slice(1).join(':').trim() : titulo.replace(/^Rosco de\s+/i, '');
-    return tras.charAt(0).toUpperCase() + tras.slice(1);
-  }
-
   /** Sectores: los temas repetidos hasta llenar la rueda y, en clase, las casillas especiales repartidas. */
   function construirSectores(temas, conEspeciales) {
     const minimo = conEspeciales ? 8 : 6;
     const repeticiones = Math.max(1, Math.ceil(minimo / temas.length));
     const deTema = [];
-    for (let r = 0; r < repeticiones; r++) temas.forEach((t) => deTema.push({ tipo: 'tema', tema: t, etiqueta: t.corto, color: t.color, texto: '#ffffff' }));
+    for (let r = 0; r < repeticiones; r++) {
+      temas.forEach((t) => deTema.push({ tipo: 'tema', tema: t, etiqueta: t.corto, color: r % 2 ? oscurecer(t.color) : t.color, texto: '#ffffff' }));
+    }
     if (!conEspeciales) return deTema;
     const especiales = Object.entries(ESPECIALES).map(([clave, e]) => ({ tipo: clave, ...e }));
     const resultado = [];
@@ -94,6 +67,7 @@
     function dibujar() {
       const tam = lienzo.clientWidth;
       if (!tam) return;
+      if (Math.abs(lienzo.clientHeight - tam) > 2) lienzo.style.height = `${tam}px`; // Safari antiguo sin aspect-ratio
       const dpr = window.devicePixelRatio || 1;
       lienzo.width = Math.round(tam * dpr);
       lienzo.height = Math.round(tam * dpr);
@@ -220,6 +194,7 @@
       Comun.reemplazar(contenedor, el('section', { class: 'tarjeta pantalla-inicio-juego' },
         titulo,
         el('p', { class: 'subtitulo' }, 'Gira la rueda: te tocará una pregunta del tema que salga.'),
+        el('div', { class: 'zona-rueda vista-previa' }, crearRueda(construirSectores(temas, false)).nodo),
         el('ul', { class: 'lista-temas' }, temas.map((t) => el('li', {}, el('span', { class: 'punto-color', style: `background:${t.color}` }), t.titulo))),
         el('fieldset', { class: 'grupo-niveles' }, el('legend', {}, '¿Cuántas preguntas?'),
           LONGITUDES.map((l) => el('label', { class: 'opcion-nivel', for: `long-${l.id}` },
@@ -244,7 +219,6 @@
       const rueda = repaso ? null : crearRueda(sectores);
       const historial = [];
       let numero = 0;
-      let reloj = null;
 
       const progreso = el('span', { class: 'dato' });
       const datoAciertos = el('span', { class: 'dato dato-acierto' });
@@ -289,133 +263,32 @@
         preguntar(item, tema);
       }
 
-      function preguntar(item, tema) {
-        let respondida = false;
-        const cabecera = [
-          el('p', { class: 'tema-salido', style: `--color-tema:${tema.color}` }, el('span', { class: 'etiqueta-suave' }, 'Tema: '), tema.titulo),
-          item.previo ? el('p', { class: 'pregunta-tipo' }, item.previo) : null,
-          el('p', { class: 'pregunta-definicion', id: 'enunciado-ruleta' }, item.enunciado),
-        ];
-        const resultado = el('div', { class: 'correccion', hidden: true });
-        let cuerpo;
-        let campo = null;
-
-        if (item.tipo === 'test') {
-          cuerpo = el('div', { class: 'opciones-test', role: 'group', 'aria-labelledby': 'enunciado-ruleta' },
-            item.opciones.map((op, i) => el('button', { class: 'btn opcion', 'data-indice': i, onclick: () => corregir(i === item.correcta, op, i) }, op)));
-        } else {
-          campo = el('input', { id: 'respuesta-ruleta', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
-            spellcheck: 'false', enterkeyhint: 'send', 'aria-describedby': 'enunciado-ruleta' });
-          const aviso = el('p', { class: 'mensaje-campo', role: 'status' });
-          cuerpo = el('form', { class: 'formulario-respuesta', onsubmit: (ev) => {
-            ev.preventDefault();
-            if (!campo.value.trim()) { aviso.textContent = 'Escribe una respuesta o pulsa «No lo sé».'; return; }
-            corregir(Comun.esCorrecta(campo.value, item.respuesta, item.aceptadas), campo.value.trim());
-          } },
-          el('label', { for: 'respuesta-ruleta', class: 'solo-lectores' }, 'Tu respuesta'),
-          campo,
-          el('div', { class: 'fila-botones' },
-            el('button', { type: 'submit', class: 'btn primario' }, 'Responder'),
-            el('button', { type: 'button', class: 'btn', onclick: () => corregir(false, '') }, 'No lo sé')),
-          aviso);
-        }
-
-        Comun.reemplazar(zonaPregunta, ...cabecera, cuerpo, resultado);
-        zonaPregunta.hidden = false;
-        const movil = matchMedia('(max-width: 819px)').matches;
-        zonaPregunta.scrollIntoView({ block: movil ? 'start' : 'nearest', behavior: 'smooth' });
-        if (campo) campo.focus({ preventScroll: true });
-        else cuerpo.querySelector('button').focus({ preventScroll: true });
-
-        if (relojActivo) {
-          reloj = new Reloj(SEGUNDOS_ALUMNO * 1000, {
-            alTick: (ms) => { relojNodo.textContent = `⏱ ${formatearTiempo(ms)}`; relojNodo.classList.toggle('poco-tiempo', ms <= 10000); },
-            alAcabar: () => { sonido.tiempo(); corregir(false, campo ? campo.value.trim() : '', null, true); },
-          });
-          reloj.iniciar();
-        }
-
-        function corregir(ok, dada, indice, porTiempo = false) {
-          if (respondida) return;
-          respondida = true;
-          reloj?.parar();
-          historial.push({ item, tema, acierto: ok, dada });
-          if (item.tipo === 'test') {
-            cuerpo.querySelectorAll('button').forEach((b, i) => {
-              b.disabled = true;
-              if (i === item.correcta) { b.classList.add('correcta'); b.prepend(el('span', { 'aria-hidden': 'true' }, '✓ ')); }
-              else if (i === indice) { b.classList.add('incorrecta'); b.prepend(el('span', { 'aria-hidden': 'true' }, '✗ ')); }
-            });
-          } else {
-            cuerpo.hidden = true;
-          }
-          const ultima = numero + 1 >= total;
-          const botonSeguir = el('button', { class: 'btn primario', onclick: () => {
+      function preguntar(itemBanco, tema) {
+        const item = Preguntas.barajarOpciones(itemBanco);
+        const ultima = numero + 1 >= total;
+        Preguntas.preguntaAlumno(zonaPregunta, item, {
+          cabecera: [el('p', { class: 'tema-salido', style: `--color-tema:${tema.color}` }, el('span', { class: 'etiqueta-suave' }, 'Tema: '), tema.titulo)],
+          segundos: relojActivo ? SEGUNDOS_ALUMNO : 0,
+          relojNodo,
+          textoSeguir: ultima ? 'Ver resultado' : repaso ? 'Siguiente' : 'Volver a girar',
+          alResponder: (ok, dada) => { historial.push({ item: itemBanco, tema, acierto: ok, dada }); actualizar(); },
+          alSeguir: () => {
             numero++;
             if (numero >= total) { terminar(); return; }
             actualizar();
             if (repaso) siguienteRepaso();
             else { zonaPregunta.hidden = true; botonGirar.disabled = false; botonGirar.focus(); }
-          } }, ultima ? 'Ver resultado' : repaso ? 'Siguiente' : 'Volver a girar');
-          if (ok) {
-            sonido.acierto();
-            Comun.reemplazar(resultado,
-              el('p', { class: 'resultado-acierto' }, el('span', { 'aria-hidden': 'true' }, '✓ '), '¡Correcto!'),
-              item.tipo === 'test' ? null : el('p', {}, el('strong', {}, item.respuesta)),
-              item.explicacion ? el('p', { class: 'explicacion' }, item.explicacion) : null,
-              item.ejemplo ? el('p', { class: 'ejemplo' }, el('span', { class: 'etiqueta-suave' }, 'Ejemplo: '), item.ejemplo) : null,
-              botonSeguir);
-            anunciar(`Correcto. ${item.respuesta}.`);
-          } else {
-            sonido.fallo();
-            Comun.reemplazar(resultado,
-              el('p', { class: 'resultado-fallo' }, el('span', { 'aria-hidden': 'true' }, '✗ '), porTiempo ? 'Se acabó el tiempo' : dada ? 'No es correcto' : 'Sin respuesta'),
-              Comun.bloqueSolucion(item, { dada: item.tipo === 'test' ? '' : dada }),
-              botonSeguir);
-            anunciar(`${porTiempo ? 'Se acabó el tiempo' : 'Fallo'}. La respuesta correcta es ${item.respuesta}.`);
-          }
-          resultado.hidden = false;
-          actualizar();
-          botonSeguir.focus({ preventScroll: true });
-          resultado.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        }
+          },
+        });
       }
 
       function terminar() {
-        Comun.limpiar();
-        const aciertos = historial.filter((h) => h.acierto).length;
-        const fallos = historial.filter((h) => !h.acierto);
-        sonido.fin();
-        let record = false;
-        if (!repaso) {
-          record = Comun.guardarMejor('ruleta', idBanco, aciertos, total);
-          if (ctx.scorm) Scorm.enviarPuntuacion((aciertos / total) * 100);
-        }
-        const titulo = el('h1', {}, repaso ? 'Repaso terminado' : '¡Partida terminada!');
-        let bloqueFinal = null;
-        if (!repaso && ctx.scorm) bloqueFinal = el('p', { class: 'aviso-scorm' }, `Tu nota (${Math.round((aciertos / total) * 100)} / 100) se ha enviado al Aula Virtual.`);
-        else if (!repaso) bloqueFinal = Comun.panelCodigo({ juego: 'ruleta', banco: idBanco, tituloBanco, puntuacion: `${aciertos}/${total}` });
-
-        Comun.reemplazar(contenedor, el('section', { class: 'tarjeta resumen' },
-          titulo,
-          el('p', { class: 'puntuacion-grande' }, el('strong', {}, `${aciertos}`), ` / ${total} aciertos`),
-          record && aciertos > 0 ? el('p', { class: 'record' }, '★ ¡Tu mejor resultado con estos temas!') : null,
-          repaso ? el('p', { class: 'nota' }, 'Ronda de repaso: no cuenta para el código de resultado.') : null,
-          el('div', { class: 'fila-botones' },
-            fallos.length ? el('button', { class: 'btn primario', onclick: () => empezar(0, relojActivo, fallos.map((f) => ({ item: f.item, tema: f.tema }))) }, 'Repetir solo lo que fallé') : null,
-            el('button', { class: 'btn', onclick: () => (ctx.scorm ? empezar(LONGITUDES[1].preguntas, false) : pantallaInicio()) }, 'Jugar otra vez'),
-            ctx.scorm ? null : el('a', { class: 'btn', href: ctx.urlMenu }, 'Menú'),
-          ),
-          bloqueFinal,
-          el('section', { class: 'seccion-lista' },
-            el('h2', {}, 'Repaso de las preguntas'),
-            el('ol', { class: 'lista-preguntas' }, historial.map((h) => el('li', { class: h.acierto ? 'acierto' : 'fallo' },
-              el('p', {}, el('span', { 'aria-hidden': 'true' }, h.acierto ? '✓ ' : '✗ '), el('span', { class: 'solo-lectores' }, h.acierto ? 'Acierto: ' : 'Fallo: '),
-                h.item.previo ? `${h.item.previo}: ` : '', h.item.enunciado),
-              Comun.bloqueSolucion(h.item, { dada: h.acierto ? '' : h.dada }))))),
-        ));
-        enfocar(titulo);
-        anunciar(`Partida terminada. ${aciertos} aciertos de ${total}.`);
+        Preguntas.resumenAlumno(contenedor, historial, {
+          juego: 'ruleta', idBanco, tituloBanco, total, repaso: !!repaso, ctx,
+          textoRecord: '¡Tu mejor resultado con estos temas!',
+          alRepetir: (fallos) => empezar(0, relojActivo, fallos.map((f) => ({ item: f.item, tema: f.tema }))),
+          alOtraVez: () => (ctx.scorm ? empezar(LONGITUDES[1].preguntas, false) : pantallaInicio()),
+        });
       }
     }
   }
@@ -426,37 +299,19 @@
 
   function modoClase(contenedor, ctx) {
     const temas = prepararTemas(ctx);
-    const guardada = Comun.almacen.leer('clase:ruleta', null) || {};
-    const cfg = {
-      numEquipos: guardada.numEquipos || 2,
-      nombres: guardada.nombres || Comun.COLORES_EQUIPO.map((_, i) => `Equipo ${i + 1}`),
-      colores: guardada.colores || Comun.COLORES_EQUIPO.map((c) => c.valor),
-      segundos: guardada.segundos ?? 30,
-      totalPreguntas: guardada.totalPreguntas || 20,
-    };
+    const cfg = Preguntas.leerConfigEquipos('clase:ruleta', { segundos: 30, totalPreguntas: 20 });
     configurar();
 
     function configurar() {
       Comun.limpiar();
       const titulo = el('h1', {}, 'Ruleta por equipos');
-      const zonaEquipos = el('div', { class: 'config-equipos' });
-      const pintarEquipos = () => {
-        Comun.reemplazar(zonaEquipos, ...Array.from({ length: cfg.numEquipos }, (_, i) => el('fieldset', { class: 'config-equipo' },
-          el('legend', {}, `Equipo ${i + 1}`),
-          el('label', { for: `nombre-${i}` }, 'Nombre'),
-          el('input', { id: `nombre-${i}`, type: 'text', maxlength: '20', value: cfg.nombres[i], oninput: (ev) => { cfg.nombres[i] = ev.target.value; } }),
-          Juegos.rosco.selectorColor(`color-${i}`, cfg.colores[i], (v) => { cfg.colores[i] = v; }),
-        )));
-      };
-      pintarEquipos();
+      const { selector, zona: zonaEquipos } = Preguntas.formularioEquipos(cfg);
       Comun.reemplazar(contenedor, el('section', { class: 'tarjeta config-clase' },
         el('div', { class: 'barra-juego' }, el('a', { class: 'btn pequeno', href: ctx.urlMenu }, '← Menú')),
         titulo,
         el('ul', { class: 'lista-temas' }, temas.map((t) => el('li', {}, el('span', { class: 'punto-color', style: `background:${t.color}` }), t.titulo))),
         el('div', { class: 'config-fila' },
-          el('div', {}, el('label', { for: 'num-equipos' }, 'Número de equipos'),
-            el('select', { id: 'num-equipos', onchange: (ev) => { cfg.numEquipos = Number(ev.target.value); pintarEquipos(); } },
-              [2, 3, 4, 5, 6].map((n) => el('option', { value: n, selected: n === cfg.numEquipos }, n)))),
+          selector,
           el('div', {}, el('label', { for: 'segundos' }, 'Tiempo por pregunta'),
             el('select', { id: 'segundos', onchange: (ev) => { cfg.segundos = Number(ev.target.value); } },
               [0, 15, 20, 30, 45, 60, 90, 120].map((s) => el('option', { value: s, selected: s === cfg.segundos }, s ? `${s} segundos` : 'Sin tiempo')))),
@@ -467,7 +322,7 @@
         zonaEquipos,
         ayudaClase(),
         el('button', { class: 'btn primario grande', onclick: () => {
-          cfg.nombres = cfg.nombres.map((n, i) => n.trim() || `Equipo ${i + 1}`);
+          Preguntas.limpiarNombres(cfg);
           Comun.almacen.guardar('clase:ruleta', cfg);
           jugar();
         } }, 'Empezar'),
@@ -479,7 +334,7 @@
       Comun.limpiar();
       const sectores = construirSectores(temas, true);
       const rueda = crearRueda(sectores);
-      const equipos = Array.from({ length: cfg.numEquipos }, (_, i) => ({ nombre: cfg.nombres[i], color: cfg.colores[i], puntos: 0, comodines: 0 }));
+      const equipos = Preguntas.crearEquipos(cfg);
       let turno = 0;
       let seguidos = 0;
       let preguntasHechas = 0;
@@ -512,13 +367,7 @@
       render();
 
       function render() {
-        Comun.reemplazar(marcador, ...equipos.map((e, i) => el('li', {
-          class: `equipo-marcador${i === turno && fase !== 'fin' ? ' activo' : ''}`, style: `--color-equipo:${e.color}`,
-          'aria-current': i === turno && fase !== 'fin' ? 'true' : null },
-          el('span', { class: 'equipo-marcador-nombre' }, i === turno && fase !== 'fin' ? '▶ ' : '', e.nombre),
-          el('span', { class: 'equipo-marcador-puntos' }, e.puntos, el('span', { class: 'solo-lectores' }, e.puntos === 1 ? ' punto' : ' puntos')),
-          e.comodines ? el('span', { class: 'equipo-marcador-comodin', title: 'Comodines' }, '★'.repeat(e.comodines), el('span', { class: 'solo-lectores' }, ` ${e.comodines} comodín`)) : null,
-        )));
+        Preguntas.pintarMarcador(marcador, equipos, turno, fase !== 'fin');
         Comun.reemplazar(panel, ...contenidoPanel());
       }
 
@@ -625,7 +474,7 @@
       }
 
       function lanzarPregunta(tema, especial) {
-        actual = { item: tema.mazo.sacar(), tema, especial };
+        actual = { item: Preguntas.barajarOpciones(tema.mazo.sacar()), tema, especial };
         fase = 'pregunta';
         tiempoAgotado = false;
         mensaje = null;
@@ -723,24 +572,9 @@
       }
 
       function clasificacion() {
-        const orden = equipos.slice().sort((a, b) => b.puntos - a.puntos);
-        const max = orden[0].puntos;
-        const ganadores = orden.filter((e) => e.puntos === max);
-        anunciar(ganadores.length === 1 ? `Gana ${ganadores[0].nombre}` : 'Empate');
-        return [
-          ganadores.length === 1
-            ? el('p', { class: 'ganador', style: `--color-equipo:${ganadores[0].color}` }, '🏆 Gana ', el('strong', {}, ganadores[0].nombre))
-            : el('p', { class: 'ganador' }, `¡Empate entre ${ganadores.map((g) => g.nombre).join(' y ')}!`),
-          el('table', { class: 'tabla-resultados' },
-            el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Puesto'), el('th', { scope: 'col' }, 'Equipo'), el('th', { scope: 'col' }, 'Puntos'))),
-            el('tbody', {}, orden.map((e) => el('tr', {},
-              el('td', {}, orden.findIndex((o) => o.puntos === e.puntos) + 1),
-              el('th', { scope: 'row' }, el('span', { class: 'punto-color', style: `background:${e.color}` }), e.nombre),
-              el('td', {}, e.puntos))))),
-          el('div', { class: 'fila-botones centrada' },
-            el('button', { class: 'btn primario', onclick: jugar }, 'Otra partida'),
-            el('button', { class: 'btn', onclick: configurar }, 'Configurar')),
-        ];
+        return Preguntas.clasificacion(equipos, [
+          el('button', { class: 'btn primario', onclick: jugar }, 'Otra partida'),
+          el('button', { class: 'btn', onclick: configurar }, 'Configurar')]);
       }
     }
   }

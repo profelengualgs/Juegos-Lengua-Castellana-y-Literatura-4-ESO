@@ -1,0 +1,214 @@
+{
+  "id": "analisis-coordinadas",
+  "titulo": "Oraciones coordinadas",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "nivel": "coordinada",
+  "etiquetas_validas": [
+    "SN Sujeto",
+    "SV PV",
+    "NV",
+    "CD",
+    "CI",
+    "Atributo",
+    "C. predicativo",
+    "C. régimen",
+    "C. agente",
+    "C. locativo",
+    "CC tiempo",
+    "CC lugar",
+    "CC modo",
+    "CC cantidad",
+    "Coordinada copulativa",
+    "Coordinada disyuntiva",
+    "Coordinada adversativa",
+    "Coordinada explicativa",
+    "Coordinada distributiva"
+  ],
+  "oraciones": [
+    {
+      "texto": "Mi padre cocina y mi madre friega los platos",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 4,
+          "fin": 5,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 6,
+          "fin": 6,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 7,
+          "fin": 8,
+          "etiqueta": "CD"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 2,
+          "tipo": "Coordinada copulativa",
+          "nexo": []
+        },
+        {
+          "inicio": 3,
+          "fin": 8,
+          "tipo": "Coordinada copulativa",
+          "nexo": [
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "No estudia ni trabaja",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "tipo": "Coordinada copulativa",
+          "nexo": []
+        },
+        {
+          "inicio": 2,
+          "fin": 3,
+          "tipo": "Coordinada copulativa",
+          "nexo": [
+            2
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "¿Vienes al cine o te quedas en casa?",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 2,
+          "tipo": "Coordinada disyuntiva",
+          "nexo": []
+        },
+        {
+          "inicio": 3,
+          "fin": 7,
+          "tipo": "Coordinada disyuntiva",
+          "nexo": [
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Estudié mucho pero suspendí el examen",
+      "constituyentes": [
+        {
+          "inicio": 4,
+          "fin": 5,
+          "etiqueta": "CD"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "tipo": "Coordinada adversativa",
+          "nexo": []
+        },
+        {
+          "inicio": 2,
+          "fin": 5,
+          "tipo": "Coordinada adversativa",
+          "nexo": [
+            2
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Quería ir a la fiesta, pero no me dejaron",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 4,
+          "tipo": "Coordinada adversativa",
+          "nexo": []
+        },
+        {
+          "inicio": 5,
+          "fin": 8,
+          "tipo": "Coordinada adversativa",
+          "nexo": [
+            5
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "No vino a clase, es decir, estaba enfermo",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 3,
+          "tipo": "Coordinada explicativa",
+          "nexo": []
+        },
+        {
+          "inicio": 4,
+          "fin": 7,
+          "tipo": "Coordinada explicativa",
+          "nexo": [
+            4,
+            5
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Unas veces sale con sus amigos, otras veces se queda en casa",
+      "constituyentes": [],
+      "proposiciones": [
+        {
+          "inicio": 0,
+          "fin": 5,
+          "tipo": "Coordinada distributiva",
+          "nexo": [
+            0,
+            1
+          ]
+        },
+        {
+          "inicio": 6,
+          "fin": 11,
+          "tipo": "Coordinada distributiva",
+          "nexo": [
+            6,
+            7
+          ]
+        }
+      ],
+      "revisar": true
+    }
+  ]
+}

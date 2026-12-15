@@ -1,0 +1,325 @@
+{
+  "id": "analisis-simple",
+  "titulo": "Oración simple",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "nivel": "simple",
+  "etiquetas_validas": [
+    "SN Sujeto",
+    "SV PV",
+    "NV",
+    "CD",
+    "CI",
+    "Atributo",
+    "C. predicativo",
+    "C. régimen",
+    "C. agente",
+    "C. locativo",
+    "CC tiempo",
+    "CC lugar",
+    "CC modo",
+    "CC cantidad"
+  ],
+  "oraciones": [
+    {
+      "texto": "Mi hermano compró un libro a su novia",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 7,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 3,
+          "fin": 4,
+          "etiqueta": "CD"
+        },
+        {
+          "inicio": 5,
+          "fin": 7,
+          "etiqueta": "CI"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Los alumnos están muy cansados",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 4,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 3,
+          "fin": 4,
+          "etiqueta": "Atributo"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Ana vive en Alcobendas desde 2015",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 1,
+          "fin": 5,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 2,
+          "fin": 3,
+          "etiqueta": "C. locativo"
+        },
+        {
+          "inicio": 4,
+          "fin": 5,
+          "etiqueta": "CC tiempo"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "La carta fue escrita por mi abuelo",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 6,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 2,
+          "fin": 3,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 4,
+          "fin": 6,
+          "etiqueta": "C. agente"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Los niños llegaron contentos",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 3,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 3,
+          "fin": 3,
+          "etiqueta": "C. predicativo"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Siempre pienso en mis vacaciones",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 4,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "CC tiempo"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 2,
+          "fin": 4,
+          "etiqueta": "C. régimen"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Puse las llaves en el cajón",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 5,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 1,
+          "fin": 2,
+          "etiqueta": "CD"
+        },
+        {
+          "inicio": 3,
+          "fin": 5,
+          "etiqueta": "C. locativo"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Ayer llovió mucho en Madrid",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 4,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "CC tiempo"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "CC cantidad"
+        },
+        {
+          "inicio": 3,
+          "fin": 4,
+          "etiqueta": "CC lugar"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Mis amigos me regalaron un libro ayer",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 6,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "CI"
+        },
+        {
+          "inicio": 3,
+          "fin": 3,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 4,
+          "fin": 5,
+          "etiqueta": "CD"
+        },
+        {
+          "inicio": 6,
+          "fin": 6,
+          "etiqueta": "CC tiempo"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    },
+    {
+      "texto": "Luis habla tranquilamente con sus padres",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 1,
+          "fin": 5,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "CC modo"
+        },
+        {
+          "inicio": 3,
+          "fin": 5,
+          "etiqueta": "C. régimen"
+        }
+      ],
+      "proposiciones": [],
+      "revisar": true
+    }
+  ]
+}

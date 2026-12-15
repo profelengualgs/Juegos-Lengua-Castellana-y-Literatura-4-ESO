@@ -39,6 +39,57 @@
       "bloque": "literatura",
       "evaluacion": 2,
       "ruta": "data/roscos/literatura-vanguardias-27.json"
+    },
+    {
+      "id": "ejemplo-valores-se",
+      "titulo": "Valores del se (ejemplo)",
+      "juego": "test",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/preguntas/ejemplo-valores-se.json",
+      "revisar": true
+    },
+    {
+      "id": "ejemplo-clasificar-se",
+      "titulo": "Clasifica los valores del se (ejemplo)",
+      "corto": "Valores del se",
+      "juego": "clasificar",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/clasificar/ejemplo-valores-se.json",
+      "revisar": true
+    },
+    {
+      "id": "analisis-simple",
+      "titulo": "Oración simple",
+      "juego": "analisis",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/analisis/analisis-simple.json"
+    },
+    {
+      "id": "analisis-coordinadas",
+      "titulo": "Oraciones coordinadas",
+      "juego": "analisis",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/analisis/analisis-coordinadas.json"
+    },
+    {
+      "id": "analisis-yuxtapuestas",
+      "titulo": "Oraciones yuxtapuestas",
+      "juego": "analisis",
+      "bloque": "gramatica",
+      "evaluacion": 1,
+      "ruta": "data/analisis/analisis-yuxtapuestas.json"
+    },
+    {
+      "id": "analisis-sustantivas",
+      "titulo": "Subordinadas sustantivas",
+      "juego": "analisis",
+      "bloque": "gramatica",
+      "evaluacion": 2,
+      "ruta": "data/analisis/analisis-sustantivas.json"
     }
   ]
 }

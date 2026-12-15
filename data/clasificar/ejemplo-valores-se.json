@@ -1,0 +1,13 @@
+{
+  "id": "ejemplo-clasificar-se",
+  "titulo": "Clasifica los valores del se (ejemplo)",
+  "bloque": "gramatica",
+  "evaluacion": 1,
+  "cajas": ["Reflexivo", "Recíproco", "Pasiva refleja", "Impersonal"],
+  "elementos": [
+    { "texto": "Se venden pisos", "caja": "Pasiva refleja", "explicacion": "«Pisos» es sujeto paciente y concuerda con el verbo.", "revisar": true },
+    { "texto": "Marta se maquilla", "caja": "Reflexivo", "explicacion": "La acción recae sobre el propio sujeto.", "revisar": true },
+    { "texto": "Luis y Ana se escriben cartas", "caja": "Recíproco", "explicacion": "Cada uno escribe al otro: «el uno al otro».", "revisar": true },
+    { "texto": "Se trabaja mucho en esta empresa", "caja": "Impersonal", "explicacion": "No hay sujeto posible; el verbo va en singular.", "revisar": true }
+  ]
+}

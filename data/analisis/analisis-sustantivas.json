@@ -1,0 +1,291 @@
+{
+  "id": "analisis-sustantivas",
+  "titulo": "Subordinadas sustantivas",
+  "bloque": "gramatica",
+  "evaluacion": 2,
+  "nivel": "sustantiva",
+  "etiquetas_validas": [
+    "SN Sujeto",
+    "SV PV",
+    "NV",
+    "CD",
+    "CI",
+    "Atributo",
+    "C. predicativo",
+    "C. régimen",
+    "C. agente",
+    "C. locativo",
+    "CC tiempo",
+    "CC lugar",
+    "CC modo",
+    "CC cantidad",
+    "Sub. sustantiva de sujeto",
+    "Sub. sustantiva de CD",
+    "Sub. sustantiva de C. régimen",
+    "Sub. sustantiva de atributo",
+    "Sub. sustantiva de CN",
+    "Sub. sustantiva de C. adjetivo",
+    "CN",
+    "C. adjetivo"
+  ],
+  "oraciones": [
+    {
+      "texto": "Me gusta que vengas",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "CI"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 3,
+          "tipo": "Sub. sustantiva de sujeto",
+          "nexo": [
+            2
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Es importante que leas cada día",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SV PV"
+        },
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "Atributo"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 5,
+          "tipo": "Sub. sustantiva de sujeto",
+          "nexo": [
+            2
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Quiero que estudies más",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 1,
+          "fin": 3,
+          "tipo": "Sub. sustantiva de CD",
+          "nexo": [
+            1
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Mi madre dijo que llegaría tarde",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 3,
+          "fin": 5,
+          "tipo": "Sub. sustantiva de CD",
+          "nexo": [
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Le pregunté si vendría a la fiesta",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "CI"
+        },
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 6,
+          "tipo": "Sub. sustantiva de CD",
+          "nexo": [
+            2
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "No sé quién ha llamado",
+      "constituyentes": [
+        {
+          "inicio": 1,
+          "fin": 1,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 4,
+          "tipo": "Sub. sustantiva de CD",
+          "nexo": [
+            2
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Me alegro de que hayas aprobado",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 5,
+          "tipo": "Sub. sustantiva de C. régimen",
+          "nexo": [
+            2,
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Mi deseo es que seas feliz",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 1,
+          "etiqueta": "SN Sujeto"
+        },
+        {
+          "inicio": 2,
+          "fin": 2,
+          "etiqueta": "NV"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 3,
+          "fin": 5,
+          "tipo": "Sub. sustantiva de atributo",
+          "nexo": [
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Tengo miedo de que llueva",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 1,
+          "fin": 4,
+          "etiqueta": "CD"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 4,
+          "tipo": "Sub. sustantiva de CN",
+          "nexo": [
+            2,
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    },
+    {
+      "texto": "Estoy seguro de que aprobarás",
+      "constituyentes": [
+        {
+          "inicio": 0,
+          "fin": 0,
+          "etiqueta": "NV"
+        },
+        {
+          "inicio": 1,
+          "fin": 4,
+          "etiqueta": "Atributo"
+        }
+      ],
+      "proposiciones": [
+        {
+          "inicio": 2,
+          "fin": 4,
+          "tipo": "Sub. sustantiva de C. adjetivo",
+          "nexo": [
+            2,
+            3
+          ]
+        }
+      ],
+      "revisar": true
+    }
+  ]
+}

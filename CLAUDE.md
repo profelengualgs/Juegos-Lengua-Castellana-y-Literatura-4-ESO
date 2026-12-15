@@ -31,6 +31,8 @@ index.html                  menú principal: elegir juego → elegir tema → el
 css/estilos.css
 js/
   comun.js                  carga de JSON, normalización de respuestas, sonido opcional, localStorage
+  menu.js                   menú principal y navegación por la URL
+  preguntas.js              piezas compartidas: bancos → preguntas, pregunta del alumno, resumen, equipos
   rosco.js
   ruleta.js
   panel.js
@@ -50,6 +52,9 @@ data/
   textos/*.json
 scorm/
   empaquetar.py             genera un .zip SCORM 1.2 por juego + banco
+tools/
+  validar.py                valida todos los JSON de data/
+verificar.html              comprobar códigos de resultado
 README.md                   instrucciones para la profesora (cómo añadir preguntas, cómo publicar)
 ```
 

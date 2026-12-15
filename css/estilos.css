@@ -452,6 +452,65 @@ body.modo-clase .cabecera { padding-block: .25rem; }
   .tablero-ruleta-clase { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 }
 
+/* ---------- Test ---------- */
+
+.barra-progreso { height: 8px; border-radius: 999px; background: #e2dfd8; overflow: hidden; margin: 0 0 1rem; }
+.barra-progreso-relleno { height: 100%; width: 0; background: var(--gramatica); transition: width .3s ease; }
+.chapa-tipo { padding: .1rem .55rem; border-radius: 999px; font-weight: 700; background: #ece9e3; color: var(--texto); }
+.zona-rueda.vista-previa .rueda { width: min(100%, 260px, 34vh); }
+
+/* ---------- Clasificar ---------- */
+
+.lista-cajas-previa { list-style: none; padding: 0; margin: .5rem 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.lista-cajas-previa li { padding: .3rem .8rem; border-radius: 8px; background: #eef3fb; border: 1px solid #c9d8f0; font-weight: 600; }
+
+.zona-mano {
+  position: sticky; top: 0; z-index: 4; background: var(--fondo);
+  padding: .5rem 0 .6rem; margin-bottom: .5rem; border-bottom: 1px solid var(--borde);
+}
+.instruccion-clasificar { margin: 0 0 .5rem; font-weight: 600; color: var(--texto-suave); text-align: center; }
+.instruccion-clasificar.parpadeo { animation: parpadeo .6s ease 2; color: var(--pasar); }
+.mano-tarjetas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.tarjeta-clasificar {
+  min-height: 48px; padding: .55rem .9rem; font: inherit; font-weight: 650; text-align: left;
+  background: #fff; color: var(--texto); border: 2px solid var(--borde); border-radius: 12px;
+  box-shadow: 0 2px 0 var(--borde); cursor: grab; touch-action: manipulation;
+  transition: transform .1s ease, border-color .1s ease, box-shadow .1s ease;
+}
+.tarjeta-clasificar:hover { border-color: var(--texto-suave); }
+.tarjeta-clasificar.seleccionada { border-color: var(--gramatica); background: #eef3fb; box-shadow: 0 0 0 3px var(--gramatica); transform: translateY(-2px); }
+.mano-resto { align-self: center; color: var(--texto-suave); font-weight: 700; }
+
+.aviso-clasificar { min-height: 1rem; margin: .25rem 0 .75rem; }
+.aviso-clasificar .resultado-acierto { text-align: center; margin: 0; }
+
+.cajas-clasificar { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.caja { background: var(--superficie); border-radius: var(--radio); box-shadow: var(--sombra); border: 2px solid transparent; overflow: hidden; }
+.caja.esperando { border-color: #9cb6e0; }
+.caja.encima { border-color: var(--gramatica); background: #eef3fb; }
+.caja-boton {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; min-height: 56px;
+  padding: .6rem .9rem; font: inherit; font-weight: 800; text-align: left; color: #fff; background: var(--gramatica);
+  border: 0; cursor: pointer;
+}
+.caja-boton.esperando { background: #174a96; }
+.caja-boton.esperando::after { content: "← aquí"; font-weight: 600; font-size: .85em; opacity: .9; }
+.caja-contador { background: rgb(255 255 255 / .25); border-radius: 999px; padding: 0 .5rem; min-width: 1.6em; text-align: center; }
+.caja-contador:empty { display: none; }
+.caja-contenido { list-style: none; padding: .4rem .6rem .6rem; margin: 0; display: flex; flex-direction: column; gap: .3rem; font-size: .92rem; }
+.caja-contenido:empty { display: none; }
+.colocada { padding: .2rem .4rem; border-radius: 6px; }
+.colocada.acierto { background: var(--acierto-claro); color: #0f5a2b; }
+.colocada.fallo { background: var(--fallo-claro); color: #8a1a20; }
+.caja.destello-acierto { animation: destello-acierto .6s ease; }
+.caja.destello-fallo { animation: destello-fallo .6s ease; }
+
+/* ---------- Partida por equipos con preguntas (Test, Clasificar) ---------- */
+
+.juego-preguntas-clase .reloj-pregunta { width: fit-content; margin: 0 auto .75rem; }
+.panel-clase-ancho { max-width: 1400px; margin: 0 auto; }
+.opciones-clase.muchas { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: .2em 1.5em; padding-left: 1.6em; }
+
 /* ---------- Verificar ---------- */
 
 .formulario-verificar { display: grid; gap: .4rem; max-width: 520px; }
@@ -468,6 +527,9 @@ body.modo-clase .cabecera { padding-block: .25rem; }
 
 @keyframes pop { 0% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.45); } 100% { transform: translate(-50%, -50%) scale(1); } }
 @keyframes latido { 50% { filter: brightness(1.15); } }
+@keyframes parpadeo { 50% { opacity: .35; } }
+@keyframes destello-acierto { 30% { box-shadow: 0 0 0 5px var(--acierto); } }
+@keyframes destello-fallo { 30% { box-shadow: 0 0 0 5px var(--fallo); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
