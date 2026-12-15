@@ -175,7 +175,7 @@
 
       Comun.reemplazar(contenedor, el('div', { class: 'juego-rosco-alumno' },
         el('div', { class: 'barra-juego' },
-          ctx.scorm ? null : el('a', { class: 'btn pequeno', href: ctx.urlMenu }, '← Menú'),
+          ctx.scorm && !Scorm.conMenu() ? null : el('a', { class: 'btn pequeno', href: ctx.urlMenu }, '← Menú'),
           el('h1', { class: 'titulo-juego' }, banco.titulo, completo ? '' : ' · repaso'),
         ),
         el('div', { class: 'marcador-alumno', 'aria-label': 'Marcador' }, relojNodo, datoAciertos, datoFallos, datoPendientes),
@@ -305,7 +305,7 @@
             empezar(nivel, prepararLetras(banco, solo, fijas), sinRelojPartida, false);
           } }, 'Repetir solo lo que fallé') : null,
           el('button', { class: 'btn', onclick: () => (ctx.scorm ? empezar(NIVELES[1], prepararLetras(banco), false, true) : pantallaNivel()) }, 'Jugar otra vez'),
-          ctx.scorm ? null : el('a', { class: 'btn', href: ctx.urlMenu }, 'Menú'),
+          ctx.scorm && !Scorm.conMenu() ? null : el('a', { class: 'btn', href: ctx.urlMenu }, 'Menú'),
         );
 
         const usado = reloj ? ` · Tiempo: ${formatearTiempo(reloj.usado)}` : '';
@@ -334,7 +334,7 @@
 
         let bloqueFinal = null;
         if (completo && ctx.scorm) {
-          bloqueFinal = el('p', { class: 'aviso-scorm' }, `Tu nota (${Math.round((c.aciertos / c.total) * 100)} / 100) se ha enviado al Aula Virtual.`);
+          bloqueFinal = el('p', { class: 'aviso-scorm' }, `${Scorm.conMenu() ? 'Tu nota en este tema' : 'Tu nota'} (${Math.round((c.aciertos / c.total) * 100)} / 100) se ha enviado al Aula Virtual.`);
         } else if (completo) {
           bloqueFinal = Comun.panelCodigo({ juego: 'rosco', banco: banco.id, tituloBanco: banco.titulo, puntuacion: `${c.aciertos}/${c.total}` });
         }

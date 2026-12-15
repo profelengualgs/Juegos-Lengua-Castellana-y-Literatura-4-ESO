@@ -4,7 +4,9 @@
    Modo «puente» (paquete enlazado): el Aula Virtual carga la web de GitHub Pages dentro de
    un marco con ?scorm=puente. Como es otro dominio, el juego no puede tocar la API de Moodle;
    en su lugar manda la nota al marco de fuera con postMessage y es el paquete el que habla
-   con Moodle (ver scorm/puente.html). Solo se envía la nota, nada más. */
+   con Moodle (ver scorm/puente.html). Solo se envía la nota, nada más.
+   Con ?scorm=menu (paquete único con todos los juegos) es igual, pero se puede volver al menú,
+   y con la nota va el juego y el tema para que el paquete calcule la nota global. */
 'use strict';
 
 const Scorm = (() => {
@@ -12,6 +14,7 @@ const Scorm = (() => {
   let inicio = Date.now();
   let terminado = false;
   let puente = false;
+  let marca = '';
   const MENSAJE = 'juegos-lengua:nota';
 
   function buscarEn(ventana) {
@@ -30,7 +33,8 @@ const Scorm = (() => {
 
   function enPuente() {
     try {
-      return new URLSearchParams(location.search).get('scorm') === 'puente' && window.parent !== window;
+      marca = new URLSearchParams(location.search).get('scorm') || '';
+      return (marca === 'puente' || marca === 'menu') && window.parent !== window;
     } catch { return false; }
   }
 
@@ -57,12 +61,17 @@ const Scorm = (() => {
 
   function activo() { return !!api || puente; }
 
+  /** Paquete único con todos los juegos: el alumno puede volver al menú. */
+  function conMenu() { return puente && marca === 'menu'; }
+
   /** porcentaje: 0–100 */
   function enviarPuntuacion(porcentaje) {
     if (!api && !puente) return;
     const nota = Math.max(0, Math.min(100, Math.round(porcentaje)));
     if (puente) {
-      try { window.parent.postMessage({ tipo: MENSAJE, nota }, '*'); } catch (e) { console.warn('SCORM: no se pudo enviar la nota', e); }
+      const p = new URLSearchParams(location.search);
+      const mensaje = { tipo: MENSAJE, nota, juego: p.get('juego') || '', banco: p.get('banco') || '' };
+      try { window.parent.postMessage(mensaje, '*'); } catch (e) { console.warn('SCORM: no se pudo enviar la nota', e); }
       return;
     }
     try {
@@ -92,5 +101,5 @@ const Scorm = (() => {
     } catch (e) { console.warn('SCORM: error al cerrar', e); }
   }
 
-  return { iniciar, activo, enviarPuntuacion, finalizar };
+  return { iniciar, activo, conMenu, enviarPuntuacion, finalizar };
 })();

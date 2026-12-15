@@ -263,6 +263,24 @@ Para que la nota llegue sola al calificador del Aula Virtual (Moodle), se crea u
 | ¿Necesita internet? | Sí | No (basta con entrar al Aula Virtual) |
 | Ojo con… | Los cambios se ven al momento, también los errores. Si cambias el `id` de un tema, su paquete deja de funcionar | Que no se te olvide resubirlo |
 
+### Un solo paquete con todos los juegos (recomendado)
+
+```bash
+python3 scorm/empaquetar.py menu
+```
+
+Crea `scorm/dist/todos-los-juegos.zip`: **una sola actividad** en el Aula Virtual que abre el menú
+con todos los juegos y temas de la web, también los que añadas más adelante. El alumnado puede jugar
+a lo que quiera y volver al menú tocando el logo de la cabecera o el botón «Menú».
+
+- **Nota:** la media de la mejor nota de cada tema que haya jugado ese alumno. Si repite un tema,
+  solo cuenta su mejor resultado. Puede salir y volver otro día: lo ya jugado se conserva.
+- En el informe del SCORM (Resultados › el alumno › el intento) aparece la mejor nota de cada tema.
+- El estado se queda en «Incompleto» a propósito, para que pueda seguir jugando en el mismo intento.
+- En la configuración de la actividad, deja *Método de calificación* en **Calificación más alta**.
+
+### Un paquete por tema
+
 Para generarlos:
 
 ```bash

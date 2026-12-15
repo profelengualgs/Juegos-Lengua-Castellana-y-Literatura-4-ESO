@@ -203,7 +203,7 @@ const Preguntas = (() => {
     const titulo = el('h1', {}, repaso ? 'Repaso terminado' : '¡Partida terminada!');
     let bloqueFinal = null;
     if (!repaso && ctx.scorm) {
-      bloqueFinal = el('p', { class: 'aviso-scorm' }, `Tu nota (${Math.round((aciertos / total) * 100)} / 100) se ha enviado al Aula Virtual.`);
+      bloqueFinal = el('p', { class: 'aviso-scorm' }, `${Scorm.conMenu() ? 'Tu nota en este tema' : 'Tu nota'} (${Math.round((aciertos / total) * 100)} / 100) se ha enviado al Aula Virtual.`);
     } else if (!repaso) {
       bloqueFinal = Comun.panelCodigo({ juego, banco: idBanco, tituloBanco, puntuacion: `${aciertos}/${total}` });
     }
@@ -217,7 +217,7 @@ const Preguntas = (() => {
       el('div', { class: 'fila-botones' },
         fallos.length ? el('button', { class: 'btn primario', onclick: () => alRepetir(fallos) }, 'Repetir solo lo que fallé') : null,
         el('button', { class: 'btn', onclick: alOtraVez }, 'Jugar otra vez'),
-        ctx.scorm ? null : el('a', { class: 'btn', href: ctx.urlMenu }, 'Menú'),
+        ctx.scorm && !Scorm.conMenu() ? null : el('a', { class: 'btn', href: ctx.urlMenu }, 'Menú'),
       ),
       bloqueFinal,
       el('section', { class: 'seccion-lista' },
