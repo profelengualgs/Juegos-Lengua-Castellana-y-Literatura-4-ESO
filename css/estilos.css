@@ -69,6 +69,8 @@ small { color: var(--texto-suave); }
 }
 .marca { font-weight: 800; text-decoration: none; font-size: 1.1rem; letter-spacing: .01em; min-height: 44px; display: inline-flex; align-items: center; }
 .marca span { font-weight: 500; opacity: .85; margin-left: .35em; }
+.marca .logo { width: 40px; height: 40px; flex: none; margin-right: .6rem; border-radius: 8px; background: #fff; padding: 2px; }
+@media (max-width: 430px) { .marca span { display: none; } }
 .btn.boton-sonido { background: transparent; color: #fff; border-color: rgb(255 255 255 / .5); }
 .btn.boton-sonido:hover { background: rgb(255 255 255 / .12); }
 .btn.boton-sonido[aria-pressed="true"] { background: rgb(255 255 255 / .18); }

@@ -35,6 +35,9 @@ FICHEROS_COMUNES = [
     "js/test.js",
     "js/clasificar.js",
     "js/menu.js",
+    "img/logo.png",
+    "img/icono.png",
+    "img/icono-apple.png",
 ]
 NOMBRES = {"rosco": "Rosco", "ruleta": "Ruleta", "test": "Test", "clasificar": "Clasificar"}
 
