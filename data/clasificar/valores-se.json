@@ -105,6 +105,12 @@
       "revisar": true
     },
     {
+      "texto": "Lucía se leyó la novela en un fin de semana",
+      "caja": "Dativo ético",
+      "explicacion": "Se puede quitar: «Lucía leyó la novela en un fin de semana». Como el sujeto es «Lucía», no puede ser pasiva refleja.",
+      "revisar": true
+    },
+    {
       "texto": "Se lo regalé a mi hermana",
       "caja": "Se = le",
       "explicacion": "le lo → se lo (CI).",
