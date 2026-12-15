@@ -42,6 +42,9 @@
   function construirUrl(p) {
     const q = new URLSearchParams();
     for (const [k, v] of Object.entries(p)) if (v) q.set(k, v);
+    // En el paquete enlazado del Aula Virtual, no perder la marca al navegar
+    const marcaScorm = Comun.params().get('scorm');
+    if (enScorm && marcaScorm) q.set('scorm', marcaScorm);
     const s = q.toString();
     return s ? `?${s}` : location.pathname;
   }
