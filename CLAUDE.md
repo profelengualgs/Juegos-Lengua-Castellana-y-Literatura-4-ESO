@@ -51,7 +51,7 @@ data/
   analisis/*.json
   textos/*.json
 scorm/
-  empaquetar.py             genera un .zip SCORM 1.2 por juego + banco (completo o --enlazado)
+  empaquetar.py             genera un .zip SCORM 1.2 por juego + banco (enlazado por defecto, o --completo)
   puente.html               plantilla del paquete enlazado
 tools/
   validar.py                valida todos los JSON de data/
@@ -136,7 +136,7 @@ opciones, dividir la estructura tocando los puntos de corte entre partes e ident
   `cmi.core.score.raw` (0–100), `score.min`, `score.max`, `cmi.core.lesson_status`
   (`passed` si ≥ 50 %, si no `failed`) y `cmi.core.session_time`, y hace `LMSCommit` y `LMSFinish` al salir.
   Si no la encuentra, el juego funciona igual que en GitHub. En el modo SCORM se desactiva el modo clase.
-  Con `--enlazado` el paquete solo lleva `inicio.html` (plantilla `scorm/puente.html`), que carga la web
+  Por defecto (enlazado) el paquete solo lleva `inicio.html` (plantilla `scorm/puente.html`), que carga la web
   de GitHub Pages en un iframe con `&scorm=puente`; el juego manda la nota con
   `postMessage({ tipo: 'juegos-lengua:nota', nota })` y la página del paquete habla con la API de Moodle.
   Así las mejoras de la web llegan solas al Aula Virtual. No cambiar los `id` de bancos ya publicados.

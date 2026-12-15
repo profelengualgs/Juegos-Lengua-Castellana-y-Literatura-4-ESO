@@ -231,7 +231,7 @@ Las rondas de «Repetir solo lo que fallé» no dan código (no son una partida 
 Para que la nota llegue sola al calificador del Aula Virtual (Moodle), se crea un **paquete SCORM**
 (un `.zip`) por cada juego y tema. Hay dos tipos:
 
-| | **Enlazado** (`--enlazado`) | **Completo** |
+| | **Enlazado** (el normal) | **Completo** (`--completo`) |
 |---|---|---|
 | Qué lleva dentro | Solo una página que abre el juego desde la web de GitHub | Todos los ficheros del juego |
 | Si mejoras la web o añades preguntas | **Se actualiza solo** en el Aula Virtual | Hay que generar el `.zip` y volver a subirlo |
@@ -242,13 +242,13 @@ Para que la nota llegue sola al calificador del Aula Virtual (Moodle), se crea u
 Para generarlos:
 
 ```bash
-python3 scorm/empaquetar.py --enlazado todos          # un paquete enlazado por cada tema
-python3 scorm/empaquetar.py todos                     # un paquete completo por cada tema
+python3 scorm/empaquetar.py todos                     # un paquete enlazado por cada tema
+python3 scorm/empaquetar.py --completo todos          # un paquete completo por cada tema
 python3 scorm/empaquetar.py rosco lit-ilustracion-romanticismo
 python3 scorm/empaquetar.py ruleta lit-realismo-naturalismo+lit-modernismo-98
 ```
 
-Los completos aparecen en `scorm/dist/` y los enlazados en `scorm/dist/enlazados/`.
+Los enlazados aparecen en `scorm/dist/` y los completos en `scorm/dist/completos/`.
 («todos» no incluye la ruleta, que mezcla temas: hay que pedirla con los temas que quieras.)
 
 ### Subirlo al Aula Virtual
